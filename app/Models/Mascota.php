@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Mascota extends Model
+{
+     protected $table = 'mascotas';
+
+    protected $primaryKey = 'id_mascota';
+
+    protected $fillable = [
+        'id_cliente',
+        'id_raza',
+        'nombre',
+        'sexo',
+        'color',
+        'fecha_nacimiento',
+        'peso',
+    ];
+
+    /** Relación: mascota pertenece a cliente */
+    public function cliente(): BelongsTo
+    {
+        return $this->belongsTo(Cliente::class, 'id_cliente', 'id_cliente');
+    }
+
+    /** Relación: mascota pertenece a raza */
+    public function raza(): BelongsTo
+    {
+        return $this->belongsTo(Raza::class, 'id_raza', 'id_raza');
+    }
+
+    /** Relación futura: historial clínico */
+   
+    /** public function historialClinico(): HasMany{ return $this->hasMany(HistorialClinico::class, 'id_mascota', 'id_mascota');}*/
+}

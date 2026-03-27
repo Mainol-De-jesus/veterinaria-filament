@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Filament\Resources\Cirugias\Tables;
+
+use Filament\Tables\Table;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Actions\CreateAction;
+use Filament\Actions\ViewAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\Action;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Notifications\Notification;
+
+class CirugiasTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+
+            ->columns([
+                TextColumn::make('mascota.nombre')->label('Mascota')->searchable(),
+
+                TextColumn::make('empleado.nombre')->label('Cirujano'),
+
+                TextColumn::make('tipo_cirugia')->searchable(),
+
+                TextColumn::make('fecha_cirugia')
+                    ->dateTime()
+                    ->sortable(),
+
+                TextColumn::make('estado')
+                    ->badge()
+                    ->color(fn ($state) => match ($state) {
+                        'programada' => 'warning',
+                        'en_proceso' => 'info',
+                        'finalizada' => 'success',
+                        'cancelada' => 'danger',
+                    }),
+
+                IconColumn::make('consentimiento_firmado')
+                    ->boolean()
+                    ->label('Consentimiento'),
+            ])
+
+            ->recordActions([
+
+                ViewAction::make()->modal(),
+
+                EditAction::make()->modal(),
+
+                Action::make('iniciar')
+                    ->visible(fn ($record) => $record->estado === 'programada')
+                    ->color('info')
+                    ->action(fn ($record) => $record->update(['estado' => 'en_proceso'])),
+
+                Action::make('finalizar')
+                    ->visible(fn ($record) => $record->estado === 'en_proceso')
+                    ->color('success')
+                    ->action(fn ($record) => $record->update(['estado' => 'finalizada'])),
+
+                Action::make('cancelar')
+                    ->visible(fn ($record) => in_array($record->estado, ['programada','en_proceso']))
+                    ->color('danger')
+                    ->requiresConfirmation()
+                    ->action(fn ($record) => $record->update(['estado' => 'cancelada'])),
+            ])
+
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+}

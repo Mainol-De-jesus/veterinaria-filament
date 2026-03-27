@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Filament\Resources\Consultas\Tables;
+
+use Filament\Tables\Table;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\Filter;
+use Filament\Forms\Components\DatePicker;
+use Illuminate\Database\Eloquent\Builder;
+
+class ConsultasTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('id_consulta')
+                    ->label('ID')
+                    ->sortable()
+                    ->searchable(),
+
+                TextColumn::make('mascota.nombre')
+                    ->label('Mascota')
+                    ->searchable()
+                    ->weight('medium')
+                    ->sortable(),
+
+                TextColumn::make('veterinario.nombre')
+                    ->label('Veterinario')
+                    ->searchable()
+                    ->sortable(),
+
+                TextColumn::make('estado')
+                    ->badge()
+                    ->color(fn ($state) => match ($state) {
+                        'abierta' => 'warning',
+                        'cerrada' => 'success',
+                        default => 'gray',
+                    })
+                    ->sortable(),
+
+                TextColumn::make('created_at')
+                    ->label('Fecha')
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable(),
+            ])
+            ->defaultSort('created_at', 'desc')
+            ->filters([
+                SelectFilter::make('estado')
+                    ->options([
+                        'abierta' => 'Abierta',
+                        'cerrada' => 'Cerrada',
+                    ]),
+
+                SelectFilter::make('id_empleado')
+                    ->label('Veterinario')
+                    ->relationship('veterinario', 'nombre'),
+
+                Filter::make('fecha')
+                    ->form([
+                        DatePicker::make('desde')
+                            ->label('Desde'),
+                        DatePicker::make('hasta')
+                            ->label('Hasta'),
+                    ])
+                    ->query(fn (Builder $query, array $data): Builder =>
+                        $query
+                            ->when(
+                                $data['desde'] ?? null,
+                                fn ($q, $date) => $q->whereDate('created_at', '>=', $date)
+                            )
+                            ->when(
+                                $data['hasta'] ?? null,
+                                fn ($q, $date) => $q->whereDate('created_at', '<=', $date)
+                            )
+                    ),
+            ]);
+    }
+}
