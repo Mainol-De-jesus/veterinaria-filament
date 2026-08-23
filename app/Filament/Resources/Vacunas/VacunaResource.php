@@ -21,9 +21,12 @@ class VacunaResource extends Resource
     protected static ?string $model = Vacuna::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBeaker;
-     protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
-    protected static ?int $navigationSort = 7;
+    protected static string|\UnitEnum|null $navigationGroup = 'Configuraciones';
+    protected static ?int $navigationSort = 3;
     protected static ?string $recordTitleAttribute = 'Vacuna';
+
+    protected static ?string $modelLabel = 'Vacuna';
+    protected static ?string $pluralModelLabel = 'Vacunas';
 
     public static function form(Schema $schema): Schema
     {

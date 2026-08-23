@@ -21,9 +21,12 @@ class RazaResource extends Resource
     protected static ?string $model = Raza::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
-    protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
-    protected static ?int $navigationSort = 4;
+    protected static string|\UnitEnum|null $navigationGroup = 'Configuraciones';
+    protected static ?int $navigationSort = 2;
     protected static ?string $recordTitleAttribute = 'Raza';
+
+    protected static ?string $modelLabel = 'Raza';
+    protected static ?string $pluralModelLabel = 'Razas';
 
     public static function form(Schema $schema): Schema
     {

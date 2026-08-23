@@ -25,6 +25,9 @@ class VacunacionResource extends Resource
     protected static ?int $navigationSort = 8;
     protected static ?string $recordTitleAttribute = 'Vacunacion';
 
+    protected static ?string $modelLabel = 'Vacunación';
+    protected static ?string $pluralModelLabel = 'Vacunaciones';
+
     public static function form(Schema $schema): Schema
     {
         return VacunacionForm::configure($schema);

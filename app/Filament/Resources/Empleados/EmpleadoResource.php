@@ -22,8 +22,11 @@ class EmpleadoResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedIdentification;
     protected static string|\UnitEnum|null $navigationGroup = 'Administración de personal';
-
+    protected static ?int $navigationSort = 1;
     protected static ?string $recordTitleAttribute = 'Empleado';
+
+    protected static ?string $modelLabel = 'Empleado';
+    protected static ?string $pluralModelLabel = 'Empleados';
 
     public static function form(Schema $schema): Schema
     {

@@ -16,6 +16,9 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
+use App\Filament\Resources\Clientes\RelationManagers\MascotasRelationManager;
+use App\Filament\Resources\Clientes\RelationManagers\CitasRelationManager;
+
 class ClienteResource extends Resource
 {
     protected static ?string $model = Cliente::class;
@@ -24,6 +27,9 @@ class ClienteResource extends Resource
     protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
     protected static ?int $navigationSort = 1;
     protected static ?string $recordTitleAttribute = 'Cliente';
+
+    protected static ?string $modelLabel = 'Cliente';
+    protected static ?string $pluralModelLabel = 'Clientes';
 
     public static function form(Schema $schema): Schema
     {
@@ -43,7 +49,8 @@ class ClienteResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            MascotasRelationManager::class,
+            CitasRelationManager::class,
         ];
     }
 

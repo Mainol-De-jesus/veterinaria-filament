@@ -24,7 +24,12 @@ class CirugiasResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
+    protected static ?int $navigationSort = 5;
     protected static ?string $recordTitleAttribute = 'Cirugia';
+
+    protected static ?string $modelLabel = 'Cirugía';
+    protected static ?string $pluralModelLabel = 'Cirugías';
 
     public static function form(Schema $schema): Schema
     {

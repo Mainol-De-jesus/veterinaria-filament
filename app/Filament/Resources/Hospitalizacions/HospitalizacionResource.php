@@ -22,7 +22,12 @@ class HospitalizacionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
+    protected static ?int $navigationSort = 4;
     protected static ?string $recordTitleAttribute = 'Hospitalizacion';
+
+    protected static ?string $modelLabel = 'Hospitalización';
+    protected static ?string $pluralModelLabel = 'Hospitalizaciones';
 
     public static function form(Schema $schema): Schema
     {

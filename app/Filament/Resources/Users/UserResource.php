@@ -22,8 +22,11 @@ class UserResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
     protected static string|\UnitEnum|null $navigationGroup = 'Administración de personal';
-
+    protected static ?int $navigationSort = 3;
     protected static ?string $recordTitleAttribute = 'User';
+
+    protected static ?string $modelLabel = 'Usuario';
+    protected static ?string $pluralModelLabel = 'Usuarios';
 
     public static function form(Schema $schema): Schema
     {

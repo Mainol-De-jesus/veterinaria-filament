@@ -23,8 +23,11 @@ class CitaResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
     protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 3;
     protected static ?string $recordTitleAttribute = 'motivo';
+
+    protected static ?string $modelLabel = 'Cita';
+    protected static ?string $pluralModelLabel = 'Citas';
 
     public static function form(Schema $schema): Schema
     {

@@ -21,9 +21,12 @@ class EspecieResource extends Resource
     protected static ?string $model = Especie::class;
 
      protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedGlobeAlt;
-     protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
-protected static ?int $navigationSort = 3;
-    protected static ?string $recordTitleAttribute = 'Especie';
+     protected static string|\UnitEnum|null $navigationGroup = 'Configuraciones';
+     protected static ?int $navigationSort = 1;
+     protected static ?string $recordTitleAttribute = 'Especie';
+
+     protected static ?string $modelLabel = 'Especie';
+     protected static ?string $pluralModelLabel = 'Especies';
 
     public static function form(Schema $schema): Schema
     {

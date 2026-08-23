@@ -70,6 +70,9 @@ class AdminPanelProvider extends PanelProvider
                     ->label('Administración de personal'),
 
                 NavigationGroup::make()
+                    ->label('Configuraciones'),
+
+                NavigationGroup::make()
                     ->label('Seguridad'),
 
                 NavigationGroup::make()
