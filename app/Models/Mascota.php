@@ -34,7 +34,27 @@ class Mascota extends Model
         return $this->belongsTo(Raza::class, 'id_raza', 'id_raza');
     }
 
-    /** Relación futura: historial clínico */
-   
-    /** public function historialClinico(): HasMany{ return $this->hasMany(HistorialClinico::class, 'id_mascota', 'id_mascota');}*/
+    /** Relación: historial de consultas médicas */
+    public function consultas(): HasMany
+    {
+        return $this->hasMany(Consulta::class, 'id_mascota', 'id_mascota');
+    }
+
+    /** Relación: historial de vacunaciones */
+    public function vacunaciones(): HasMany
+    {
+        return $this->hasMany(Vacunacion::class, 'id_mascota', 'id_mascota');
+    }
+
+    /** Relación: historial de hospitalizaciones */
+    public function hospitalizaciones(): HasMany
+    {
+        return $this->hasMany(Hospitalizacion::class, 'id_mascota', 'id_mascota');
+    }
+
+    /** Relación: historial de cirugías */
+    public function cirugias(): HasMany
+    {
+        return $this->hasMany(Cirugia::class, 'id_mascota', 'id_mascota');
+    }
 }

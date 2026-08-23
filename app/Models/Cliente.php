@@ -27,6 +27,11 @@ class Cliente extends Model
         return $this->hasMany(Mascota::class, 'id_cliente', 'id_cliente');
     }
 
+    public function citas(): \Illuminate\Database\Eloquent\Relations\HasManyThrough
+    {
+        return $this->hasManyThrough(Cita::class, Mascota::class, 'id_cliente', 'id_mascota', 'id_cliente', 'id_mascota');
+    }
+
     public function getNombreCompletoAttribute(): string
     {
         return "{$this->nombre} {$this->apellido}";
