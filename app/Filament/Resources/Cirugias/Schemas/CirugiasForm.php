@@ -28,13 +28,18 @@ class CirugiasForm
 
                         Select::make('id_empleado')
                             ->relationship('empleado', 'nombre')
+                            ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} {$record->apellido}")
+                            ->searchable()
+                            ->preload()
                             ->label('Cirujano Responsable')
                             ->required(),
 
                         Select::make('id_hospitalizacion')
                             ->relationship('hospitalizacion', 'id_hospitalizacion')
+                            ->getOptionLabelFromRecordUsing(fn ($record) => "Hospitalización #{$record->id_hospitalizacion} - " . ($record->mascota?->nombre ?? 'Mascota') . " (" . ($record->fecha_ingreso ? \Carbon\Carbon::parse($record->fecha_ingreso)->format('d/m/Y') : '') . ")")
                             ->label('Hospitalización asociada')
                             ->searchable()
+                            ->preload()
                             ->nullable(),
                     ]),
 

@@ -153,7 +153,7 @@ class Calendario extends Page
 
             $cita->update([
                 'fecha_hora' => \Carbon\Carbon::parse($nuevaFecha)->toDateTimeString(),
-                'estado' => 'Confirmada'
+                'estado' => 'confirmada'
             ]);
         }
     }

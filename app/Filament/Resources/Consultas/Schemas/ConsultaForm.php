@@ -24,22 +24,39 @@ class ConsultaForm
                 ->schema([
 
                     Select::make('id_cita')
-                        ->label('Cita')
+                        ->label('Cita Asociada (Opcional)')
                         ->relationship('cita', 'id_cita')
+                        ->getOptionLabelFromRecordUsing(fn ($record) => "Cita #{$record->id_cita} - " . ($record->mascota?->nombre ?? 'Mascota') . " (" . ($record->fecha_hora ? \Carbon\Carbon::parse($record->fecha_hora)->format('d/m/Y H:i') : '') . ")")
                         ->searchable()
                         ->preload()
-                        ->required(),
+                        ->nullable()
+                        ->live()
+                        ->afterStateUpdated(function ($state, $set) {
+                            if ($state) {
+                                $cita = \App\Models\Cita::find($state);
+                                if ($cita) {
+                                    $set('id_mascota', $cita->id_mascota);
+                                    if ($cita->id_empleado) {
+                                        $set('id_empleado', $cita->id_empleado);
+                                    }
+                                }
+                            }
+                        }),
 
                     Select::make('id_mascota')
                         ->label('Mascota')
                         ->relationship('mascota', 'nombre')
+                        ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} - " . ($record->cliente?->nombre ?? '') . " " . ($record->cliente?->apellido ?? ''))
                         ->searchable()
+                        ->preload()
                         ->required(),
 
                     Select::make('id_empleado')
                         ->label('Veterinario')
                         ->relationship('veterinario', 'nombre')
+                        ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} {$record->apellido}")
                         ->searchable()
+                        ->preload()
                         ->required(),
                 ]),
 

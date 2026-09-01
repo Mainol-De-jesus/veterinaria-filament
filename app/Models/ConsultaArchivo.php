@@ -115,13 +115,13 @@ class ConsultaArchivo extends Model
     public function getIconoTipoAttribute(): string
     {
         return match ($this->tipo) {
-            'laboratorio' => 'heroicon-o-beaker',
-            'rayos_x'     => 'heroicon-o-photo',
-            'ecografia'   => 'heroicon-o-signal',
-            'foto'        => 'heroicon-o-camera',
-            'pdf'         => 'heroicon-o-document',
-            'resultado'   => 'heroicon-o-clipboard-document',
-            default       => 'heroicon-o-document',
+            'laboratorio'             => 'heroicon-o-beaker',
+            'rayos_x'                 => 'heroicon-o-photo',
+            'ecografia'               => 'heroicon-o-signal',
+            'foto', 'fotos'           => 'heroicon-o-camera',
+            'pdf'                     => 'heroicon-o-document',
+            'resultado', 'resultados' => 'heroicon-o-clipboard-document',
+            default                   => 'heroicon-o-document',
         };
     }
 }

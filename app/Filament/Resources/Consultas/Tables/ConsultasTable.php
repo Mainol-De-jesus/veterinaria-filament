@@ -75,6 +75,16 @@ class ConsultasTable
                                 fn ($q, $date) => $q->whereDate('created_at', '<=', $date)
                             )
                     ),
+            ])
+            ->recordActions([
+                \Filament\Actions\ViewAction::make(),
+                \Filament\Actions\EditAction::make(),
+                \Filament\Actions\Action::make('pdf')
+                    ->label('PDF')
+                    ->icon('heroicon-o-document-arrow-down')
+                    ->color('info')
+                    ->url(fn ($record) => route('consultas.pdf', $record))
+                    ->openUrlInNewTab(),
             ]);
     }
 }

@@ -14,6 +14,12 @@ class ViewConsulta extends ViewRecord
     {
         return [
             EditAction::make(),
+            \Filament\Actions\Action::make('pdf')
+                ->label('Exportar PDF')
+                ->icon('heroicon-o-document-arrow-down')
+                ->color('info')
+                ->url(fn ($record) => route('consultas.pdf', $record))
+                ->openUrlInNewTab(),
         ];
     }
 }

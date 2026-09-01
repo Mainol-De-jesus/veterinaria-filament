@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Razas\Schemas;
 
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -11,11 +12,16 @@ class RazaForm
     {
         return $schema
             ->components([
-                TextInput::make('id_especie')
+                Select::make('id_especie')
+                    ->relationship('especie', 'nombre')
+                    ->searchable()
+                    ->preload()
                     ->required()
-                    ->numeric(),
+                    ->label('Especie'),
+
                 TextInput::make('nombre')
-                    ->required(),
+                    ->required()
+                    ->label('Nombre de la Raza'),
             ]);
     }
 }

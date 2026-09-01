@@ -14,7 +14,7 @@ trait SoftDeletesAudit
         static::deleting(function ($model) {
             if (! $model->isForceDeleting() && Auth::check()) {
                 $model->deleted_by = Auth::id();
-                $model->save();
+                $model->saveQuietly();
             }
         });
     }

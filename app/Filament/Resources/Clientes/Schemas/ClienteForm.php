@@ -13,17 +13,29 @@ class ClienteForm
         return $schema
             ->components([
                 TextInput::make('cedula')
-                    ->required(),
+                    ->required()
+                    ->unique('clientes', 'cedula', ignoreRecord: true)
+                    ->label('Cédula / ID'),
+
                 TextInput::make('nombre')
-                    ->required(),
+                    ->required()
+                    ->label('Nombre'),
+
                 TextInput::make('apellido')
-                    ->required(),
+                    ->required()
+                    ->label('Apellido'),
+
                 TextInput::make('telefono')
-                    ->tel(),
+                    ->tel()
+                    ->label('Teléfono'),
+
                 TextInput::make('email')
-                    ->label('Email address')
-                    ->email(),
+                    ->label('Correo Electrónico')
+                    ->email()
+                    ->unique('clientes', 'email', ignoreRecord: true),
+
                 Textarea::make('direccion')
+                    ->label('Dirección')
                     ->columnSpanFull(),
             ]);
     }

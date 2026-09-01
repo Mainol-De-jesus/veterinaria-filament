@@ -19,23 +19,37 @@ class VacunacionForm
 
             Forms\Components\Select::make('id_mascota')
                 ->relationship('mascota', 'nombre')
+                ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} - " . ($record->cliente?->nombre ?? '') . " " . ($record->cliente?->apellido ?? ''))
                 ->searchable()
+                ->preload()
                 ->required()
                 ->live(),
 
             Forms\Components\Select::make('id_vacuna')
                 ->label('Vacuna')
-                ->options(Vacuna::where('estado', true)->pluck('nombre', 'id_vacuna'))
+                ->relationship('vacuna', 'nombre', function ($query, Get $get) {
+                    $mascotaId = $get('id_mascota');
+                    $query->where('estado', true);
+                    if ($mascotaId) {
+                        $mascota = \App\Models\Mascota::with('raza')->find($mascotaId);
+                        if ($mascota && $mascota->raza && $mascota->raza->id_especie) {
+                            $query->where('id_especie', $mascota->raza->id_especie);
+                        }
+                    }
+                    return $query;
+                })
                 ->searchable()
+                ->preload()
                 ->required()
                 ->live()
                 ->afterStateUpdated(function (Set $set, Get $get, $state) {
                     $vacuna = Vacuna::find($state);
 
-                    if ($vacuna && $get('fecha_aplicacion')) {
+                    $fechaBase = $get('fecha_aplicacion') ?? now()->toDateString();
+                    if ($vacuna && $vacuna->intervalo_refuerzo_dias) {
                         $set(
                             'proxima_fecha',
-                            Carbon::parse($get('fecha_aplicacion'))
+                            Carbon::parse($fechaBase)
                                 ->addDays($vacuna->intervalo_refuerzo_dias)
                                 ->format('Y-m-d')
                         );
@@ -43,12 +57,13 @@ class VacunacionForm
                 }),
 
             Forms\Components\DatePicker::make('fecha_aplicacion')
+                ->default(now())
                 ->required()
                 ->live()
                 ->afterStateUpdated(function (Set $set, Get $get, $state) {
                     $vacuna = Vacuna::find($get('id_vacuna'));
 
-                    if ($vacuna) {
+                    if ($vacuna && $vacuna->intervalo_refuerzo_dias && $state) {
                         $set(
                             'proxima_fecha',
                             Carbon::parse($state)
@@ -59,9 +74,7 @@ class VacunacionForm
                 }),
 
             Forms\Components\DatePicker::make('proxima_fecha')
-                ->disabled()
-                ->dehydrated()
-                ->label('Próxima dosis'),
+                ->label('Próxima dosis (Refuerzo)'),
 
             ComponentsGrid::make(2)->schema([
                 TextInput::make('peso')

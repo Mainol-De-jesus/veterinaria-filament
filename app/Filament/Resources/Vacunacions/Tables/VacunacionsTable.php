@@ -43,15 +43,23 @@ class VacunacionsTable
                         $record->proxima_fecha < now() ? 'danger' : 'success'
                     ),
 
-                // Reemplazo de BadgeColumn (Filament 5)
-                TextColumn::make('estado')
-                    ->label('Estado')
-                    ->formatStateUsing(fn ($record) =>
-                        $record->proxima_fecha < now() ? 'Vencida' : 'Vigente'
-                    )
+                TextColumn::make('estado_vacuna')
+                    ->label('Estado Vacuna')
                     ->badge()
-                    ->color(fn ($record) =>
-                        $record->proxima_fecha < now() ? 'danger' : 'success'
+                    ->formatStateUsing(fn ($state, $record) => 
+                        ($record->proxima_fecha && $record->proxima_fecha < now() && $state !== 'confirmada')
+                            ? 'Vencida'
+                            : ucfirst($state ?? 'pendiente')
+                    )
+                    ->color(fn ($state, $record) => 
+                        ($record->proxima_fecha && $record->proxima_fecha < now() && $state !== 'confirmada')
+                            ? 'danger'
+                            : match ($state) {
+                                'confirmada' => 'success',
+                                'reagendada' => 'primary',
+                                'cancelada'  => 'gray',
+                                default      => 'warning',
+                            }
                     ),
 
                 IconColumn::make('confirmado')
@@ -73,6 +81,7 @@ class VacunacionsTable
                             'confirmado' => true,
                             'fecha_confirmacion' => now(),
                             'metodo_confirmacion' => 'manual',
+                            'estado_vacuna' => 'confirmada',
                         ])
                     )
                     ->color('success'),
@@ -90,12 +99,13 @@ class VacunacionsTable
                             'fecha_anterior'  => $record->proxima_fecha,
                             'fecha_nueva'     => $data['nueva_fecha'],
                             'motivo'          => $data['motivo'],
-                            'usuario_id' => Auth::id(),
+                            'usuario_id'      => Auth::id(),
                         ]);
 
                         $record->update([
                             'proxima_fecha' => $data['nueva_fecha'],
                             'confirmado'    => false,
+                            'estado_vacuna' => 'reagendada',
                         ]);
                     })
                     ->color('warning'),

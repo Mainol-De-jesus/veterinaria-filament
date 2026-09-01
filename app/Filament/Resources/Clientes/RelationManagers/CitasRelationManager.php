@@ -63,13 +63,13 @@ class CitasRelationManager extends RelationManager
 
             Forms\Components\Select::make('estado')
                 ->options([
-                    'Pendiente' => 'Pendiente',
-                    'Confirmada' => 'Confirmada',
-                    'Cancelada' => 'Cancelada',
-                    'Atendida' => 'Atendida',
+                    'pendiente' => 'Pendiente',
+                    'confirmada' => 'Confirmada',
+                    'cancelada' => 'Cancelada',
+                    'atendida' => 'Atendida',
                 ])
                 ->required()
-                ->default('Pendiente')
+                ->default('pendiente')
                 ->label('Estado'),
         ]);
     }
@@ -93,11 +93,11 @@ class CitasRelationManager extends RelationManager
                     ->label('Motivo'),
                 Tables\Columns\TextColumn::make('estado')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'Pendiente' => 'warning',
-                        'Confirmada' => 'success',
-                        'Cancelada' => 'danger',
-                        'Atendida' => 'gray',
+                    ->color(fn (string $state): string => match (strtolower($state)) {
+                        'pendiente' => 'warning',
+                        'confirmada' => 'success',
+                        'cancelada' => 'danger',
+                        'atendida' => 'gray',
                         default => 'gray',
                     })
                     ->label('Estado'),

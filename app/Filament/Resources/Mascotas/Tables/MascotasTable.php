@@ -15,23 +15,40 @@ class MascotasTable
     {
         return $table
             ->columns([
-                TextColumn::make('id_cliente')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('id_raza')
-                    ->numeric()
-                    ->sortable(),
                 TextColumn::make('nombre')
-                    ->searchable(),
+                    ->label('Nombre')
+                    ->searchable()
+                    ->weight('bold')
+                    ->sortable(),
+                TextColumn::make('cliente.nombre_completo')
+                    ->label('Propietario')
+                    ->searchable(['nombre', 'apellido'])
+                    ->sortable(),
+                TextColumn::make('raza.especie.nombre')
+                    ->label('Especie')
+                    ->sortable(),
+                TextColumn::make('raza.nombre')
+                    ->label('Raza')
+                    ->sortable(),
                 TextColumn::make('sexo')
-                    ->badge(),
+                    ->label('Sexo')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'M' => 'info',
+                        'H' => 'danger',
+                        default => 'gray',
+                    }),
                 TextColumn::make('color')
+                    ->label('Color / Señas')
                     ->searchable(),
                 TextColumn::make('fecha_nacimiento')
-                    ->date()
+                    ->label('Fecha Nacimiento')
+                    ->date('d/m/Y')
                     ->sortable(),
                 TextColumn::make('peso')
-                    ->numeric()
+                    ->label('Peso')
+                    ->numeric(2)
+                    ->suffix(' kg')
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()

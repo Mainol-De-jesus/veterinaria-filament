@@ -31,20 +31,34 @@ class HospitalizacionForm
                     ->schema([
                         Select::make('id_mascota')
                             ->relationship('mascota', 'nombre')
+                            ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} - " . ($record->cliente?->nombre ?? '') . " " . ($record->cliente?->apellido ?? ''))
                             ->searchable()
                             ->preload()
-                            ->required(),
+                            ->required()
+                            ->live()
+                            ->afterStateUpdated(function ($state, $set) {
+                                if ($state) {
+                                    $mascota = \App\Models\Mascota::find($state);
+                                    if ($mascota && $mascota->id_cliente) {
+                                        $set('id_cliente', $mascota->id_cliente);
+                                    }
+                                }
+                            }),
 
                         Select::make('id_cliente')
                             ->relationship('cliente', 'nombre')
+                            ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} {$record->apellido} (Cédula: {$record->cedula})")
+                            ->label('Propietario Responsable')
                             ->searchable()
                             ->preload()
                             ->required(),
 
                         Select::make('id_empleado')
                             ->relationship('empleado', 'nombre')
+                            ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} {$record->apellido}")
                             ->label('Veterinario Responsable')
                             ->searchable()
+                            ->preload()
                             ->required(),
                     ]),
 

@@ -13,21 +13,45 @@ class MascotaForm
     {
         return $schema
             ->components([
-                TextInput::make('id_cliente')
+                Select::make('id_cliente')
+                    ->relationship('cliente', 'nombre')
+                    ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} {$record->apellido} (Cédula: {$record->cedula})")
+                    ->searchable()
+                    ->preload()
                     ->required()
-                    ->numeric(),
-                TextInput::make('id_raza')
+                    ->label('Propietario'),
+
+                Select::make('id_raza')
+                    ->relationship('raza', 'nombre')
+                    ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} (" . ($record->especie?->nombre ?? 'N/A') . ")")
+                    ->searchable()
+                    ->preload()
                     ->required()
-                    ->numeric(),
+                    ->label('Raza'),
+
                 TextInput::make('nombre')
-                    ->required(),
+                    ->required()
+                    ->label('Nombre de la Mascota'),
+
                 Select::make('sexo')
-                    ->options(['M' => 'M', 'H' => 'H'])
-                    ->required(),
-                TextInput::make('color'),
-                DatePicker::make('fecha_nacimiento'),
+                    ->options([
+                        'M' => 'Macho (M)',
+                        'H' => 'Hembra (H)',
+                    ])
+                    ->required()
+                    ->label('Sexo'),
+
+                TextInput::make('color')
+                    ->label('Color / Señas'),
+
+                DatePicker::make('fecha_nacimiento')
+                    ->label('Fecha de Nacimiento'),
+
                 TextInput::make('peso')
-                    ->numeric(),
+                    ->numeric()
+                    ->step(0.01)
+                    ->suffix('kg')
+                    ->label('Peso Actual'),
             ]);
     }
 }

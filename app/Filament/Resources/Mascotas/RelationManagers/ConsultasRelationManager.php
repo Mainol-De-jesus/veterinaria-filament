@@ -73,11 +73,10 @@ class ConsultasRelationManager extends RelationManager
 
             Forms\Components\Select::make('estado')
                 ->options([
-                    'pendiente' => 'Pendiente',
-                    'completada' => 'Completada',
-                    'cancelada' => 'Cancelada',
+                    'abierta' => 'Abierta',
+                    'cerrada' => 'Cerrada',
                 ])
-                ->default('completada')
+                ->default('abierta')
                 ->required()
                 ->label('Estado'),
         ]);
@@ -106,9 +105,8 @@ class ConsultasRelationManager extends RelationManager
                 Tables\Columns\TextColumn::make('estado')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
-                        'pendiente' => 'warning',
-                        'completada' => 'success',
-                        'cancelada' => 'danger',
+                        'abierta' => 'warning',
+                        'cerrada' => 'success',
                         default => 'gray',
                     })
                     ->label('Estado'),

@@ -20,27 +20,33 @@ class ArchivosRelationManager extends RelationManager
             Forms\Components\Select::make('tipo')
                 ->options([
                     'laboratorio' => 'Laboratorio',
-                    'rayos_x' => 'Rayos X',
-                    'ecografia' => 'Ecografía',
-                    'fotos' => 'Fotos',
-                    'pdf' => 'PDF',
-                    'resultados' => 'Resultados',
+                    'rayos_x'     => 'Rayos X',
+                    'ecografia'   => 'Ecografía',
+                    'fotos'       => 'Fotos',
+                    'pdf'         => 'PDF',
+                    'resultados'  => 'Resultados',
                 ])
                 ->required(),
 
             Forms\Components\FileUpload::make('archivo')
                 ->directory('consultas')
+                ->storeFileNamesIn('nombre_original')
                 ->downloadable()
                 ->openable()
                 ->required(),
 
             Forms\Components\TextInput::make('nombre_original')
-                ->label('Nombre original')
-                ->required(),
+                ->label('Nombre del archivo')
+                ->placeholder('Auto-detectado del archivo subido')
+                ->dehydrated(fn ($state) => filled($state)),
 
-            Forms\Components\Textarea::make('descripcion')->columnSpanFull(),
+            Forms\Components\Textarea::make('descripcion')
+                ->label('Descripción / Comentarios')
+                ->columnSpanFull(),
 
-            Forms\Components\DatePicker::make('fecha_estudio'),
+            Forms\Components\DatePicker::make('fecha_estudio')
+                ->label('Fecha del Estudio')
+                ->default(now()),
         ]);
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Empleados\Schemas;
 
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -13,22 +14,41 @@ class EmpleadoForm
     {
         return $schema
             ->components([
-                TextInput::make('id_puesto')
+                Select::make('id_puesto')
+                    ->relationship('puesto', 'nombre')
+                    ->searchable()
+                    ->preload()
                     ->required()
-                    ->numeric(),
+                    ->label('Puesto / Cargo'),
+
                 TextInput::make('cedula')
-                    ->required(),
+                    ->required()
+                    ->unique('empleados', 'cedula', ignoreRecord: true)
+                    ->label('Cédula / ID'),
+
                 TextInput::make('nombre')
-                    ->required(),
+                    ->required()
+                    ->label('Nombre'),
+
                 TextInput::make('apellido')
-                    ->required(),
+                    ->required()
+                    ->label('Apellido'),
+
                 TextInput::make('telefono')
-                    ->tel(),
+                    ->tel()
+                    ->label('Teléfono'),
+
                 TextInput::make('email')
-                    ->label('Email address')
-                    ->email(),
-                DatePicker::make('fecha_ingreso'),
+                    ->label('Correo Electrónico')
+                    ->email()
+                    ->unique('empleados', 'email', ignoreRecord: true),
+
+                DatePicker::make('fecha_ingreso')
+                    ->label('Fecha de Ingreso'),
+
                 Toggle::make('activo')
+                    ->default(true)
+                    ->label('Empleado Activo')
                     ->required(),
             ]);
     }

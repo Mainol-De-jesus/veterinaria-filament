@@ -20,7 +20,14 @@ class VacunacionesRelationManager extends RelationManager
     {
         return $schema->components([
             Forms\Components\Select::make('id_vacuna')
-                ->relationship('vacuna', 'nombre')
+                ->relationship('vacuna', 'nombre', fn ($query, $livewire) => 
+                    $query->where('estado', true)->when(
+                        $livewire->getOwnerRecord()->raza?->id_especie,
+                        fn ($q, $especieId) => $q->where('id_especie', $especieId)
+                    )
+                )
+                ->searchable()
+                ->preload()
                 ->required()
                 ->label('Vacuna'),
 
