@@ -6,11 +6,15 @@ use App\Filament\Resources\ActivityLogResource\Pages;
 use App\Models\ActivityLog;
 use BackedEnum;
 use Filament\Resources\Resource;
+use Filament\Actions\ViewAction;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Filament\Tables;
-use Filament\Infolists;
 
 class ActivityLogResource extends Resource
 {
@@ -43,19 +47,19 @@ class ActivityLogResource extends Resource
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('created_at')
                     ->label('Fecha / Hora')
                     ->dateTime('d/m/Y H:i:s')
                     ->sortable()
                     ->searchable(),
 
-                Tables\Columns\TextColumn::make('user.name')
+                TextColumn::make('user.name')
                     ->label('Usuario')
                     ->sortable()
                     ->searchable()
                     ->default('Sistema'),
 
-                Tables\Columns\TextColumn::make('action')
+                TextColumn::make('action')
                     ->label('Acción')
                     ->badge()
                     ->color(fn (string $state): string => match (strtolower($state)) {
@@ -71,24 +75,24 @@ class ActivityLogResource extends Resource
                         default    => ucfirst($state),
                     }),
 
-                Tables\Columns\TextColumn::make('model_type')
+                TextColumn::make('model_type')
                     ->label('Modelo Afectado')
                     ->formatStateUsing(fn (string $state): string => class_basename($state))
                     ->sortable()
                     ->searchable(),
 
-                Tables\Columns\TextColumn::make('model_id')
+                TextColumn::make('model_id')
                     ->label('ID del Registro')
                     ->numeric()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('changes')
+                TextColumn::make('changes')
                     ->label('Detalle de Cambios')
                     ->limit(60)
                     ->formatStateUsing(fn ($state): string => is_array($state) ? json_encode($state, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) : ($state ?? '-')),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('action')
+                SelectFilter::make('action')
                     ->label('Tipo de Acción')
                     ->options([
                         'created' => 'Creados',
@@ -96,30 +100,30 @@ class ActivityLogResource extends Resource
                         'deleted' => 'Eliminados',
                     ]),
 
-                Tables\Filters\SelectFilter::make('user_id')
+                SelectFilter::make('user_id')
                     ->label('Usuario')
                     ->relationship('user', 'name'),
             ])
             ->recordActions([
-                Tables\Actions\ViewAction::make(),
+                ViewAction::make(),
             ]);
     }
 
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
-            Infolists\Components\Section::make('Información del Evento')
+            Section::make('Información del Evento')
                 ->schema([
-                    Infolists\Components\Grid::make(3)->schema([
-                        Infolists\Components\TextEntry::make('created_at')
+                    Grid::make(3)->schema([
+                        TextEntry::make('created_at')
                             ->label('Fecha y Hora')
                             ->dateTime('d/m/Y H:i:s'),
 
-                        Infolists\Components\TextEntry::make('user.name')
+                        TextEntry::make('user.name')
                             ->label('Usuario Responsable')
                             ->default('Sistema'),
 
-                        Infolists\Components\TextEntry::make('action')
+                        TextEntry::make('action')
                             ->label('Acción Realizada')
                             ->badge()
                             ->color(fn (string $state): string => match (strtolower($state)) {
@@ -136,19 +140,19 @@ class ActivityLogResource extends Resource
                             }),
                     ]),
 
-                    Infolists\Components\Grid::make(2)->schema([
-                        Infolists\Components\TextEntry::make('model_type')
+                    Grid::make(2)->schema([
+                        TextEntry::make('model_type')
                             ->label('Modelo Afectado')
                             ->formatStateUsing(fn (string $state): string => class_basename($state)),
 
-                        Infolists\Components\TextEntry::make('model_id')
+                        TextEntry::make('model_id')
                             ->label('ID del Registro'),
                     ]),
                 ]),
 
-            Infolists\Components\Section::make('Detalle de Cambios')
+            Section::make('Detalle de Cambios')
                 ->schema([
-                    Infolists\Components\TextEntry::make('changes')
+                    TextEntry::make('changes')
                         ->label('Campos Modificados')
                         ->columnSpanFull()
                         ->formatStateUsing(function ($state): string {

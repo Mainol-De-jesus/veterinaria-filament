@@ -58,7 +58,7 @@ class Calendario extends Page
                             ->addMinutes($vac->duracion_minutos ?? 15)
                             ->toDateTimeString()
                         : null,
-                    'url' => route('filament.admin.resources.vacunacions.view', $vac),
+                    'url' => \App\Filament\Resources\Vacunacions\VacunacionResource::getUrl('view', ['record' => $vac]),
                     'backgroundColor' => $color,
                     'borderColor' => $color,
                 ];
@@ -115,7 +115,7 @@ class Calendario extends Page
                     'title' => '📅 ' . ($cita->mascota->nombre ?? 'Mascota') . ' - ' . $motivoLabel,
                     'start' => $inicio,
                     'end' => \Carbon\Carbon::parse($inicio)->addMinutes(30)->toDateTimeString(), // 30 mins por defecto
-                    'url' => route('filament.admin.resources.citas.view', $cita),
+                    'url' => \App\Filament\Resources\Citas\CitaResource::getUrl('view', ['record' => $cita]),
                     'backgroundColor' => $color,
                     'borderColor' => $color,
                 ];
@@ -145,7 +145,7 @@ class Calendario extends Page
                     'title'           => '🔪 ' . ($cirugia->mascota->nombre ?? 'Mascota') . ' - ' . ($cirugia->tipo_cirugia ?? 'Cirugía'),
                     'start'           => $inicio,
                     'end'             => \Carbon\Carbon::parse($inicio)->addHours(2)->toDateTimeString(),
-                    'url'             => route('filament.admin.resources.cirugias.view', $cirugia),
+                    'url'             => \App\Filament\Resources\Cirugias\CirugiasResource::getUrl('view', ['record' => $cirugia]),
                     'backgroundColor' => $color,
                     'borderColor'     => $color,
                 ];
@@ -176,7 +176,7 @@ class Calendario extends Page
                     'title'           => '🏥 ' . ($hosp->mascota->nombre ?? 'Mascota') . ' (Jaula ' . ($hosp->jaula_numero ?? 'N/A') . ')',
                     'start'           => $inicio,
                     'end'             => $fin,
-                    'url'             => route('filament.admin.resources.hospitalizacions.view', $hosp),
+                    'url'             => \App\Filament\Resources\Hospitalizacions\HospitalizacionResource::getUrl('view', ['record' => $hosp]),
                     'backgroundColor' => $color,
                     'borderColor'     => $color,
                 ];
