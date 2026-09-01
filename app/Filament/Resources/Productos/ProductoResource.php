@@ -52,6 +52,6 @@ class ProductoResource extends Resource
 
     public static function getGloballySearchableAttributes(): array
     {
-        return ['codigo', 'nombre', 'categoria', 'lote'];
+        return ['codigo', 'nombre', 'lote'];
     }
 }

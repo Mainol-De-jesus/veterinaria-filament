@@ -30,9 +30,13 @@ class ProductosTable
                     ->weight('bold')
                     ->sortable(),
 
-                TextColumn::make('categoria')
+                TextColumn::make('categoria.nombre')
                     ->label('Categoría')
                     ->badge()
+                    ->color(fn ($record) => $record->categoria?->color ?? 'gray')
+                    ->formatStateUsing(fn ($state, $record) =>
+                        ($record->categoria?->icono ?? '') . ' ' . $state
+                    )
                     ->sortable(),
 
                 TextColumn::make('stock_actual')
@@ -58,20 +62,19 @@ class ProductosTable
             ])
             ->defaultSort('nombre')
             ->filters([
-                SelectFilter::make('categoria')
-                    ->options([
-                        'Medicamento'          => 'Medicamento',
-                        'Vacuna'               => 'Vacuna',
-                        'Servicio Médico'      => 'Servicio Médico',
-                        'Laboratorio / Imagen' => 'Laboratorio / Imagen',
-                        'Alimento'             => 'Alimento',
-                        'Insumo'               => 'Insumo',
-                        'Accesorio'            => 'Accesorio / Estética',
-                    ]),
+                SelectFilter::make('id_categoria')
+                    ->label('Categoría')
+                    ->relationship('categoria', 'nombre')
+                    ->searchable()
+                    ->preload(),
 
                 Filter::make('bajo_stock')
                     ->label('⚠️ Bajo Stock')
                     ->query(fn (Builder $query) => $query->whereColumn('stock_actual', '<=', 'stock_minimo')),
+
+                Filter::make('sin_categoria')
+                    ->label('Sin categoría asignada')
+                    ->query(fn (Builder $query) => $query->whereNull('id_categoria')),
             ])
             ->recordActions([
                 ViewAction::make(),

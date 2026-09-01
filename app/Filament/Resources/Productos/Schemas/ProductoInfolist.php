@@ -18,7 +18,13 @@ class ProductoInfolist
                     Grid::make(3)->schema([
                         TextEntry::make('codigo')->label('Código'),
                         TextEntry::make('nombre')->label('Nombre'),
-                        TextEntry::make('categoria')->badge()->label('Categoría'),
+                        TextEntry::make('categoria.nombre')
+                            ->badge()
+                            ->color(fn ($record) => $record->categoria?->color ?? 'gray')
+                            ->formatStateUsing(fn ($state, $record) =>
+                                ($record->categoria?->icono ?? '') . ' ' . $state
+                            )
+                            ->label('Categoría'),
                     ]),
                     Grid::make(4)->schema([
                         TextEntry::make('stock_actual')->label('Stock Actual'),

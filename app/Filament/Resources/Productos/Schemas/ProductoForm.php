@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Productos\Schemas;
 
+use App\Models\Categoria;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -31,20 +32,35 @@ class ProductoForm
                             ->required()
                             ->maxLength(255),
 
-                        Select::make('categoria')
-                            ->label('Categoría / Tipo de Ítem')
-                            ->options([
-                                'Medicamento'          => '💊 Medicamento',
-                                'Vacuna'               => '💉 Vacuna',
-                                'Servicio Médico'      => '🩺 Servicio Médico (Consulta, Procedimiento)',
-                                'Laboratorio / Imagen' => '🧪 Laboratorio / Rayos X / Ecografía',
-                                'Alimento'             => '🥩 Alimento / Nutrición',
-                                'Insumo'               => '🩹 Insumo Médico',
-                                'Accesorio'            => '✂️ Peluquería / Higiene / Accesorio',
-                            ])
-                            ->default('Medicamento')
+                        Select::make('id_categoria')
+                            ->label('Categoría')
+                            ->relationship('categoria', 'nombre')
+                            ->getOptionLabelFromRecordUsing(
+                                fn (Categoria $record) => "{$record->icono} {$record->nombre}"
+                            )
+                            ->searchable()
+                            ->preload()
                             ->required()
-                            ->live(),
+                            ->createOptionForm([
+                                TextInput::make('icono')
+                                    ->label('Ícono (emoji)')
+                                    ->default('📦')
+                                    ->required(),
+                                TextInput::make('nombre')
+                                    ->label('Nombre')
+                                    ->required(),
+                                Select::make('color')
+                                    ->label('Color')
+                                    ->options([
+                                        'gray'    => 'Gris',
+                                        'primary' => 'Azul',
+                                        'success' => 'Verde',
+                                        'warning' => 'Amarillo',
+                                        'danger'  => 'Rojo',
+                                        'info'    => 'Celeste',
+                                    ])
+                                    ->default('gray'),
+                            ]),
 
                         Textarea::make('descripcion')
                             ->label('Descripción')
