@@ -29,6 +29,11 @@ class FacturaResource extends Resource
         return FacturaForm::configure($schema);
     }
 
+    public static function infolist(Schema $schema): Schema
+    {
+        return \App\Filament\Resources\Facturas\Schemas\FacturaInfolist::configure($schema);
+    }
+
     public static function table(Table $table): Table
     {
         return FacturasTable::configure($table);
