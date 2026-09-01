@@ -17,7 +17,12 @@ class RazaForm
                     ->searchable()
                     ->preload()
                     ->required()
-                    ->label('Especie'),
+                    ->label('Especie')
+                    ->createOptionForm([
+                        TextInput::make('nombre')
+                            ->required()
+                            ->label('Nombre de la Especie (Ej: Canino, Felino, Ave)'),
+                    ]),
 
                 TextInput::make('nombre')
                     ->required()

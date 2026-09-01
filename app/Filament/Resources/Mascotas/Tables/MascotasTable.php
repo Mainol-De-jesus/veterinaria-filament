@@ -65,6 +65,18 @@ class MascotasTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
+                \Filament\Actions\Action::make('carnet_vacunas')
+                    ->label('Carnet Vacunas')
+                    ->icon('heroicon-o-shield-check')
+                    ->color('success')
+                    ->url(fn ($record) => route('mascotas.carnet-vacunas-pdf', $record))
+                    ->openUrlInNewTab(),
+                \Filament\Actions\Action::make('ficha_clinica')
+                    ->label('Ficha Clínica')
+                    ->icon('heroicon-o-document-text')
+                    ->color('info')
+                    ->url(fn ($record) => route('mascotas.ficha-clinica-pdf', $record))
+                    ->openUrlInNewTab(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

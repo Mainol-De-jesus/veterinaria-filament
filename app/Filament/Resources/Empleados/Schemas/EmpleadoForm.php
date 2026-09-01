@@ -21,6 +21,13 @@ class EmpleadoForm
                     ->required()
                     ->label('Puesto / Cargo'),
 
+                Select::make('user_id')
+                    ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
+                    ->nullable()
+                    ->label('Usuario de Sistema Vinculado'),
+
                 TextInput::make('cedula')
                     ->required()
                     ->unique('empleados', 'cedula', ignoreRecord: true)

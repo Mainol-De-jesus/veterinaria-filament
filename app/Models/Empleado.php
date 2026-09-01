@@ -11,6 +11,7 @@ class Empleado extends Model
     protected $primaryKey = 'id_empleado';
 
     protected $fillable = [
+        'user_id',
         'id_puesto',
         'cedula',
         'nombre',
@@ -25,6 +26,12 @@ class Empleado extends Model
     public function puesto(): BelongsTo
     {
         return $this->belongsTo(Puesto::class, 'id_puesto', 'id_puesto');
+    }
+
+    /** Empleado se vincula con un Usuario de sistema */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     /** Nombre completo útil para selects */

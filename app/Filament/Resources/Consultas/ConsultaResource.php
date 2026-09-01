@@ -36,6 +36,20 @@ class ConsultaResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'id_consulta';
 
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['id_consulta', 'mascota.nombre', 'diagnostico_definitivo', 'diagnostico_presuntivo'];
+    }
+
+    public static function getGlobalSearchResultDetails(\Illuminate\Database\Eloquent\Model $record): array
+    {
+        return [
+            'Mascota'     => $record->mascota?->nombre ?? 'N/A',
+            'Veterinario' => $record->veterinario?->nombre ?? 'N/A',
+            'Diagnóstico' => $record->diagnostico_definitivo ?? $record->diagnostico_presuntivo ?? 'Sin diagnóstico',
+        ];
+    }
+
     public static function form(Schema $schema): Schema
     {
         return ConsultaForm::configure($schema);

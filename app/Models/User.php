@@ -45,4 +45,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function empleado(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Empleado::class, 'user_id');
+    }
 }

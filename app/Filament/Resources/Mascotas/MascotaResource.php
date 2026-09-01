@@ -28,7 +28,20 @@ class MascotaResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHeart;
     protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
     protected static ?int $navigationSort = 2;
-    protected static ?string $recordTitleAttribute = 'Mascota';
+    protected static ?string $recordTitleAttribute = 'nombre';
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['nombre', 'color', 'cliente.nombre', 'cliente.cedula'];
+    }
+
+    public static function getGlobalSearchResultDetails(\Illuminate\Database\Eloquent\Model $record): array
+    {
+        return [
+            'Propietario' => $record->cliente ? "{$record->cliente->nombre} {$record->cliente->apellido}" : 'N/A',
+            'Especie'     => $record->raza?->especie?->nombre ?? 'N/A',
+        ];
+    }
 
     protected static ?string $modelLabel = 'Mascota';
     protected static ?string $pluralModelLabel = 'Mascotas';

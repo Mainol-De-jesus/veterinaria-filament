@@ -19,15 +19,58 @@ class MascotaForm
                     ->searchable()
                     ->preload()
                     ->required()
-                    ->label('Propietario'),
+                    ->label('Propietario')
+                    ->createOptionForm([
+                        TextInput::make('cedula')
+                            ->required()
+                            ->unique('clientes', 'cedula')
+                            ->label('Cédula / ID'),
+                        TextInput::make('nombre')
+                            ->required()
+                            ->label('Nombre'),
+                        TextInput::make('apellido')
+                            ->required()
+                            ->label('Apellido'),
+                        TextInput::make('telefono')
+                            ->tel()
+                            ->label('Teléfono'),
+                        TextInput::make('email')
+                            ->email()
+                            ->unique('clientes', 'email')
+                            ->label('Correo Electrónico'),
+                    ]),
+
+                Select::make('id_especie_filter')
+                    ->label('Filtrar por Especie')
+                    ->options(\App\Models\Especie::pluck('nombre', 'id_especie'))
+                    ->searchable()
+                    ->preload()
+                    ->live()
+                    ->dehydrated(false)
+                    ->afterStateUpdated(fn ($set) => $set('id_raza', null)),
 
                 Select::make('id_raza')
-                    ->relationship('raza', 'nombre')
+                    ->label('Raza')
+                    ->relationship('raza', 'nombre', function ($query, $get) {
+                        $especieId = $get('id_especie_filter');
+                        if ($especieId) {
+                            $query->where('id_especie', $especieId);
+                        }
+                        return $query;
+                    })
                     ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->nombre} (" . ($record->especie?->nombre ?? 'N/A') . ")")
                     ->searchable()
                     ->preload()
                     ->required()
-                    ->label('Raza'),
+                    ->createOptionForm([
+                        Select::make('id_especie')
+                            ->relationship('especie', 'nombre')
+                            ->required()
+                            ->label('Especie'),
+                        TextInput::make('nombre')
+                            ->required()
+                            ->label('Nombre de la Raza'),
+                    ]),
 
                 TextInput::make('nombre')
                     ->required()

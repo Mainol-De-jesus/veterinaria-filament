@@ -26,7 +26,20 @@ class ClienteResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUser;
     protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
     protected static ?int $navigationSort = 1;
-    protected static ?string $recordTitleAttribute = 'Cliente';
+    protected static ?string $recordTitleAttribute = 'nombre';
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['cedula', 'nombre', 'apellido', 'telefono', 'email'];
+    }
+
+    public static function getGlobalSearchResultDetails(\Illuminate\Database\Eloquent\Model $record): array
+    {
+        return [
+            'Cédula'   => $record->cedula,
+            'Teléfono' => $record->telefono ?? 'N/A',
+        ];
+    }
 
     protected static ?string $modelLabel = 'Cliente';
     protected static ?string $pluralModelLabel = 'Clientes';

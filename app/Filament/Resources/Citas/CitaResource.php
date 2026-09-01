@@ -26,6 +26,20 @@ class CitaResource extends Resource
     protected static ?int $navigationSort = 3;
     protected static ?string $recordTitleAttribute = 'motivo';
 
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['motivo', 'estado', 'mascota.nombre', 'cliente.nombre'];
+    }
+
+    public static function getGlobalSearchResultDetails(\Illuminate\Database\Eloquent\Model $record): array
+    {
+        return [
+            'Mascota' => $record->mascota?->nombre ?? 'N/A',
+            'Fecha'   => $record->fecha_cita ? \Carbon\Carbon::parse($record->fecha_cita)->format('d/m/Y') : 'N/A',
+            'Estado'  => ucfirst($record->estado),
+        ];
+    }
+
     protected static ?string $modelLabel = 'Cita';
     protected static ?string $pluralModelLabel = 'Citas';
 

@@ -122,7 +122,68 @@ class Calendario extends Page
             })
             ->toArray();
 
-        return array_merge($vacunaciones, $citas);
+        // 3. Recuperar Cirugías Programadas
+        $cirugias = \App\Models\Cirugia::with(['mascota', 'cirujano'])
+            ->whereNotNull('fecha_cirugia')
+            ->get()
+            ->map(function ($cirugia) {
+                $inicio = $cirugia->fecha_cirugia instanceof \Carbon\Carbon 
+                    ? $cirugia->fecha_cirugia->toDateString() 
+                    : \Carbon\Carbon::parse($cirugia->fecha_cirugia)->toDateString();
+
+                $hora = $cirugia->hora_estimada ?? '09:00:00';
+                $inicio .= ' ' . $hora;
+
+                $color = match (strtolower($cirugia->estado ?? '')) {
+                    'realizada' => '#059669',
+                    'cancelada' => '#6b7280',
+                    default     => '#e11d48', // Cirugía programada en rojo/rosa
+                };
+
+                return [
+                    'id'              => 'cir_' . $cirugia->id_cirugia,
+                    'title'           => '🔪 ' . ($cirugia->mascota->nombre ?? 'Mascota') . ' - ' . ($cirugia->tipo_cirugia ?? 'Cirugía'),
+                    'start'           => $inicio,
+                    'end'             => \Carbon\Carbon::parse($inicio)->addHours(2)->toDateTimeString(),
+                    'url'             => route('filament.admin.resources.cirugias.view', $cirugia),
+                    'backgroundColor' => $color,
+                    'borderColor'     => $color,
+                ];
+            })
+            ->toArray();
+
+        // 4. Recuperar Hospitalizaciones
+        $hospitalizaciones = \App\Models\Hospitalizacion::with(['mascota', 'veterinario'])
+            ->whereNotNull('fecha_ingreso')
+            ->get()
+            ->map(function ($hosp) {
+                $inicio = $hosp->fecha_ingreso instanceof \Carbon\Carbon 
+                    ? $hosp->fecha_ingreso->toDateString() 
+                    : \Carbon\Carbon::parse($hosp->fecha_ingreso)->toDateString();
+
+                $fin = $hosp->fecha_alta
+                    ? (\Carbon\Carbon::parse($hosp->fecha_alta)->toDateString() . ' 23:59:59')
+                    : null;
+
+                $color = match (strtolower($hosp->estado ?? '')) {
+                    'alta'      => '#10b981',
+                    'fallecido' => '#1f2937',
+                    default     => '#0891b2', // Hospitalizado activo en azul cyan
+                };
+
+                return [
+                    'id'              => 'hosp_' . $hosp->id_hospitalizacion,
+                    'title'           => '🏥 ' . ($hosp->mascota->nombre ?? 'Mascota') . ' (Jaula ' . ($hosp->jaula_numero ?? 'N/A') . ')',
+                    'start'           => $inicio,
+                    'end'             => $fin,
+                    'url'             => route('filament.admin.resources.hospitalizacions.view', $hosp),
+                    'backgroundColor' => $color,
+                    'borderColor'     => $color,
+                ];
+            })
+            ->toArray();
+
+        return array_merge($vacunaciones, $citas, $cirugias, $hospitalizaciones);
     }
 
     public function reagendarEvento($id, $nuevaFecha)

@@ -13,6 +13,7 @@ class Receta extends Model
 
     protected $fillable = [
         'id_consulta',
+        'id_producto',
         'medicamento',
         'dosis',
         'unidad_medida',
@@ -38,10 +39,10 @@ class Receta extends Model
         return $this->belongsTo(Consulta::class, 'id_consulta');
     }
 
-    /* public function producto()
+    public function producto()
     {
         return $this->belongsTo(Producto::class, 'id_producto');
-    }*/
+    }
 
     public function creador()
     {

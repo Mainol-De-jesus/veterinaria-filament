@@ -18,7 +18,25 @@ class RecetasRelationManager extends RelationManager
     {
         return $schema->components([
 
+            Forms\Components\Select::make('id_producto')
+                ->label('Medicamento del Inventario')
+                ->relationship('producto', 'nombre', fn ($query) => $query->where('activo', true))
+                ->searchable()
+                ->preload()
+                ->nullable()
+                ->live()
+                ->afterStateUpdated(function ($state, $set) {
+                    if ($state) {
+                        $producto = \App\Models\Producto::find($state);
+                        if ($producto) {
+                            $set('medicamento', $producto->nombre);
+                        }
+                    }
+                })
+                ->helperText('Opcional: al seleccionar un producto del inventario se auto-completa el nombre.'),
+
             Forms\Components\TextInput::make('medicamento')
+                ->label('Nombre del Medicamento')
                 ->required()
                 ->maxLength(255),
 
@@ -28,36 +46,45 @@ class RecetasRelationManager extends RelationManager
 
             Forms\Components\Select::make('unidad_medida')
                 ->options([
-                    'mg' => 'mg',
-                    'g' => 'g',
-                    'ml' => 'ml',
-                    'cc' => 'cc',
+                    'mg'      => 'mg',
+                    'g'       => 'g',
+                    'ml'      => 'ml',
+                    'cc'      => 'cc',
                     'tableta' => 'Tableta',
+                    'capsula' => 'Cápsula',
+                    'gotas'   => 'Gotas',
                 ])
                 ->required(),
 
-            Forms\Components\TextInput::make('via_administracion'),
+            Forms\Components\TextInput::make('via_administracion')
+                ->label('Vía de Administración'),
 
             Forms\Components\TextInput::make('frecuencia_valor')
+                ->label('Frecuencia (valor)')
                 ->numeric()
                 ->required(),
 
             Forms\Components\Select::make('frecuencia_tipo')
+                ->label('Frecuencia (tipo)')
                 ->options([
-                    'horas' => 'Horas',
-                    'dias' => 'Días',
+                    'horas'   => 'Horas',
+                    'dias'    => 'Días',
                     'semanas' => 'Semanas',
                 ])
                 ->required(),
 
-            Forms\Components\DatePicker::make('fecha_inicio'),
+            Forms\Components\DatePicker::make('fecha_inicio')
+                ->label('Fecha Inicio'),
 
-            Forms\Components\DatePicker::make('fecha_fin'),
+            Forms\Components\DatePicker::make('fecha_fin')
+                ->label('Fecha Fin'),
 
             Forms\Components\TextInput::make('duracion_dias')
+                ->label('Duración (días)')
                 ->numeric(),
 
             Forms\Components\Textarea::make('indicaciones')
+                ->label('Indicaciones al Propietario')
                 ->rows(3)
                 ->columnSpanFull(),
 
