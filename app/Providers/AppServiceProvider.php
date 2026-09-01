@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +20,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // El rol Administrador tiene bypass automático sobre cualquier permiso
+        Gate::before(function ($user, $ability) {
+            return $user->hasRole('Administrador') ? true : null;
+        });
     }
 }

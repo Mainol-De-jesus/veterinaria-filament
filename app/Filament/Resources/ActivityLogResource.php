@@ -22,10 +22,15 @@ class ActivityLogResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
     protected static string|\UnitEnum|null $navigationGroup = 'Seguridad';
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $modelLabel = 'Registro de Actividad';
     protected static ?string $pluralModelLabel = 'Bitácora de Actividades';
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can('ver_bitacora') ?? false;
+    }
 
     public static function canCreate(): bool
     {

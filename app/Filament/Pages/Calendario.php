@@ -17,6 +17,11 @@ class Calendario extends Page
 
     protected static ?string $title = 'Calendario de vacunaciones';
 
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can('ver_calendario') ?? false;
+    }
+
     public function getEventos(): array
     {
         // 1. Recuperar Vacunaciones

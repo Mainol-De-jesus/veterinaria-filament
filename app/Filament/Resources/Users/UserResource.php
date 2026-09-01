@@ -21,9 +21,9 @@ class UserResource extends Resource
     protected static ?string $model = User::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
-    protected static string|\UnitEnum|null $navigationGroup = 'Administración de personal';
-    protected static ?int $navigationSort = 3;
-    protected static ?string $recordTitleAttribute = 'User';
+    protected static string|\UnitEnum|null $navigationGroup = 'Seguridad';
+    protected static ?int $navigationSort = 1;
+    protected static ?string $recordTitleAttribute = 'name';
 
     protected static ?string $modelLabel = 'Usuario';
     protected static ?string $pluralModelLabel = 'Usuarios';
