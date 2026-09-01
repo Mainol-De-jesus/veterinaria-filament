@@ -32,16 +32,19 @@ class ProductoForm
                             ->maxLength(255),
 
                         Select::make('categoria')
-                            ->label('Categoría')
+                            ->label('Categoría / Tipo de Ítem')
                             ->options([
-                                'Medicamento' => 'Medicamento',
-                                'Vacuna'      => 'Vacuna',
-                                'Alimento'    => 'Alimento / Nutrición',
-                                'Insumo'      => 'Insumo Médico',
-                                'Accesorio'   => 'Accesorio / Higiene',
+                                'Medicamento'          => '💊 Medicamento',
+                                'Vacuna'               => '💉 Vacuna',
+                                'Servicio Médico'      => '🩺 Servicio Médico (Consulta, Procedimiento)',
+                                'Laboratorio / Imagen' => '🧪 Laboratorio / Rayos X / Ecografía',
+                                'Alimento'             => '🥩 Alimento / Nutrición',
+                                'Insumo'               => '🩹 Insumo Médico',
+                                'Accesorio'            => '✂️ Peluquería / Higiene / Accesorio',
                             ])
                             ->default('Medicamento')
-                            ->required(),
+                            ->required()
+                            ->live(),
 
                         Textarea::make('descripcion')
                             ->label('Descripción')

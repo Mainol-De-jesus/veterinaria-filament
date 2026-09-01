@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Hospitalizacions\Tables;
 
+use App\Filament\Resources\Facturas\FacturaResource;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
 
@@ -203,7 +204,7 @@ class HospitalizacionsTable
                     ->action(function ($record) {
 
                         $record->update([
-                            'estado' => 'activa',
+                            'estado'     => 'activa',
                             'fecha_alta' => null,
                         ]);
 
@@ -212,6 +213,28 @@ class HospitalizacionsTable
                             ->success()
                             ->send();
                     }),
+
+                // 💳 FACTURAR HOSPITALIZACIÓN
+                Action::make('facturarHospitalizacion')
+                    ->label('Facturar')
+                    ->icon('heroicon-o-credit-card')
+                    ->color('success')
+                    ->visible(fn ($record) => $record->estado === 'alta')
+                    ->url(function ($record) {
+                        $inicio = Carbon::parse($record->fecha_ingreso);
+                        $fin = $record->fecha_alta ? Carbon::parse($record->fecha_alta) : now();
+                        $dias = max(1, $inicio->diffInDays($fin));
+                        $jaula = $record->sala ?? 'N/A';
+                        $concepto = "Hospitalización - Jaula #{$jaula} ({$dias} días)";
+                        return FacturaResource::getUrl('create') . '?' . http_build_query([
+                            'id_cliente' => $record->mascota?->id_cliente ?? '',
+                            'id_mascota' => $record->id_mascota,
+                            'concepto'   => $concepto,
+                            'precio'     => 0,
+                            'cantidad'   => $dias,
+                        ]);
+                    })
+                    ->openUrlInNewTab(false),
             ])
 
             /*

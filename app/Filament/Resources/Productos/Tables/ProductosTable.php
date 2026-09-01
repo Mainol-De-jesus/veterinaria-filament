@@ -60,11 +60,13 @@ class ProductosTable
             ->filters([
                 SelectFilter::make('categoria')
                     ->options([
-                        'Medicamento' => 'Medicamento',
-                        'Vacuna'      => 'Vacuna',
-                        'Alimento'    => 'Alimento',
-                        'Insumo'      => 'Insumo',
-                        'Accesorio'   => 'Accesorio',
+                        'Medicamento'          => 'Medicamento',
+                        'Vacuna'               => 'Vacuna',
+                        'Servicio Médico'      => 'Servicio Médico',
+                        'Laboratorio / Imagen' => 'Laboratorio / Imagen',
+                        'Alimento'             => 'Alimento',
+                        'Insumo'               => 'Insumo',
+                        'Accesorio'            => 'Accesorio / Estética',
                     ]),
 
                 Filter::make('bajo_stock')

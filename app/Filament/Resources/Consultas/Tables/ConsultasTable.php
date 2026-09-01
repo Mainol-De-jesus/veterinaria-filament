@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Consultas\Tables;
 
+use App\Filament\Resources\Facturas\FacturaResource;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -85,6 +86,21 @@ class ConsultasTable
                     ->color('info')
                     ->url(fn ($record) => route('consultas.pdf', $record))
                     ->openUrlInNewTab(),
+
+                // 💳 FACTURAR CONSULTA
+                \Filament\Actions\Action::make('facturarConsulta')
+                    ->label('Facturar')
+                    ->icon('heroicon-o-credit-card')
+                    ->color('success')
+                    ->url(fn ($record) => FacturaResource::getUrl('create') . '?' . http_build_query([
+                        'id_cliente' => $record->mascota?->id_cliente ?? '',
+                        'id_mascota' => $record->id_mascota,
+                        'id_consulta' => $record->id_consulta,
+                        'concepto'   => 'Consulta Médica #' . $record->id_consulta,
+                        'precio'     => 0,
+                        'cantidad'   => 1,
+                    ]))
+                    ->openUrlInNewTab(false),
             ]);
     }
 }

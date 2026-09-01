@@ -3,6 +3,7 @@
 
 namespace App\Filament\Resources\Vacunacions\Tables;
 
+use App\Filament\Resources\Facturas\FacturaResource;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\IconColumn;
@@ -109,6 +110,21 @@ class VacunacionsTable
                         ]);
                     })
                     ->color('warning'),
+
+                // 💳 FACTURAR VACUNACIÓN
+                Action::make('facturarVacunacion')
+                    ->label('Facturar')
+                    ->icon('heroicon-o-credit-card')
+                    ->color('success')
+                    ->visible(fn ($record) => $record->confirmado)
+                    ->url(fn ($record) => FacturaResource::getUrl('create') . '?' . http_build_query([
+                        'id_cliente' => $record->mascota?->id_cliente ?? '',
+                        'id_mascota' => $record->id_mascota,
+                        'concepto'   => 'Vacunación: ' . ($record->vacuna?->nombre ?? 'Vacuna #' . $record->id_vacunacion),
+                        'precio'     => 0,
+                        'cantidad'   => 1,
+                    ]))
+                    ->openUrlInNewTab(false),
             ])
 
             ->toolbarActions([

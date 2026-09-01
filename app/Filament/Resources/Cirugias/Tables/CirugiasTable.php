@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Cirugias\Tables;
 
+use App\Filament\Resources\Facturas\FacturaResource;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\IconColumn;
@@ -65,6 +66,21 @@ class CirugiasTable
                     ->color('danger')
                     ->requiresConfirmation()
                     ->action(fn ($record) => $record->update(['estado' => 'cancelada'])),
+
+                // 💳 FACTURAR CIRUGÍA
+                Action::make('facturarCirugia')
+                    ->label('Facturar')
+                    ->icon('heroicon-o-credit-card')
+                    ->color('success')
+                    ->visible(fn ($record) => $record->estado === 'finalizada')
+                    ->url(fn ($record) => FacturaResource::getUrl('create') . '?' . http_build_query([
+                        'id_cliente' => $record->mascota?->id_cliente ?? '',
+                        'id_mascota' => $record->id_mascota,
+                        'concepto'   => 'Cirugía: ' . $record->tipo_cirugia,
+                        'precio'     => 0,
+                        'cantidad'   => 1,
+                    ]))
+                    ->openUrlInNewTab(false),
             ])
 
             ->toolbarActions([
