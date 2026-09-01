@@ -145,13 +145,13 @@ class FacturaForm
                                             }
                                         }
                                     })
-                                    ->columnSpan(4),
+                                    ->columnSpan(6),
 
                                 TextInput::make('concepto')
                                     ->label('Descripción / Concepto del Cobro')
                                     ->required()
-                                    ->placeholder('Ej: Consulta Médica, Vacuna Séxtuple, Cirugía')
-                                    ->columnSpan(4),
+                                    ->placeholder('Ej: Consulta Médica, Vacuna Séxtuple, Cirugía...')
+                                    ->columnSpan(6),
 
                                 TextInput::make('cantidad')
                                     ->label('Cantidad')
@@ -165,13 +165,14 @@ class FacturaForm
                                         $precio = floatval($get('precio_unitario') ?: 0);
                                         $set('subtotal', number_format($cant * $precio, 2, '.', ''));
                                     })
-                                    ->columnSpan(1),
+                                    ->columnSpan(4),
 
                                 TextInput::make('precio_unitario')
-                                    ->label('Precio Unit.')
+                                    ->label('Precio Unitario ($)')
                                     ->numeric()
                                     ->prefix('$')
                                     ->default(0.00)
+                                    ->step(0.01)
                                     ->required()
                                     ->live()
                                     ->afterStateUpdated(function ($state, $get, $set) {
@@ -179,16 +180,16 @@ class FacturaForm
                                         $precio = floatval($state ?: 0);
                                         $set('subtotal', number_format($cant * $precio, 2, '.', ''));
                                     })
-                                    ->columnSpan(1),
+                                    ->columnSpan(4),
 
                                 TextInput::make('subtotal')
-                                    ->label('Subtotal')
+                                    ->label('Subtotal Ítem ($)')
                                     ->numeric()
                                     ->prefix('$')
                                     ->default(0.00)
                                     ->disabled()
                                     ->dehydrated()
-                                    ->columnSpan(2),
+                                    ->columnSpan(4),
                             ])
                             ->live()
                             ->afterStateUpdated(function ($state, $set, $get) {
