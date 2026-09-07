@@ -23,7 +23,7 @@ class VacunacionResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShieldCheck;
     protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
     protected static ?int $navigationSort = 8;
-    protected static ?string $recordTitleAttribute = 'Vacunacion';
+    protected static ?string $recordTitleAttribute = 'id_vacunacion';
 
     protected static ?string $modelLabel = 'Vacunación';
     protected static ?string $pluralModelLabel = 'Vacunaciones';
@@ -54,6 +54,7 @@ class VacunacionResource extends Resource
     {
         return [
             'index' => ListVacunacions::route('/'),
+            'view' => ViewVacunacion::route('/{record}'),
         ];
     }
 }

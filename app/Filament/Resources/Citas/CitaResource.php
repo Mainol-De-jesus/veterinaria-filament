@@ -60,6 +60,7 @@ class CitaResource extends Resource
     {
         return [
             'index' => Pages\ListCitas::route('/'),
+            'view' => Pages\ViewCita::route('/{record}'),
         ];
     }
 

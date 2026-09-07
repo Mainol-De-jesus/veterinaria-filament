@@ -23,7 +23,7 @@ class VacunaResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBeaker;
     protected static string|\UnitEnum|null $navigationGroup = 'Configuraciones';
     protected static ?int $navigationSort = 3;
-    protected static ?string $recordTitleAttribute = 'Vacuna';
+    protected static ?string $recordTitleAttribute = 'nombre';
 
     protected static ?string $modelLabel = 'Vacuna';
     protected static ?string $pluralModelLabel = 'Vacunas';

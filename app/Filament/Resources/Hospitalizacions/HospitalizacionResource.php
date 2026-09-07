@@ -24,7 +24,7 @@ class HospitalizacionResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
     protected static ?int $navigationSort = 4;
-    protected static ?string $recordTitleAttribute = 'Hospitalizacion';
+    protected static ?string $recordTitleAttribute = 'motivo_ingreso';
 
     protected static ?string $modelLabel = 'Hospitalización';
     protected static ?string $pluralModelLabel = 'Hospitalizaciones';
@@ -55,6 +55,7 @@ class HospitalizacionResource extends Resource
     {
         return [
             'index' => ListHospitalizacions::route('/'),
+            'view' => ViewHospitalizacion::route('/{record}'),
         ];
     }
 }

@@ -23,7 +23,7 @@ class PuestoResource extends Resource
      protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBriefcase;
     protected static string|\UnitEnum|null $navigationGroup = 'Administración de personal';
     protected static ?int $navigationSort = 2;
-    protected static ?string $recordTitleAttribute = 'Puesto';
+    protected static ?string $recordTitleAttribute = 'nombre';
 
     protected static ?string $modelLabel = 'Puesto';
     protected static ?string $pluralModelLabel = 'Puestos';

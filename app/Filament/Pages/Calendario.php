@@ -158,7 +158,7 @@ class Calendario extends Page
             ->toArray();
 
         // 4. Recuperar Hospitalizaciones
-        $hospitalizaciones = \App\Models\Hospitalizacion::with(['mascota', 'veterinario'])
+        $hospitalizaciones = \App\Models\Hospitalizacion::with(['mascota', 'empleado'])
             ->whereNotNull('fecha_ingreso')
             ->get()
             ->map(function ($hosp) {

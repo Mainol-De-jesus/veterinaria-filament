@@ -88,6 +88,17 @@ Sistema de gestión para clínicas veterinarias construido con Laravel 12, Filam
 - Se registró una página de login personalizada para extender el formulario nativo de Filament sin duplicar su lógica de autenticación.
 - Se corrigió el espaciado del encabezado simple de Filament para evitar superposiciones entre logotipo, nombre de empresa y título de acceso.
 - Se documentó la configuración local de `APP_URL` para que las solicitudes de logout mantengan el mismo host y sesión, evitando errores `419 Page Expired`.
+- Se registraron las páginas de visualización de citas, cirugías, hospitalizaciones y vacunaciones requeridas por los eventos del calendario.
+- Se corrigió la relación del calendario de hospitalizaciones para usar el empleado asociado en lugar de una relación `veterinario` inexistente.
+- Se corrigieron los atributos de título de recursos que apuntaban a columnas inexistentes y provocaban errores en la búsqueda global de Filament.
+
+## Correcciones funcionales verificadas
+
+- Las rutas `view` de los cuatro recursos del calendario están registradas y disponibles.
+- El calendario puede resolver las relaciones de hospitalización definidas por el modelo.
+- Los recursos de cirugía, hospitalización, vacunación, empleados, especies, puestos, razas y vacunas usan columnas reales como título del registro.
+- PHPUnit: 5 pruebas y 42 aserciones exitosas.
+- Blade, rutas de Filament y assets de Vite compilan correctamente.
 
 ## Requisitos
 

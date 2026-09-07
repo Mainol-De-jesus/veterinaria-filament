@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Cirugias;
 
 use App\Filament\Resources\Cirugias\Pages\ListCirugias;
+use App\Filament\Resources\Cirugias\Pages\ViewCirugias;
 use App\Filament\Resources\Cirugias\Schemas\CirugiasForm;
 use App\Filament\Resources\Cirugias\Schemas\CirugiasInfolist;
 use App\Filament\Resources\Cirugias\Tables\CirugiasTable;
@@ -23,7 +24,7 @@ class CirugiasResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Clínica';
     protected static ?int $navigationSort = 5;
-    protected static ?string $recordTitleAttribute = 'Cirugia';
+    protected static ?string $recordTitleAttribute = 'tipo_cirugia';
 
     protected static ?string $modelLabel = 'Cirugía';
     protected static ?string $pluralModelLabel = 'Cirugías';
@@ -54,6 +55,7 @@ class CirugiasResource extends Resource
     {
         return [
             'index' => ListCirugias::route('/'),
+            'view' => ViewCirugias::route('/{record}'),
         ];
     }
 

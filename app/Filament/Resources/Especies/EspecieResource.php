@@ -23,7 +23,7 @@ class EspecieResource extends Resource
      protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedGlobeAlt;
      protected static string|\UnitEnum|null $navigationGroup = 'Configuraciones';
      protected static ?int $navigationSort = 1;
-     protected static ?string $recordTitleAttribute = 'Especie';
+    protected static ?string $recordTitleAttribute = 'nombre';
 
      protected static ?string $modelLabel = 'Especie';
      protected static ?string $pluralModelLabel = 'Especies';
