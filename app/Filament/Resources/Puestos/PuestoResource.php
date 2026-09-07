@@ -54,9 +54,7 @@ class PuestoResource extends Resource
     {
         return [
             'index' => ListPuestos::route('/'),
-            'create' => CreatePuesto::route('/create'),
-            'view' => ViewPuesto::route('/{record}'),
-            'edit' => EditPuesto::route('/{record}/edit'),
         ];
     }
 }
+

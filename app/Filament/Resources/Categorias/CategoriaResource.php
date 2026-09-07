@@ -43,10 +43,7 @@ class CategoriaResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index'  => Pages\ListCategorias::route('/'),
-            'create' => Pages\CreateCategoria::route('/create'),
-            'view'   => Pages\ViewCategoria::route('/{record}'),
-            'edit'   => Pages\EditCategoria::route('/{record}/edit'),
+            'index' => Pages\ListCategorias::route('/'),
         ];
     }
 }

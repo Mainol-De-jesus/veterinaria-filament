@@ -110,7 +110,7 @@ class ActivityLogResource extends Resource
                     ->relationship('user', 'name'),
             ])
             ->recordActions([
-                ViewAction::make(),
+                ViewAction::make()->modal(),
             ]);
     }
 

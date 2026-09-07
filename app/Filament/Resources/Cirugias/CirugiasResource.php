@@ -2,10 +2,7 @@
 
 namespace App\Filament\Resources\Cirugias;
 
-use App\Filament\Resources\Cirugias\Pages\CreateCirugias;
-use App\Filament\Resources\Cirugias\Pages\EditCirugias;
 use App\Filament\Resources\Cirugias\Pages\ListCirugias;
-use App\Filament\Resources\Cirugias\Pages\ViewCirugias;
 use App\Filament\Resources\Cirugias\Schemas\CirugiasForm;
 use App\Filament\Resources\Cirugias\Schemas\CirugiasInfolist;
 use App\Filament\Resources\Cirugias\Tables\CirugiasTable;
@@ -57,9 +54,6 @@ class CirugiasResource extends Resource
     {
         return [
             'index' => ListCirugias::route('/'),
-           // 'create' => CreateCirugias::route('/create'),
-            'view' => ViewCirugias::route('/{record}'),
-            'edit' => EditCirugias::route('/{record}/edit'),
         ];
     }
 

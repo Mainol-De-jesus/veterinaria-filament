@@ -54,9 +54,7 @@ class VacunacionResource extends Resource
     {
         return [
             'index' => ListVacunacions::route('/'),
-            'create' => CreateVacunacion::route('/create'),
-            'view' => ViewVacunacion::route('/{record}'),
-            'edit' => EditVacunacion::route('/{record}/edit'),
         ];
     }
 }
+

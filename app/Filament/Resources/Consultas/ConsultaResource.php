@@ -2,10 +2,7 @@
 
 namespace App\Filament\Resources\Consultas;
 
-use App\Filament\Resources\Consultas\Pages\CreateConsulta;
-use App\Filament\Resources\Consultas\Pages\EditConsulta;
 use App\Filament\Resources\Consultas\Pages\ListConsultas;
-use App\Filament\Resources\Consultas\Pages\ViewConsulta;
 use App\Filament\Resources\Consultas\Schemas\ConsultaForm;
 use App\Filament\Resources\Consultas\Schemas\ConsultaInfolist;
 use App\Filament\Resources\Consultas\Tables\ConsultasTable;
@@ -20,7 +17,6 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use UnitEnum;
 
 class ConsultaResource extends Resource
 {
@@ -69,9 +65,6 @@ class ConsultaResource extends Resource
     {
         return [
             'index' => ListConsultas::route('/'),
-            'create' => CreateConsulta::route('/create'),
-            'view' => ViewConsulta::route('/{record}'),
-            'edit' => EditConsulta::route('/{record}/edit'),
         ];
     }
 

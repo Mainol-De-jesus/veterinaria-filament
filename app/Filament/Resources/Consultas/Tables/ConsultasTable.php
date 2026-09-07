@@ -3,11 +3,17 @@
 namespace App\Filament\Resources\Consultas\Tables;
 
 use App\Filament\Resources\Facturas\FacturaResource;
-use Filament\Tables\Table;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\SelectFilter;
-use Filament\Tables\Filters\Filter;
+use Filament\Actions\Action;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Textarea;
+use Filament\Notifications\Notification;
+use Filament\Support\Enums\Width;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
 class ConsultasTable
@@ -78,9 +84,48 @@ class ConsultasTable
                     ),
             ])
             ->recordActions([
-                \Filament\Actions\ViewAction::make(),
-                \Filament\Actions\EditAction::make(),
-                \Filament\Actions\Action::make('pdf')
+                ViewAction::make()
+                    ->modal()
+                    ->modalWidth(Width::SixExtraLarge),
+
+                EditAction::make()
+                    ->modal()
+                    ->modalWidth(Width::SixExtraLarge),
+
+                Action::make('cerrar')
+                    ->label('Cerrar')
+                    ->icon('heroicon-o-check-circle')
+                    ->color('success')
+                    ->visible(fn ($record) => $record->estado === 'abierta')
+                    ->requiresConfirmation()
+                    ->modalHeading('¿Cerrar consulta?')
+                    ->modalDescription('Una vez cerrada, no se podrá modificar.')
+                    ->form([
+                        Textarea::make('diagnostico_definitivo')
+                            ->label('Diagnóstico Definitivo')
+                            ->required()
+                            ->rows(4),
+
+                        Textarea::make('tratamiento')
+                            ->label('Tratamiento')
+                            ->required()
+                            ->rows(4),
+                    ])
+                    ->action(function ($record, array $data) {
+                        $record->update([
+                            'diagnostico_definitivo' => $data['diagnostico_definitivo'],
+                            'tratamiento'            => $data['tratamiento'],
+                            'estado'                 => 'cerrada',
+                            'fecha_cierre'           => now(),
+                        ]);
+
+                        Notification::make()
+                            ->title('Consulta cerrada correctamente')
+                            ->success()
+                            ->send();
+                    }),
+
+                Action::make('pdf')
                     ->label('PDF')
                     ->icon('heroicon-o-document-arrow-down')
                     ->color('info')
@@ -88,17 +133,17 @@ class ConsultasTable
                     ->openUrlInNewTab(),
 
                 // 💳 FACTURAR CONSULTA
-                \Filament\Actions\Action::make('facturarConsulta')
+                Action::make('facturarConsulta')
                     ->label('Facturar')
                     ->icon('heroicon-o-credit-card')
                     ->color('success')
                     ->url(fn ($record) => FacturaResource::getUrl('create') . '?' . http_build_query([
-                        'id_cliente' => $record->mascota?->id_cliente ?? '',
-                        'id_mascota' => $record->id_mascota,
+                        'id_cliente'  => $record->mascota?->id_cliente ?? '',
+                        'id_mascota'  => $record->id_mascota,
                         'id_consulta' => $record->id_consulta,
-                        'concepto'   => 'Consulta Médica #' . $record->id_consulta,
-                        'precio'     => 0,
-                        'cantidad'   => 1,
+                        'concepto'    => 'Consulta Médica #' . $record->id_consulta,
+                        'precio'      => 0,
+                        'cantidad'    => 1,
                     ]))
                     ->openUrlInNewTab(false),
             ]);

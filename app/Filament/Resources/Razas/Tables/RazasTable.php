@@ -33,8 +33,8 @@ class RazasTable
                 //
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+                ViewAction::make()->modal(),
+                EditAction::make()->modal(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

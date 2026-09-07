@@ -59,6 +59,67 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
-# veterinaria-filament
-sistema de veterinaraia en filament php
-03d745e816ac698fd1d722c46b9e8c25decaf68d
+# Veterinaria Filament
+
+Sistema de gestión para clínicas veterinarias construido con Laravel 12, Filament 5, Livewire y Spatie Laravel Permission.
+
+## Funcionalidades actuales
+
+- Gestión de clientes, mascotas, citas, consultas, cirugías, hospitalizaciones y vacunaciones.
+- Catálogo de productos, categorías, especies, razas, vacunas y puestos.
+- Facturación integrada desde citas, consultas, cirugías, hospitalizaciones y vacunaciones, con formulario de factura y detalle de productos.
+- Administración de usuarios, roles y permisos granulares organizados por módulos.
+- Registro de actividad y control de acceso mediante policies.
+- Configuración de la empresa: identidad legal y comercial, datos de contacto, dirección, impuestos, moneda, pie de factura, redes sociales y logotipo.
+- Personalización de la autenticación y de la interfaz administrativa de Filament, con estilos propios compilados mediante Vite.
+
+## Cambios documentados en la entrega actual
+
+- Se normalizaron las tablas de los recursos Filament para mostrar acciones de creación, edición, visualización y eliminación mediante modales donde corresponde.
+- Se mejoraron filtros, columnas, búsquedas, ordenamiento y acciones de los listados administrativos.
+- Se incorporó el recurso completo de empresas, incluyendo modelo, migración, seeder, formulario, infolist, tabla y páginas CRUD.
+- Se añadieron helpers para centralizar la configuración de módulos y permisos de roles.
+- Se actualizaron los recursos de roles y usuarios para administrar permisos por módulo y visualizar los roles asignados.
+- Se añadieron pruebas de integración para validar la configuración de permisos y los flujos de creación y edición de roles mediante modales.
+- Se configuró el almacenamiento público y la carga de logotipos de empresa, con resolución de URL para archivos locales o remotos.
+- Se ajustó la configuración de Vite y se añadieron estilos y componentes Blade para la experiencia personalizada de Filament.
+
+## Requisitos
+
+- PHP 8.2 o superior
+- Composer
+- Node.js y npm
+- MySQL, MariaDB o SQLite
+
+## Instalación
+
+```bash
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm install
+npm run build
+```
+
+Para publicar los archivos cargados en el almacenamiento público:
+
+```bash
+php artisan storage:link
+```
+
+## Desarrollo
+
+```bash
+composer run dev
+```
+
+El comando inicia el servidor Laravel, el listener de colas, los logs y Vite. Para ejecutar únicamente el frontend usa `npm run dev`.
+
+## Pruebas
+
+```bash
+composer test
+```
+
+La suite incluye pruebas funcionales del recurso de roles y permisos.

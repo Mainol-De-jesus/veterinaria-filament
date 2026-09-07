@@ -75,9 +75,7 @@ class MascotaResource extends Resource
     {
         return [
             'index' => ListMascotas::route('/'),
-            'create' => CreateMascota::route('/create'),
-            'view' => ViewMascota::route('/{record}'),
-            'edit' => EditMascota::route('/{record}/edit'),
         ];
     }
 }
+

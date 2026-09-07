@@ -67,7 +67,7 @@ class FacturaInfolist
                             ->label('TOTAL FACTURADO')
                             ->money('USD')
                             ->weight('bold')
-                            ->size(TextEntry\TextEntrySize::Large),
+                            ->size('lg'),
                     ]),
 
                 Section::make('Ítems Facturados')

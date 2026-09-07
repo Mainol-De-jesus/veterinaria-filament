@@ -70,8 +70,8 @@ class VacunacionsTable
 
             ->recordActions([
 
-                ViewAction::make(),
-                EditAction::make(),
+                ViewAction::make()->modal(),
+                EditAction::make()->modal(),
 
                 Action::make('confirmar')
                     ->label('Confirmar')

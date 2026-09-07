@@ -54,9 +54,7 @@ class EmpleadoResource extends Resource
     {
         return [
             'index' => ListEmpleados::route('/'),
-            'create' => CreateEmpleado::route('/create'),
-            'view' => ViewEmpleado::route('/{record}'),
-            'edit' => EditEmpleado::route('/{record}/edit'),
         ];
     }
 }
+

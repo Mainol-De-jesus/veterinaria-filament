@@ -43,9 +43,6 @@ class FacturaResource extends Resource
     {
         return [
             'index'  => Pages\ListFacturas::route('/'),
-            'create' => Pages\CreateFactura::route('/create'),
-            'view'   => Pages\ViewFactura::route('/{record}'),
-            'edit'   => Pages\EditFactura::route('/{record}/edit'),
         ];
     }
 
@@ -54,3 +51,4 @@ class FacturaResource extends Resource
         return ['numero_factura'];
     }
 }
+

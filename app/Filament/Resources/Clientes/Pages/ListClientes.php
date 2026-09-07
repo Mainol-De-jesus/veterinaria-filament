@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Clientes\Pages;
 use App\Filament\Resources\Clientes\ClienteResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
+use Filament\Support\Enums\Width;
 
 class ListClientes extends ListRecords
 {
@@ -13,7 +14,9 @@ class ListClientes extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()
+                ->modal()
+                ->modalWidth(Width::FourExtraLarge),
         ];
     }
 }

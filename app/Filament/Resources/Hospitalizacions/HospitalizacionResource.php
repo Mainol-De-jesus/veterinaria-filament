@@ -55,9 +55,7 @@ class HospitalizacionResource extends Resource
     {
         return [
             'index' => ListHospitalizacions::route('/'),
-           // 'create' => CreateHospitalizacion::route('/create'),
-            'view' => ViewHospitalizacion::route('/{record}'),
-            'edit' => EditHospitalizacion::route('/{record}/edit'),
         ];
     }
 }
+

@@ -2,13 +2,16 @@
 
 namespace App\Filament\Resources\Roles\Tables;
 
-use Filament\Tables\Table;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Actions\ViewAction;
-use Filament\Actions\EditAction;
-use Filament\Actions\DeleteAction;
+use App\Filament\Resources\Roles\Support\RolePermissionHelper;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
+use Filament\Support\Enums\Width;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Spatie\Permission\Models\Role;
 
 class RolesTable
 {
@@ -51,10 +54,35 @@ class RolesTable
             ])
             ->defaultSort('name')
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+                ViewAction::make()
+                    ->modal()
+                    ->modalWidth(Width::SevenExtraLarge),
+
+                EditAction::make()
+                    ->modal()
+                    ->modalWidth(Width::SevenExtraLarge)
+                    ->mutateRecordDataUsing(function (Role $record, array $data): array {
+                        $modules = RolePermissionHelper::getModulesConfig();
+                        foreach ($modules as $moduleKey => $module) {
+                            $data[$module['field_name']] = RolePermissionHelper::getAssignedPermissionIdsForModule($record, $moduleKey);
+                        }
+
+                        return $data;
+                    })
+                    ->using(function (Role $record, array $data): Role {
+                        $permissionIds = RolePermissionHelper::extractAllPermissionIdsFromData($data);
+
+                        $record->update([
+                            'name' => $data['name'],
+                        ]);
+
+                        $record->syncPermissions($permissionIds);
+
+                        return $record;
+                    }),
+
                 DeleteAction::make()
-                    ->hidden(fn ($record) => $record->name === 'Administrador'),
+                    ->hidden(fn (Role $record) => $record->name === 'Administrador'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

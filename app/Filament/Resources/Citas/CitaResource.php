@@ -14,8 +14,6 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use UnitEnum;
-
 
 class CitaResource extends Resource
 {
@@ -61,10 +59,7 @@ class CitaResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index'  => Pages\ListCitas::route('/'),
-            'create' => Pages\CreateCita::route('/create'),
-            'view'   => Pages\ViewCita::route('/{record}'),
-            'edit'   => Pages\EditCita::route('/{record}/edit'),
+            'index' => Pages\ListCitas::route('/'),
         ];
     }
 
@@ -74,4 +69,3 @@ class CitaResource extends Resource
             ->withoutGlobalScopes([SoftDeletingScope::class]);
     }
 }
-

@@ -54,9 +54,7 @@ class RazaResource extends Resource
     {
         return [
             'index' => ListRazas::route('/'),
-            'create' => CreateRaza::route('/create'),
-            'view' => ViewRaza::route('/{record}'),
-            'edit' => EditRaza::route('/{record}/edit'),
         ];
     }
 }
+

@@ -54,9 +54,7 @@ class EspecieResource extends Resource
     {
         return [
             'index' => ListEspecies::route('/'),
-            'create' => CreateEspecie::route('/create'),
-            'view' => ViewEspecie::route('/{record}'),
-            'edit' => EditEspecie::route('/{record}/edit'),
         ];
     }
 }
+

@@ -44,9 +44,6 @@ class ProductoResource extends Resource
     {
         return [
             'index'  => Pages\ListProductos::route('/'),
-            'create' => Pages\CreateProducto::route('/create'),
-            'view'   => Pages\ViewProducto::route('/{record}'),
-            'edit'   => Pages\EditProducto::route('/{record}/edit'),
         ];
     }
 
@@ -55,3 +52,4 @@ class ProductoResource extends Resource
         return ['codigo', 'nombre', 'lote'];
     }
 }
+

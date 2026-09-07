@@ -63,8 +63,8 @@ class MascotasTable
                 //
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+                ViewAction::make()->modal(),
+                EditAction::make()->modal(),
                 \Filament\Actions\Action::make('carnet_vacunas')
                     ->label('Carnet Vacunas')
                     ->icon('heroicon-o-shield-check')

@@ -77,8 +77,8 @@ class ProductosTable
                     ->query(fn (Builder $query) => $query->whereNull('id_categoria')),
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+                ViewAction::make()->modal(),
+                EditAction::make()->modal(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

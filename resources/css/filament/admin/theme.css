@@ -1,0 +1,495 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament';
+@source '../../../../resources/views';
+
+.fi-brand-name {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 1.15rem !important;
+    letter-spacing: -0.025em !important;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 45%, #93C5FD 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    display: inline-block;
+    filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.25));
+}
+
+/* ==========================================================================
+   SISTEMA DE DISEÑO CLÍNICO VETERINARIO - DARK NAVY PREMIUM
+   Colores de alto contraste, formularios en azul oscuro primary y
+   tablas en azul pizarra coordinado con óptima visualización de datos.
+   ========================================================================== */
+
+:root {
+    /* Superficies y Fondos Base */
+    --vet-bg-canvas: #09111D;
+    --vet-bg-sidebar: #060C15;
+    --vet-bg-topbar: #0A1322;
+    
+    /* Formularios: Azul Oscuro Primary */
+    --vet-form-bg: #111E33;
+    --vet-form-bg-gradient: linear-gradient(160deg, #14243D 0%, #0E1A2D 100%);
+    --vet-form-border: #1E3A5F;
+    --vet-form-title: #FFFFFF;
+    --vet-form-subtitle: #93C5FD;
+    --vet-form-label: #E2E8F0;
+    --vet-form-helper: #94A3B8;
+    
+    /* Campos de Entrada en Formularios */
+    --vet-form-input-bg: #091220;
+    --vet-form-input-border: #243B5C;
+    --vet-form-input-text: #F8FAFC;
+    --vet-form-input-placeholder: #64748B;
+    --vet-form-input-focus: #3B82F6;
+    
+    /* Tablas: Azul Marino / Medianoche Coordinado */
+    --vet-table-bg: #0B1628;
+    --vet-table-header-bg: #070F1E;
+    --vet-table-header-text: #93C5FD;
+    --vet-table-header-border: #1B3556;
+    --vet-table-border: rgba(255, 255, 255, 0.07);
+    --vet-table-row-text: #F8FAFC;
+    --vet-table-row-secondary: #CBD5E1;
+    --vet-table-row-hover: rgba(37, 99, 235, 0.15);
+    --vet-table-footer-bg: #070F1E;
+    
+    /* Botones y Acentos */
+    --vet-primary: #2563EB;
+    --vet-primary-hover: #1D4ED8;
+    --vet-accent-cyan: #38BDF8;
+    --vet-success: #10B981;
+    --vet-warning: #F59E0B;
+    --vet-danger: #EF4444;
+}
+
+/* ==========================================================================
+   1. ESTRUCTURA GLOBAL Y CANVAS
+   ========================================================================== */
+
+.fi-body {
+    background-color: var(--vet-bg-canvas) !important;
+    color: var(--vet-table-row-text) !important;
+}
+
+.fi-main-ctn {
+    background-color: var(--vet-bg-canvas) !important;
+}
+
+/* Barra lateral (Sidebar) */
+.fi-sidebar {
+    background-color: var(--vet-bg-sidebar) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.fi-sidebar-header {
+    background-color: var(--vet-bg-sidebar) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.fi-sidebar-item-button {
+    color: #94A3B8 !important;
+    border-radius: 0.5rem;
+    transition: all 0.15s ease-in-out;
+}
+
+.fi-sidebar-item-button:hover {
+    background-color: #122138 !important;
+    color: #FFFFFF !important;
+}
+
+.fi-sidebar-item-button.fi-active {
+    background: linear-gradient(90deg, #1D4ED8 0%, #2563EB 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+}
+
+.fi-sidebar-group-label {
+    color: #64748B !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Barra superior (Topbar) */
+.fi-topbar {
+    background-color: var(--vet-bg-topbar) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+}
+
+.fi-topbar .fi-icon-btn,
+.fi-topbar .fi-user-menu-trigger,
+.fi-topbar a {
+    color: #CBD5E1 !important;
+}
+
+.fi-topbar .fi-icon-btn:hover,
+.fi-topbar .fi-user-menu-trigger:hover,
+.fi-topbar a:hover {
+    background-color: #14233C !important;
+    color: #FFFFFF !important;
+}
+
+/* Encabezados de página */
+.fi-header-heading {
+    color: #FFFFFF !important;
+    font-size: 1.65rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    background-color: transparent !important;
+}
+
+.fi-header-subheading {
+    color: #94A3B8 !important;
+    font-size: 0.95rem !important;
+}
+
+/* Breadcrumbs */
+.fi-breadcrumbs-item-label {
+    color: #94A3B8 !important;
+}
+
+.fi-breadcrumbs-item-label:hover {
+    color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   2. FORMULARIOS (SECCIONES, FIELDSETS, TARJETAS Y MODALES)
+   ========================================================================== */
+
+/* Contenedores de formulario con Azul Oscuro Primary */
+.fi-section,
+.fi-sc-section {
+    background: var(--vet-form-bg-gradient) !important;
+    background-color: var(--vet-form-bg) !important;
+    border: 1px solid var(--vet-form-border) !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35) !important;
+}
+
+.fi-section-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding-bottom: 0.85rem !important;
+}
+
+/* Títulos de formularios: Blanco brillante de alto contraste */
+.fi-section-header-heading,
+.fi-sc-section-label,
+.fi-modal-heading {
+    color: var(--vet-form-title) !important;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Subtítulos de formularios */
+.fi-section-header-description,
+.fi-modal-description {
+    color: var(--vet-form-subtitle) !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+}
+
+/* Etiquetas de campos (Labels): Blanco suave con peso semibold */
+.fi-fo-field-wrp-label,
+.fi-fo-field-label,
+.fi-fo-field-label-content,
+.fi-fo-checkbox-list-option-label {
+    color: var(--vet-form-label) !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+}
+
+/* Asterisco de campo obligatorio */
+.fi-fo-field-label-required-mark,
+.fi-fo-field-wrp-label sup {
+    color: #F87171 !important;
+    font-weight: 700 !important;
+}
+
+/* Textos de ayuda / hint en formularios */
+.fi-fo-field-wrp-helper-text {
+    color: var(--vet-form-helper) !important;
+    font-size: 0.8125rem !important;
+}
+
+/* Campos de entrada (Inputs, Selects, Textareas, DatePickers) */
+.fi-input-wrp {
+    background-color: var(--vet-form-input-bg) !important;
+    border: 1px solid var(--vet-form-input-border) !important;
+    border-radius: 0.5rem !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+    transition: all 0.15s ease-in-out !important;
+}
+
+.fi-input-wrp:focus-within {
+    border-color: var(--vet-form-input-focus) !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
+}
+
+.fi-input,
+.fi-select-input,
+.fi-fo-textarea,
+.fi-fo-date-time-picker-display-text-input {
+    background-color: transparent !important;
+    color: var(--vet-form-input-text) !important;
+    font-size: 0.875rem !important;
+}
+
+.fi-input::placeholder,
+.fi-select-input::placeholder,
+.fi-fo-textarea::placeholder {
+    color: var(--vet-form-input-placeholder) !important;
+}
+
+/* Prefijos, sufijos e iconos de input */
+.fi-input-wrp-prefix,
+.fi-input-wrp-suffix {
+    color: #93C5FD !important;
+}
+
+/* Modales de Crear, Editar y Ver */
+.fi-modal-window {
+    background: var(--vet-form-bg-gradient) !important;
+    background-color: var(--vet-form-bg) !important;
+    border: 1px solid var(--vet-form-border) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
+}
+
+.fi-modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.fi-modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    border-bottom-left-radius: 1rem !important;
+    border-bottom-right-radius: 1rem !important;
+}
+
+/* ==========================================================================
+   3. TABLAS (TABLES) - MÁXIMA VISUALIZACIÓN DE DATOS
+   ========================================================================== */
+
+/* Contenedor principal de la tabla en Azul Marino coordinado */
+.fi-ta-ctn {
+    background-color: var(--vet-table-bg) !important;
+    border: 1px solid var(--vet-table-header-border) !important;
+    border-radius: 0.75rem !important;
+    overflow: hidden !important;
+    box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Barra superior de la tabla (Buscador, Filtros, Acciones en bloque) */
+.fi-ta-header {
+    background-color: var(--vet-table-header-bg) !important;
+    border-bottom: 1px solid var(--vet-table-header-border) !important;
+    padding: 0.75rem 1rem !important;
+}
+
+.fi-ta-header-heading {
+    color: #FFFFFF !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+}
+
+.fi-ta-header .fi-input-wrp {
+    background-color: #060D17 !important;
+    border-color: #1E3452 !important;
+}
+
+.fi-ta-header .fi-input {
+    color: #FFFFFF !important;
+}
+
+/* Encabezados de columna (Headers) */
+.fi-ta-table > thead {
+    background-color: var(--vet-table-header-bg) !important;
+}
+
+.fi-ta-header-cell {
+    background-color: var(--vet-table-header-bg) !important;
+    border-bottom: 2px solid var(--vet-table-header-border) !important;
+    padding: 0.75rem 1rem !important;
+}
+
+.fi-ta-header-cell,
+.fi-ta-header-cell-label,
+.fi-ta-header-cell button {
+    color: var(--vet-table-header-text) !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+}
+
+/* Iconos de ordenación (Sort) */
+.fi-ta-header-cell .fi-icon-btn,
+.fi-ta-header-cell svg {
+    color: #60A5FA !important;
+}
+
+/* Filas y Celdas de Datos */
+.fi-ta-row {
+    background-color: var(--vet-table-bg) !important;
+    transition: background-color 0.12s ease-in-out;
+}
+
+.fi-ta-row:nth-child(even) {
+    background-color: #0D192E !important;
+}
+
+.fi-ta-row:hover {
+    background-color: var(--vet-table-row-hover) !important;
+}
+
+.fi-ta-cell {
+    border-bottom: 1px solid var(--vet-table-border) !important;
+    padding: 0.85rem 1rem !important;
+}
+
+/* Texto de las celdas: Blanco perla nítido con excelente contraste */
+.fi-ta-cell,
+.fi-ta-text-item,
+.fi-ta-text-item-label,
+.fi-ta-cell-content {
+    color: var(--vet-table-row-text) !important;
+    font-size: 0.875rem !important;
+}
+
+/* Texto secundario en celdas (descripciones, subtítulos) */
+.fi-ta-text-item-description {
+    color: var(--vet-table-row-secondary) !important;
+    font-size: 0.8125rem !important;
+}
+
+/* Acciones en cada fila (Ver, Editar, Eliminar) */
+.fi-ta-actions .fi-link,
+.fi-ta-actions .fi-icon-btn {
+    transition: transform 0.1s ease;
+}
+
+.fi-ta-actions .fi-link:hover,
+.fi-ta-actions .fi-icon-btn:hover {
+    transform: scale(1.08);
+}
+
+/* Pie de tabla y Paginación */
+.fi-ta-pagination {
+    background-color: var(--vet-table-footer-bg) !important;
+    border-top: 1px solid var(--vet-table-header-border) !important;
+    color: #94A3B8 !important;
+    padding: 0.75rem 1rem !important;
+}
+
+.fi-ta-pagination-records-per-page-selector-label,
+.fi-ta-pagination-summary {
+    color: #94A3B8 !important;
+}
+
+.fi-pagination-item-active button {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.fi-pagination-item:not(.fi-pagination-item-active) button {
+    background-color: #0E1B2E !important;
+    border: 1px solid #1E3452 !important;
+    color: #E2E8F0 !important;
+}
+
+/* ==========================================================================
+   4. BOTONES Y ACCIONES
+   ========================================================================== */
+
+.fi-btn {
+    border-radius: 0.5rem !important;
+    font-weight: 600 !important;
+    transition: all 0.15s ease-in-out !important;
+}
+
+.fi-btn-color-primary {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+}
+
+.fi-btn-color-primary:hover {
+    background: #1D4ED8 !important;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4) !important;
+}
+
+.fi-btn-color-gray {
+    background-color: #14233C !important;
+    border: 1px solid #233B5D !important;
+    color: #E2E8F0 !important;
+}
+
+.fi-btn-color-gray:hover {
+    background-color: #1E3558 !important;
+    color: #FFFFFF !important;
+}
+
+.fi-btn-color-success {
+    background-color: var(--vet-success) !important;
+    color: #FFFFFF !important;
+}
+
+.fi-btn-color-warning {
+    background-color: var(--vet-warning) !important;
+    color: #111E33 !important;
+    font-weight: 700 !important;
+}
+
+.fi-btn-color-danger {
+    background-color: var(--vet-danger) !important;
+    color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   5. WIDGETS, STATS Y TARJETAS
+   ========================================================================== */
+
+.fi-wi-stats-overview-stat,
+.fi-wi-widget,
+.fi-card {
+    background: var(--vet-form-bg-gradient) !important;
+    background-color: var(--vet-form-bg) !important;
+    border: 1px solid var(--vet-form-border) !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.35) !important;
+}
+
+.fi-wi-stats-overview-stat-label,
+.fi-card-title {
+    color: #93C5FD !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+}
+
+.fi-wi-stats-overview-stat-value {
+    color: #FFFFFF !important;
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.fi-wi-stats-overview-stat-description {
+    color: #CBD5E1 !important;
+}
+
+/* Infolists (Vistas de solo lectura) */
+.fi-infolist-entry-label {
+    color: #93C5FD !important;
+    font-weight: 600 !important;
+    font-size: 0.8125rem !important;
+}
+
+.fi-infolist-entry-content {
+    color: #F8FAFC !important;
+    font-size: 0.9375rem !important;
+}
