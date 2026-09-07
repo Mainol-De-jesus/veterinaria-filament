@@ -5,7 +5,7 @@
     $logoUrl = $empresa?->logo_url;
 @endphp
 
-<div class="flex items-center gap-2.5 h-full select-none py-1">
+<div class="fi-brand-logo flex items-center gap-2.5 h-full select-none py-1">
     @if ($logoUrl)
         <img 
             src="{{ $logoUrl }}" 

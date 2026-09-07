@@ -72,6 +72,8 @@ Sistema de gestión para clínicas veterinarias construido con Laravel 12, Filam
 - Registro de actividad y control de acceso mediante policies.
 - Configuración de la empresa: identidad legal y comercial, datos de contacto, dirección, impuestos, moneda, pie de factura, redes sociales y logotipo.
 - Personalización de la autenticación y de la interfaz administrativa de Filament, con estilos propios compilados mediante Vite.
+- Login personalizado con el logotipo encima del nombre de la empresa, diseño responsive y jerarquía visual ordenada.
+- Iconos de correo, contraseña, visibilidad de contraseña y acceso integrados en el formulario de autenticación.
 
 ## Cambios documentados en la entrega actual
 
@@ -83,6 +85,9 @@ Sistema de gestión para clínicas veterinarias construido con Laravel 12, Filam
 - Se añadieron pruebas de integración para validar la configuración de permisos y los flujos de creación y edición de roles mediante modales.
 - Se configuró el almacenamiento público y la carga de logotipos de empresa, con resolución de URL para archivos locales o remotos.
 - Se ajustó la configuración de Vite y se añadieron estilos y componentes Blade para la experiencia personalizada de Filament.
+- Se registró una página de login personalizada para extender el formulario nativo de Filament sin duplicar su lógica de autenticación.
+- Se corrigió el espaciado del encabezado simple de Filament para evitar superposiciones entre logotipo, nombre de empresa y título de acceso.
+- Se documentó la configuración local de `APP_URL` para que las solicitudes de logout mantengan el mismo host y sesión, evitando errores `419 Page Expired`.
 
 ## Requisitos
 
@@ -115,6 +120,14 @@ composer run dev
 ```
 
 El comando inicia el servidor Laravel, el listener de colas, los logs y Vite. Para ejecutar únicamente el frontend usa `npm run dev`.
+
+En desarrollo, accede siempre usando el mismo host configurado en `APP_URL`. Por ejemplo:
+
+```env
+APP_URL=http://127.0.0.1:8000
+```
+
+No mezcles `localhost` y `127.0.0.1` durante la misma sesión, porque el navegador guarda las cookies de sesión por host y el cierre de sesión puede responder con `419 Page Expired`.
 
 ## Pruebas
 

@@ -16,6 +16,67 @@
     filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.25));
 }
 
+.fi-simple-header .fi-brand-logo {
+    flex-direction: column;
+    flex: none;
+    gap: 0.65rem;
+    height: auto !important;
+    min-height: 0;
+    max-width: 100%;
+    padding-block: 0.25rem;
+}
+
+.fi-simple-header .fi-brand-logo > img,
+.fi-simple-header .fi-brand-logo > .h-9 {
+    height: 5.5rem;
+    width: 5.5rem;
+    max-width: 15rem;
+    border-radius: 1.25rem;
+}
+
+.fi-simple-header .fi-brand-logo > div:last-child {
+    align-items: center;
+    text-align: center;
+}
+
+.fi-simple-header .fi-brand-logo .fi-brand-name {
+    font-size: 1.5rem !important;
+    line-height: 1.15;
+}
+
+.fi-simple-header {
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.fi-simple-header .fi-logo {
+    height: auto !important;
+    width: auto;
+}
+
+.fi-simple-header-heading,
+.fi-simple-header-subheading {
+    margin: 0;
+}
+
+.fi-simple-page-content {
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    .fi-simple-header .fi-brand-logo .fi-brand-name {
+        font-size: 1.25rem !important;
+    }
+
+    .fi-simple-header .fi-brand-logo > img,
+    .fi-simple-header .fi-brand-logo > .h-9 {
+        height: 4.75rem;
+        width: 4.75rem;
+    }
+}
+
 /* ==========================================================================
    SISTEMA DE DISEÑO CLÍNICO VETERINARIO - DARK NAVY PREMIUM
    Colores de alto contraste, formularios en azul oscuro primary y
