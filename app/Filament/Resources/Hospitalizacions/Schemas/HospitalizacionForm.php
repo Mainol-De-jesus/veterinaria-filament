@@ -107,14 +107,17 @@ class HospitalizacionForm
 
                         Textarea::make('motivo_ingreso')
                             ->required()
+                            ->maxLength(2000)
                             ->rows(3),
 
                         Grid::make(2)->schema([
 
                             Textarea::make('diagnostico')
+                                ->maxLength(2000)
                                 ->rows(3),
 
                             Textarea::make('tratamiento')
+                                ->maxLength(2000)
                                 ->rows(3),
                         ]),
                     ]),
@@ -125,19 +128,19 @@ class HospitalizacionForm
 
                         Grid::make(4)->schema([
 
-                            TextInput::make('peso_ingreso')
-                                ->numeric()
-                                ->suffix('kg')
-                                ->placeholder('0.00'),
+                            \App\Support\FormValidation::peso('peso_ingreso', 'Peso al ingresar', false, 999.00),
 
-                            TextInput::make('temperatura_ingreso')
-                                ->numeric()
-                                ->suffix('°C')
-                                ->placeholder('38.5'),
+                            \App\Support\FormValidation::temperatura('temperatura_ingreso', 'Temp. al ingresar', false),
 
-                            TextInput::make('sala'),
+                            TextInput::make('sala')
+                                ->label('Sala')
+                                ->maxLength(50)
+                                ->placeholder('Ej: Sala General, UCI'),
 
-                            TextInput::make('jaula'),
+                            TextInput::make('jaula')
+                                ->label('Jaula')
+                                ->maxLength(50)
+                                ->placeholder('Ej: Jaula 04, Box B'),
                         ]),
                     ]),
 
@@ -147,15 +150,9 @@ class HospitalizacionForm
 
                         Grid::make(3)->schema([
 
-                            TextInput::make('costo_estimado')
-                                ->numeric()
-                                ->prefix('$')
-                                ->placeholder('0.00'),
+                            \App\Support\FormValidation::moneda('costo_estimado', 'Costo Estimado', false, 0.00, 999999.99),
 
-                            TextInput::make('costo_final')
-                                ->numeric()
-                                ->prefix('$')
-                                ->placeholder('0.00'),
+                            \App\Support\FormValidation::moneda('costo_final', 'Costo Final', false, 0.00, 999999.99),
 
                             Toggle::make('autorizacion_firmada')
                                 ->label('Autorización Firmada'),
@@ -166,6 +163,7 @@ class HospitalizacionForm
                     ->columnSpanFull()
                     ->schema([
                         Textarea::make('observaciones')
+                            ->maxLength(2000)
                             ->rows(3),
                     ]),
             ]);

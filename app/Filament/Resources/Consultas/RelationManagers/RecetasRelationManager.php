@@ -38,10 +38,15 @@ class RecetasRelationManager extends RelationManager
             Forms\Components\TextInput::make('medicamento')
                 ->label('Nombre del Medicamento')
                 ->required()
-                ->maxLength(255),
+                ->maxLength(150)
+                ->placeholder('Ej: Amoxicilina 500mg'),
 
             Forms\Components\TextInput::make('dosis')
                 ->numeric()
+                ->step(0.01)
+                ->minValue(0.01)
+                ->maxValue(9999.99)
+                ->placeholder('1')
                 ->required(),
 
             Forms\Components\Select::make('unidad_medida')
@@ -57,11 +62,20 @@ class RecetasRelationManager extends RelationManager
                 ->required(),
 
             Forms\Components\TextInput::make('via_administracion')
-                ->label('Vía de Administración'),
+                ->label('Vía de Administración')
+                ->maxLength(50)
+                ->regex('/^[\p{L}\s]+$/u')
+                ->validationMessages([
+                    'regex' => 'Solo se permiten letras y espacios.',
+                ])
+                ->placeholder('Ej: Oral, Intravenosa'),
 
             Forms\Components\TextInput::make('frecuencia_valor')
-                ->label('Frecuencia (valor)')
-                ->numeric()
+                ->label('Frecuencia (cada cuanto)')
+                ->integer()
+                ->minValue(1)
+                ->maxValue(100)
+                ->placeholder('8')
                 ->required(),
 
             Forms\Components\Select::make('frecuencia_tipo')
@@ -81,14 +95,20 @@ class RecetasRelationManager extends RelationManager
 
             Forms\Components\TextInput::make('duracion_dias')
                 ->label('Duración (días)')
-                ->numeric(),
+                ->integer()
+                ->minValue(1)
+                ->maxValue(365)
+                ->placeholder('7'),
 
             Forms\Components\Textarea::make('indicaciones')
                 ->label('Indicaciones al Propietario')
+                ->maxLength(1000)
                 ->rows(3)
+                ->placeholder('Ej: Administrar con alimentos cada 8 horas por 7 días.')
                 ->columnSpanFull(),
 
             Forms\Components\Textarea::make('observaciones')
+                ->maxLength(1000)
                 ->rows(3)
                 ->columnSpanFull(),
         ]);

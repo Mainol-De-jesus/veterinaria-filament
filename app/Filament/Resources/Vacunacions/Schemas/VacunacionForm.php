@@ -77,17 +77,13 @@ class VacunacionForm
                 ->label('Próxima dosis (Refuerzo)'),
 
             ComponentsGrid::make(2)->schema([
-                TextInput::make('peso')
-                    ->numeric()
-                    ->suffix('kg'),
+                \App\Support\FormValidation::peso('peso', 'Peso', false, 500.00),
 
-                TextInput::make('temperatura')
-                    ->numeric()
-                    ->suffix('°C'),
+                \App\Support\FormValidation::temperatura('temperatura', 'Temperatura', false),
             ]),
 
-
             Forms\Components\Textarea::make('observaciones')
+                ->maxLength(1000)
                 ->columnSpanFull(),
 
             Forms\Components\Toggle::make('confirmado')

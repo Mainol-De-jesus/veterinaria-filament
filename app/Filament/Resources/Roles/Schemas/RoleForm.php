@@ -39,12 +39,8 @@ class RoleForm
                 ->icon('heroicon-o-shield-check')
                 ->schema([
                     Grid::make(2)->schema([
-                        TextInput::make('name')
-                            ->label('Nombre del Rol')
-                            ->placeholder('Ej: Médico Veterinario, Recepcionista, Asistente...')
-                            ->required()
+                        \App\Support\FormValidation::soloLetras('name', 'Nombre del Rol', true, 100, false, 'Ej: Médico Veterinario, Recepcionista...')
                             ->unique('roles', 'name', ignoreRecord: true)
-                            ->maxLength(100)
                             ->prefixIcon('heroicon-o-identification'),
 
                         TextInput::make('guard_name')

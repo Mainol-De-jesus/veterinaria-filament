@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Empresas\Schemas;
 
+use App\Support\FormValidation;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -37,8 +38,21 @@ class EmpresaForm
                                 ->label('RNC / Identificación Fiscal')
                                 ->required()
                                 ->unique('empresas', 'rnc', ignoreRecord: true)
-                                ->maxLength(50)
-                                ->placeholder('Ej: 131-99887-1'),
+                                ->minLength(9)
+                                ->maxLength(11)
+                                ->rule('digits_between:9,11')
+                                ->extraInputAttributes([
+                                    'inputmode' => 'numeric',
+                                    'pattern'   => '[0-9]{9,11}',
+                                ])
+                                ->placeholder('131998871')
+                                ->helperText('9 dígitos (empresas) u 11 dígitos (persona física), sin guiones.')
+                                ->validationMessages([
+                                    'digits_between' => 'El RNC debe contener entre 9 y 11 dígitos numéricos sin guiones.',
+                                    'unique'         => 'Este RNC ya se encuentra registrado.',
+                                    'required'       => 'El RNC es obligatorio.',
+                                ])
+                                ->dehydrateStateUsing(fn ($state) => filled($state) ? preg_replace('/\D/', '', (string) $state) : null),
                         ]),
 
                         Grid::make(2)->schema([
@@ -74,24 +88,11 @@ class EmpresaForm
                     ->icon('heroicon-o-phone')
                     ->schema([
                         Grid::make(3)->schema([
-                            TextInput::make('telefono')
-                                ->label('Teléfono Principal')
-                                ->tel()
-                                ->required()
-                                ->maxLength(30)
-                                ->placeholder('(809) 567-8900'),
+                            FormValidation::telefono('telefono', 'Teléfono Principal', true, '8095678900'),
 
-                            TextInput::make('telefono_secundario')
-                                ->label('Teléfono Secundario')
-                                ->tel()
-                                ->maxLength(30)
-                                ->placeholder('(809) 567-8901'),
+                            FormValidation::telefono('telefono_secundario', 'Teléfono Secundario', false, '8095678901'),
 
-                            TextInput::make('celular_whatsapp')
-                                ->label('Celular / WhatsApp de Contacto')
-                                ->tel()
-                                ->maxLength(30)
-                                ->placeholder('(829) 450-7788'),
+                            FormValidation::telefono('celular_whatsapp', 'Celular / WhatsApp de Contacto', false, '8294507788'),
                         ]),
 
                         Grid::make(3)->schema([
@@ -123,35 +124,28 @@ class EmpresaForm
                         Textarea::make('direccion')
                             ->label('Dirección Completa')
                             ->required()
+                            ->maxLength(255)
                             ->rows(2)
                             ->placeholder('Calle, número, edificio, suite...'),
 
                         Grid::make(4)->schema([
-                            TextInput::make('sector')
-                                ->label('Sector / Barrio')
-                                ->maxLength(100)
-                                ->placeholder('Piantini'),
+                            FormValidation::soloLetras('sector', 'Sector / Barrio', false, 100, false, 'Piantini'),
 
-                            TextInput::make('ciudad')
-                                ->label('Ciudad')
-                                ->maxLength(100)
-                                ->placeholder('Santo Domingo'),
+                            FormValidation::soloLetras('ciudad', 'Ciudad', false, 100, false, 'Santo Domingo'),
 
-                            TextInput::make('provincia')
-                                ->label('Provincia / Estado')
-                                ->maxLength(100)
-                                ->placeholder('Distrito Nacional'),
+                            FormValidation::soloLetras('provincia', 'Provincia / Estado', false, 100, false, 'Distrito Nacional'),
 
-                            TextInput::make('pais')
-                                ->label('País')
-                                ->default('República Dominicana')
-                                ->required()
-                                ->maxLength(100),
+                            FormValidation::soloLetras('pais', 'País', true, 100, false, 'República Dominicana')
+                                ->default('República Dominicana'),
                         ]),
 
                         TextInput::make('codigo_postal')
                             ->label('Código Postal')
-                            ->maxLength(20)
+                            ->maxLength(10)
+                            ->regex('/^[0-9A-Za-z\-]+$/')
+                            ->validationMessages([
+                                'regex' => 'El código postal solo permite números, letras y guiones.',
+                            ])
                             ->placeholder('10148'),
                     ]),
 
@@ -164,25 +158,25 @@ class EmpresaForm
                                 ->label('Símbolo de Moneda')
                                 ->default('RD$')
                                 ->required()
-                                ->maxLength(10),
+                                ->maxLength(5),
 
                             TextInput::make('moneda_codigo')
                                 ->label('Código ISO Moneda')
                                 ->default('DOP')
                                 ->required()
-                                ->maxLength(10),
+                                ->maxLength(5)
+                                ->regex('/^[A-Z]{3,5}$/')
+                                ->dehydrateStateUsing(fn ($state) => strtoupper(trim((string) $state))),
 
-                            TextInput::make('impuesto_nombre')
-                                ->label('Nombre del Impuesto')
-                                ->default('ITBIS')
-                                ->required()
-                                ->maxLength(20)
-                                ->placeholder('ITBIS, IVA, Tax...'),
+                            FormValidation::soloLetras('impuesto_nombre', 'Nombre del Impuesto', true, 20, false, 'ITBIS')
+                                ->default('ITBIS'),
 
                             TextInput::make('impuesto_porcentaje')
                                 ->label('Tasa de Impuesto (%)')
                                 ->numeric()
                                 ->default(18.00)
+                                ->minValue(0)
+                                ->maxValue(100)
                                 ->step(0.01)
                                 ->required()
                                 ->suffix('%'),
@@ -190,6 +184,7 @@ class EmpresaForm
 
                         Textarea::make('pie_factura')
                             ->label('Nota al Pie en Facturas')
+                            ->maxLength(500)
                             ->rows(2)
                             ->placeholder('Mensaje de agradecimiento, términos, condiciones y políticas de garantía.'),
                     ]),
@@ -207,16 +202,19 @@ class EmpresaForm
                             TextInput::make('facebook')
                                 ->label('Facebook')
                                 ->url()
+                                ->maxLength(190)
                                 ->placeholder('https://facebook.com/empresa'),
 
                             TextInput::make('instagram')
                                 ->label('Instagram')
                                 ->url()
+                                ->maxLength(190)
                                 ->placeholder('https://instagram.com/empresa'),
 
                             TextInput::make('tiktok')
                                 ->label('TikTok')
                                 ->url()
+                                ->maxLength(190)
                                 ->placeholder('https://tiktok.com/@empresa'),
                         ]),
 

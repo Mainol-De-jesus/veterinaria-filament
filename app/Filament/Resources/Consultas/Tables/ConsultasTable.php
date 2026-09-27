@@ -104,11 +104,13 @@ class ConsultasTable
                         Textarea::make('diagnostico_definitivo')
                             ->label('Diagnóstico Definitivo')
                             ->required()
+                            ->maxLength(2000)
                             ->rows(4),
 
                         Textarea::make('tratamiento')
                             ->label('Tratamiento')
                             ->required()
+                            ->maxLength(2000)
                             ->rows(4),
                     ])
                     ->action(function ($record, array $data) {

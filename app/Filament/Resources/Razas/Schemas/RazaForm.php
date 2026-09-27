@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources\Razas\Schemas;
 
+use App\Support\FormValidation;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class RazaForm
@@ -19,14 +19,10 @@ class RazaForm
                     ->required()
                     ->label('Especie')
                     ->createOptionForm([
-                        TextInput::make('nombre')
-                            ->required()
-                            ->label('Nombre de la Especie (Ej: Canino, Felino, Ave)'),
+                        FormValidation::soloLetras('nombre', 'Nombre de la Especie', true, 100, false, 'Ej: Canino, Felino, Ave'),
                     ]),
 
-                TextInput::make('nombre')
-                    ->required()
-                    ->label('Nombre de la Raza'),
+                FormValidation::soloLetras('nombre', 'Nombre de la Raza', true, 100, false, 'Ej: Pastor Alemán, Siamés'),
             ]);
     }
 }

@@ -19,14 +19,12 @@ class UserForm
                 Section::make('Información del Usuario')
                     ->schema([
                         Grid::make(2)->schema([
-                            TextInput::make('name')
-                                ->label('Nombre Completo')
-                                ->placeholder('Ej: Dr. Alejandro Morales')
-                                ->required(),
+                            \App\Support\FormValidation::soloLetras('name', 'Nombre Completo', true, 100, true, 'Ej: Dr. Alejandro Morales'),
 
                             TextInput::make('email')
                                 ->label('Correo Electrónico')
                                 ->email()
+                                ->maxLength(100)
                                 ->required()
                                 ->unique('users', 'email', ignoreRecord: true),
                         ]),

@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\Empleados\Schemas;
 
-use Filament\Forms\Components\Select;
+use App\Support\FormValidation;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
@@ -28,27 +29,20 @@ class EmpleadoForm
                     ->nullable()
                     ->label('Usuario de Sistema Vinculado'),
 
-                TextInput::make('cedula')
-                    ->required()
-                    ->unique('empleados', 'cedula', ignoreRecord: true)
-                    ->label('Cédula / ID'),
+                FormValidation::cedula('cedula', 'Cédula / ID', 'empleados', 'cedula', true),
 
-                TextInput::make('nombre')
-                    ->required()
-                    ->label('Nombre'),
+                FormValidation::soloLetras('nombre', 'Nombre', true, 100, false, 'Ej: Manuel Alejandro'),
 
-                TextInput::make('apellido')
-                    ->required()
-                    ->label('Apellido'),
+                FormValidation::soloLetras('apellido', 'Apellido', true, 100, false, 'Ej: Gómez Peralta'),
 
-                TextInput::make('telefono')
-                    ->tel()
-                    ->label('Teléfono'),
+                FormValidation::telefono('telefono', 'Teléfono', false, '8095551234'),
 
                 TextInput::make('email')
                     ->label('Correo Electrónico')
                     ->email()
-                    ->unique('empleados', 'email', ignoreRecord: true),
+                    ->maxLength(100)
+                    ->unique('empleados', 'email', ignoreRecord: true)
+                    ->placeholder('empleado@veterinaria.com'),
 
                 DatePicker::make('fecha_ingreso')
                     ->label('Fecha de Ingreso'),

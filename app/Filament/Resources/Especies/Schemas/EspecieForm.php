@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Especies\Schemas;
 
-use Filament\Forms\Components\TextInput;
+use App\Support\FormValidation;
 use Filament\Schemas\Schema;
 
 class EspecieForm
@@ -11,8 +11,8 @@ class EspecieForm
     {
         return $schema
             ->components([
-                TextInput::make('nombre')
-                    ->required(),
+                FormValidation::soloLetras('nombre', 'Nombre de la Especie', true, 100, false, 'Ej: Canino, Felino, Ave')
+                    ->unique('especies', 'nombre', ignoreRecord: true),
             ]);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Mascotas\Schemas;
 
+use App\Support\FormValidation;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -21,21 +22,13 @@ class MascotaForm
                     ->required()
                     ->label('Propietario')
                     ->createOptionForm([
-                        TextInput::make('cedula')
-                            ->required()
-                            ->unique('clientes', 'cedula')
-                            ->label('Cédula / ID'),
-                        TextInput::make('nombre')
-                            ->required()
-                            ->label('Nombre'),
-                        TextInput::make('apellido')
-                            ->required()
-                            ->label('Apellido'),
-                        TextInput::make('telefono')
-                            ->tel()
-                            ->label('Teléfono'),
+                        FormValidation::cedula('cedula', 'Cédula / ID', 'clientes', 'cedula', true),
+                        FormValidation::soloLetras('nombre', 'Nombre', true, 100, false, 'Ej: Carlos Andrés'),
+                        FormValidation::soloLetras('apellido', 'Apellido', true, 100, false, 'Ej: Gómez Peralta'),
+                        FormValidation::telefono('telefono', 'Teléfono', false, '8095551234'),
                         TextInput::make('email')
                             ->email()
+                            ->maxLength(100)
                             ->unique('clientes', 'email')
                             ->label('Correo Electrónico'),
                     ]),
@@ -67,14 +60,10 @@ class MascotaForm
                             ->relationship('especie', 'nombre')
                             ->required()
                             ->label('Especie'),
-                        TextInput::make('nombre')
-                            ->required()
-                            ->label('Nombre de la Raza'),
+                        FormValidation::soloLetras('nombre', 'Nombre de la Raza', true, 100, false, 'Ej: Labrador Retriever'),
                     ]),
 
-                TextInput::make('nombre')
-                    ->required()
-                    ->label('Nombre de la Mascota'),
+                FormValidation::soloLetras('nombre', 'Nombre de la Mascota', true, 60, false, 'Ej: Max'),
 
                 Select::make('sexo')
                     ->options([
@@ -85,16 +74,19 @@ class MascotaForm
                     ->label('Sexo'),
 
                 TextInput::make('color')
-                    ->label('Color / Señas'),
+                    ->label('Color / Señas')
+                    ->maxLength(100)
+                    ->regex('/^[\p{L}\s\,\-]+$/u')
+                    ->validationMessages([
+                        'regex' => 'Solo se permiten letras, espacios, comas o guiones.',
+                        'max'   => 'El color o señas no pueden exceder los 100 caracteres.',
+                    ])
+                    ->placeholder('Ej: Blanco con manchas cafés'),
 
                 DatePicker::make('fecha_nacimiento')
                     ->label('Fecha de Nacimiento'),
 
-                TextInput::make('peso')
-                    ->numeric()
-                    ->step(0.01)
-                    ->suffix('kg')
-                    ->label('Peso Actual'),
+                FormValidation::peso('peso', 'Peso Actual', false, 500.00),
             ]);
     }
 }

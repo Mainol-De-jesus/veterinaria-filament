@@ -43,15 +43,9 @@ class VacunacionesRelationManager extends RelationManager
             Forms\Components\DatePicker::make('proxima_fecha')
                 ->label('Próxima Fecha (Refuerzo)'),
 
-            Forms\Components\TextInput::make('peso')
-                ->numeric()
-                ->suffix('kg')
-                ->label('Peso'),
+            \App\Support\FormValidation::peso('peso', 'Peso', false, 500.00),
 
-            Forms\Components\TextInput::make('temperatura')
-                ->numeric()
-                ->suffix('°C')
-                ->label('Temperatura'),
+            \App\Support\FormValidation::temperatura('temperatura', 'Temperatura', false),
 
             Forms\Components\Select::make('estado_vacuna')
                 ->options([
@@ -69,6 +63,7 @@ class VacunacionesRelationManager extends RelationManager
                 ->label('¿Confirmado por el propietario?'),
 
             Forms\Components\Textarea::make('observaciones')
+                ->maxLength(1000)
                 ->rows(3)
                 ->columnSpanFull()
                 ->label('Observaciones'),

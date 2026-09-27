@@ -37,11 +37,14 @@ class ArchivosRelationManager extends RelationManager
 
             Forms\Components\TextInput::make('nombre_original')
                 ->label('Nombre del archivo')
+                ->maxLength(255)
                 ->placeholder('Auto-detectado del archivo subido')
                 ->dehydrated(fn ($state) => filled($state)),
 
             Forms\Components\Textarea::make('descripcion')
                 ->label('Descripción / Comentarios')
+                ->maxLength(500)
+                ->rows(3)
                 ->columnSpanFull(),
 
             Forms\Components\DatePicker::make('fecha_estudio')

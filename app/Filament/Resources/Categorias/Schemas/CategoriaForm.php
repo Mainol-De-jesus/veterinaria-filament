@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Categorias\Schemas;
 
+use App\Support\FormValidation;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -26,11 +27,8 @@ class CategoriaForm
                             ->required()
                             ->helperText('Ingresa un emoji representativo.'),
 
-                        TextInput::make('nombre')
-                            ->label('Nombre')
-                            ->required()
-                            ->unique('categorias', 'nombre', ignoreRecord: true)
-                            ->maxLength(100),
+                        FormValidation::soloLetras('nombre', 'Nombre', true, 100, false, 'Ej: Antibióticos')
+                            ->unique('categorias', 'nombre', ignoreRecord: true),
 
                         Select::make('color')
                             ->label('Color del Badge')
@@ -48,6 +46,7 @@ class CategoriaForm
 
                     Textarea::make('descripcion')
                         ->label('Descripción')
+                        ->maxLength(500)
                         ->rows(3)
                         ->columnSpanFull(),
 

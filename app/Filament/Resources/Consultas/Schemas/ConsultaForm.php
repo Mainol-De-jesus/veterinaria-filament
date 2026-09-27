@@ -68,41 +68,13 @@ class ConsultaForm
             Section::make('Signos vitales')
                 ->columns(4)
                 ->schema([
+                    \App\Support\FormValidation::peso('peso', 'Peso', false, 999.00),
 
-                    TextInput::make('peso')
-                        ->label('Peso')
-                        ->numeric()
-                        ->minValue(0)
-                        ->maxValue(999) // evita error SQL
-                        ->step(0.01)
-                        ->suffix('kg')
-                        ->placeholder('Ej: 12.50')
-                        ->helperText('Máx. permitido: 999 kg'),
+                    \App\Support\FormValidation::temperatura('temperatura', 'Temperatura', false),
 
-                    TextInput::make('temperatura')
-                        ->label('Temperatura')
-                        ->numeric()
-                        ->minValue(0)
-                        ->maxValue(99.99) // compatible con DECIMAL pequeño
-                        ->step(0.1)
-                        ->suffix('°C')
-                        ->placeholder('Ej: 38.5'),
+                    \App\Support\FormValidation::frecuencia('frecuencia_cardiaca', 'Frec. cardíaca', 'lpm', false, 999),
 
-                    TextInput::make('frecuencia_cardiaca')
-                        ->label('Frec. cardíaca')
-                        ->numeric()
-                        ->minValue(0)
-                        ->maxValue(999)
-                        ->suffix('lpm')
-                        ->placeholder('Ej: 120'),
-
-                    TextInput::make('frecuencia_respiratoria')
-                        ->label('Frec. respiratoria')
-                        ->numeric()
-                        ->minValue(0)
-                        ->maxValue(999)
-                        ->suffix('rpm')
-                        ->placeholder('Ej: 30'),
+                    \App\Support\FormValidation::frecuencia('frecuencia_respiratoria', 'Frec. respiratoria', 'rpm', false, 999),
                 ]),
 
             /*
@@ -116,29 +88,35 @@ class ConsultaForm
 
                     Textarea::make('anamnesis')
                         ->label('Anamnesis')
+                        ->maxLength(2000)
                         ->rows(4)
                         ->columnSpanFull(),
 
                     Textarea::make('examen_fisico')
                         ->label('Examen físico')
+                        ->maxLength(2000)
                         ->rows(4)
                         ->columnSpanFull(),
 
                     Textarea::make('diagnostico_presuntivo')
                         ->label('Diagnóstico presuntivo')
+                        ->maxLength(2000)
                         ->rows(3),
 
                     Textarea::make('diagnostico_definitivo')
                         ->label('Diagnóstico definitivo')
+                        ->maxLength(2000)
                         ->rows(3),
 
                     Textarea::make('tratamiento')
                         ->label('Tratamiento')
+                        ->maxLength(2000)
                         ->rows(4)
                         ->columnSpanFull(),
 
                     Textarea::make('observaciones')
                         ->label('Observaciones')
+                        ->maxLength(2000)
                         ->rows(3)
                         ->columnSpanFull(),
                 ]),

@@ -19,7 +19,8 @@ class VacunaForm
                 TextInput::make('nombre')
                     ->label('Nombre de la vacuna')
                     ->required()
-                    ->maxLength(255),
+                    ->maxLength(100)
+                    ->placeholder('Ej: Séxtuple Canina, Triple Felina'),
 
                 Select::make('id_especie')
                     ->relationship('especie', 'nombre')
@@ -31,6 +32,8 @@ class VacunaForm
                 TextInput::make('dosis')
                     ->numeric()
                     ->step(0.01)
+                    ->minValue(0.01)
+                    ->maxValue(100.00)
                     ->label('Dosis')
                     ->required(),
 
@@ -47,12 +50,16 @@ class VacunaForm
                     ->required(),
 
                 TextInput::make('edad_recomendada')
-                    ->numeric()
+                    ->integer()
+                    ->minValue(0)
+                    ->maxValue(3650)
                     ->label('Edad recomendada (días)')
                     ->nullable(),
 
                 TextInput::make('intervalo_refuerzo_dias')
-                    ->numeric()
+                    ->integer()
+                    ->minValue(0)
+                    ->maxValue(3650)
                     ->label('Intervalo refuerzo (días)')
                     ->nullable(),
 
@@ -62,6 +69,7 @@ class VacunaForm
                     ->inline(false),
 
                 Textarea::make('descripcion')
+                    ->maxLength(1000)
                     ->columnSpanFull()
                     ->label('Descripción'),
             ]);

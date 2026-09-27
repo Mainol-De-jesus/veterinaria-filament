@@ -50,11 +50,18 @@ class CirugiasForm
                             ->required(),
 
                         TextInput::make('duracion_minutos')
-                            ->numeric()
-                            ->suffix('min'),
+                            ->label('Duración estimada')
+                            ->integer()
+                            ->minValue(1)
+                            ->maxValue(1440)
+                            ->suffix('min')
+                            ->placeholder('60'),
 
                         TextInput::make('tipo_cirugia')
-                            ->required(),
+                            ->label('Tipo de Cirugía')
+                            ->required()
+                            ->maxLength(100)
+                            ->placeholder('Ej: Ovariohisterectomía, Limpieza dental'),
 
                         Select::make('estado')
                             ->options([
@@ -70,25 +77,38 @@ class CirugiasForm
                 Section::make('Diagnóstico')
                     ->columnSpanFull()
                     ->schema([
-                        Textarea::make('diagnostico_preoperatorio')->rows(3),
-                        Textarea::make('diagnostico_postoperatorio')->rows(3),
+                        Textarea::make('diagnostico_preoperatorio')
+                            ->label('Diagnóstico preoperatorio')
+                            ->maxLength(2000)
+                            ->rows(3),
+                        Textarea::make('diagnostico_postoperatorio')
+                            ->label('Diagnóstico postoperatorio')
+                            ->maxLength(2000)
+                            ->rows(3),
                     ]),
 
                 Section::make('Anestesia y Medicación')
                     ->columnSpanFull()
                     ->schema([
-                        TextInput::make('anestesia_utilizada'),
-                        Textarea::make('medicacion_postoperatoria')->rows(3),
-                        Textarea::make('complicaciones')->rows(3),
+                        TextInput::make('anestesia_utilizada')
+                            ->label('Anestesia utilizada / Protocolo')
+                            ->maxLength(100)
+                            ->placeholder('Ej: Isoflurano + Ketamina'),
+                        Textarea::make('medicacion_postoperatoria')
+                            ->label('Medicación postoperatoria')
+                            ->maxLength(2000)
+                            ->rows(3),
+                        Textarea::make('complicaciones')
+                            ->label('Complicaciones quirúrgicas')
+                            ->maxLength(2000)
+                            ->rows(3),
                     ]),
 
                 Section::make('Costos y Consentimiento')
                     ->columnSpanFull()
                     ->schema([
                         Grid::make(2)->schema([
-                            TextInput::make('costo')
-                                ->numeric()
-                                ->prefix('$'),
+                            \App\Support\FormValidation::moneda('costo', 'Costo de Cirugía', false, 0.00, 999999.99),
 
                             Toggle::make('consentimiento_firmado')
                                 ->label('Consentimiento firmado'),

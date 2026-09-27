@@ -36,11 +36,17 @@ class CirugiasRelationManager extends RelationManager
                 ->label('Fecha de Cirugía'),
 
             Forms\Components\TextInput::make('duracion_minutos')
-                ->numeric()
+                ->integer()
+                ->minValue(1)
+                ->maxValue(1440)
+                ->suffix('min')
+                ->placeholder('60')
                 ->label('Duración (minutos)'),
 
             Forms\Components\TextInput::make('tipo_cirugia')
                 ->required()
+                ->maxLength(100)
+                ->placeholder('Ej: Ovariohisterectomía')
                 ->label('Tipo de Cirugía'),
 
             Forms\Components\Select::make('estado')
@@ -55,37 +61,41 @@ class CirugiasRelationManager extends RelationManager
                 ->label('Estado'),
 
             Forms\Components\Textarea::make('diagnostico_preoperatorio')
+                ->maxLength(2000)
                 ->rows(2)
                 ->columnSpanFull()
                 ->label('Diagnóstico Preoperatorio'),
 
             Forms\Components\Textarea::make('diagnostico_postoperatorio')
+                ->maxLength(2000)
                 ->rows(2)
                 ->columnSpanFull()
                 ->label('Diagnóstico Postoperatorio'),
 
             Forms\Components\TextInput::make('anestesia_utilizada')
+                ->maxLength(100)
+                ->placeholder('Ej: Isoflurano')
                 ->label('Anestesia Utilizada'),
 
-            Forms\Components\TextInput::make('costo')
-                ->numeric()
-                ->prefix('$')
-                ->label('Costo'),
+            \App\Support\FormValidation::moneda('costo', 'Costo', false, 0.00, 999999.99),
 
             Forms\Components\Toggle::make('consentimiento_firmado')
                 ->label('Consentimiento Firmado'),
 
             Forms\Components\Textarea::make('medicacion_postoperatoria')
+                ->maxLength(2000)
                 ->rows(2)
                 ->columnSpanFull()
                 ->label('Medicación Postoperatoria'),
 
             Forms\Components\Textarea::make('complicaciones')
+                ->maxLength(2000)
                 ->rows(2)
                 ->columnSpanFull()
                 ->label('Complicaciones'),
 
             Forms\Components\Textarea::make('observaciones')
+                ->maxLength(2000)
                 ->rows(3)
                 ->columnSpanFull()
                 ->label('Observaciones Adicionales'),

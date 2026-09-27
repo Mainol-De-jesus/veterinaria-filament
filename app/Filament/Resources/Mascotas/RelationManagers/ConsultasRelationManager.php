@@ -24,49 +24,42 @@ class ConsultasRelationManager extends RelationManager
                 ->required()
                 ->label('Veterinario a cargo'),
 
-            Forms\Components\TextInput::make('peso')
-                ->numeric()
-                ->suffix('kg')
-                ->label('Peso de la mascota'),
+            \App\Support\FormValidation::peso('peso', 'Peso de la mascota', false, 999.00),
 
-            Forms\Components\TextInput::make('temperatura')
-                ->numeric()
-                ->suffix('°C')
-                ->label('Temperatura'),
+            \App\Support\FormValidation::temperatura('temperatura', 'Temperatura', false),
 
             Forms\Components\Grid::make(2)->schema([
-                Forms\Components\TextInput::make('frecuencia_cardiaca')
-                    ->numeric()
-                    ->suffix('lpm')
-                    ->label('Frecuencia Cardíaca'),
+                \App\Support\FormValidation::frecuencia('frecuencia_cardiaca', 'Frecuencia Cardíaca', 'lpm', false, 999),
 
-                Forms\Components\TextInput::make('frecuencia_respiratoria')
-                    ->numeric()
-                    ->suffix('rpm')
-                    ->label('Frecuencia Respiratoria'),
+                \App\Support\FormValidation::frecuencia('frecuencia_respiratoria', 'Frecuencia Respiratoria', 'rpm', false, 999),
             ]),
 
             Forms\Components\Textarea::make('anamnesis')
+                ->maxLength(2000)
                 ->rows(3)
                 ->columnSpanFull()
                 ->label('Anamnesis'),
 
             Forms\Components\Textarea::make('examen_fisico')
+                ->maxLength(2000)
                 ->rows(3)
                 ->columnSpanFull()
                 ->label('Examen Físico'),
 
             Forms\Components\Textarea::make('diagnostico_presuntivo')
+                ->maxLength(2000)
                 ->rows(2)
                 ->columnSpanFull()
                 ->label('Diagnóstico Presuntivo'),
 
             Forms\Components\Textarea::make('diagnostico_definitivo')
+                ->maxLength(2000)
                 ->rows(2)
                 ->columnSpanFull()
                 ->label('Diagnóstico Definitivo'),
 
             Forms\Components\Textarea::make('tratamiento')
+                ->maxLength(2000)
                 ->rows(3)
                 ->columnSpanFull()
                 ->label('Tratamiento / Plan médico'),

@@ -26,38 +26,39 @@ class EvolucionesRelationManager extends RelationManager
             Forms\Components\Textarea::make('descripcion')
                 ->rows(4)
                 ->required()
+                ->maxLength(2000)
                 ->columnSpanFull(),
 
             Forms\Components\Textarea::make('cambios_tratamiento')
                 ->label('Cambios en tratamiento')
+                ->maxLength(2000)
                 ->rows(3)
                 ->columnSpanFull(),
 
             Forms\Components\Textarea::make('respuesta_paciente')
                 ->label('Respuesta del paciente')
+                ->maxLength(2000)
                 ->rows(3)
                 ->columnSpanFull(),
 
             Grid::make(4)->schema([
-                Forms\Components\TextInput::make('peso')
-                    ->numeric()
-                    ->suffix('kg'),
+                \App\Support\FormValidation::peso('peso', 'Peso', false, 999.00),
 
-                Forms\Components\TextInput::make('temperatura')
-                    ->numeric()
-                    ->suffix('°C'),
+                \App\Support\FormValidation::temperatura('temperatura', 'Temperatura', false),
 
-                Forms\Components\TextInput::make('frecuencia_cardiaca')
-                    ->numeric()
-                    ->suffix('lpm'),
+                \App\Support\FormValidation::frecuencia('frecuencia_cardiaca', 'Frec. cardíaca', 'lpm', false, 999),
 
-                Forms\Components\TextInput::make('frecuencia_respiratoria')
-                    ->numeric()
-                    ->suffix('rpm'),
+                \App\Support\FormValidation::frecuencia('frecuencia_respiratoria', 'Frec. respiratoria', 'rpm', false, 999),
             ]),
 
             Forms\Components\TextInput::make('estado_clinico')
-                ->label('Estado clínico'),
+                ->label('Estado clínico')
+                ->maxLength(100)
+                ->regex('/^[\p{L}\s\,\-]+$/u')
+                ->validationMessages([
+                    'regex' => 'Solo se permiten letras, espacios, comas o guiones.',
+                ])
+                ->placeholder('Ej: Estable, En recuperación'),
         ]);
     }
 

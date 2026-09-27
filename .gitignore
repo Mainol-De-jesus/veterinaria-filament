@@ -22,3 +22,10 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Scripts y archivos generados localmente
+take_screenshots.py
+generar_capitulo4.py
+test_login_edge.png
+/capturas_sistema/
+*.docx

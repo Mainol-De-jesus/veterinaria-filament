@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\Clientes\Schemas;
 
-use Filament\Forms\Components\TextInput;
+use App\Support\FormValidation;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class ClienteForm
@@ -12,30 +13,26 @@ class ClienteForm
     {
         return $schema
             ->components([
-                TextInput::make('cedula')
-                    ->required()
-                    ->unique('clientes', 'cedula', ignoreRecord: true)
-                    ->label('Cédula / ID'),
+                FormValidation::cedula('cedula', 'Cédula / ID', 'clientes', 'cedula', true),
 
-                TextInput::make('nombre')
-                    ->required()
-                    ->label('Nombre'),
+                FormValidation::soloLetras('nombre', 'Nombre', true, 100, false, 'Ej: Carlos Andrés'),
 
-                TextInput::make('apellido')
-                    ->required()
-                    ->label('Apellido'),
+                FormValidation::soloLetras('apellido', 'Apellido', true, 100, false, 'Ej: Gómez Peralta'),
 
-                TextInput::make('telefono')
-                    ->tel()
-                    ->label('Teléfono'),
+                FormValidation::telefono('telefono', 'Teléfono', false, '8095551234'),
 
                 TextInput::make('email')
                     ->label('Correo Electrónico')
                     ->email()
-                    ->unique('clientes', 'email', ignoreRecord: true),
+                    ->maxLength(100)
+                    ->unique('clientes', 'email', ignoreRecord: true)
+                    ->placeholder('cliente@ejemplo.com'),
 
                 Textarea::make('direccion')
                     ->label('Dirección')
+                    ->maxLength(255)
+                    ->rows(3)
+                    ->placeholder('Calle, número, sector o referencia de ubicación...')
                     ->columnSpanFull(),
             ]);
     }

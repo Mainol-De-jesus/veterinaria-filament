@@ -91,7 +91,7 @@ class VacunacionsTable
                     ->icon('heroicon-o-calendar')
                     ->schema([
                         DatePicker::make('nueva_fecha')->required(),
-                        Textarea::make('motivo')->required(),
+                        Textarea::make('motivo')->required()->maxLength(500),
                     ])
                     ->action(function ($record, $data) {
 

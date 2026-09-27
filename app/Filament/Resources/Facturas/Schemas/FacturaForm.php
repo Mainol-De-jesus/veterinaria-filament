@@ -150,6 +150,7 @@ class FacturaForm
                                 TextInput::make('concepto')
                                     ->label('Descripción / Concepto del Cobro')
                                     ->required()
+                                    ->maxLength(255)
                                     ->placeholder('Ej: Consulta Médica, Vacuna Séxtuple, Cirugía...')
                                     ->columnSpan(6),
 
@@ -158,6 +159,7 @@ class FacturaForm
                                     ->numeric()
                                     ->default(1)
                                     ->minValue(1)
+                                    ->maxValue(99999)
                                     ->required()
                                     ->live()
                                     ->afterStateUpdated(function ($state, $get, $set) {
@@ -173,6 +175,8 @@ class FacturaForm
                                     ->prefix('$')
                                     ->default(0.00)
                                     ->step(0.01)
+                                    ->minValue(0)
+                                    ->maxValue(999999.99)
                                     ->required()
                                     ->live()
                                     ->afterStateUpdated(function ($state, $get, $set) {
@@ -220,6 +224,7 @@ class FacturaForm
                     ->schema([
                         Textarea::make('observaciones')
                             ->label('Observaciones / Condiciones de Pago')
+                            ->maxLength(1000)
                             ->placeholder('Escriba notas adicionales o instrucciones para el cliente...')
                             ->rows(4)
                             ->columnSpanFull(),
@@ -242,6 +247,9 @@ class FacturaForm
                                 ->label('Impuesto (% ITBIS)')
                                 ->numeric()
                                 ->default(0)
+                                ->minValue(0)
+                                ->maxValue(100)
+                                ->step(0.01)
                                 ->suffix('%')
                                 ->live()
                                 ->afterStateUpdated(function ($state, $get, $set) {

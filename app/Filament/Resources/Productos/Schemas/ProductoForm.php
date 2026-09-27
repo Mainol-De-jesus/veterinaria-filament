@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Productos\Schemas;
 
 use App\Models\Categoria;
+use App\Support\FormValidation;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -24,13 +25,20 @@ class ProductoForm
                     ->schema([
                         TextInput::make('codigo')
                             ->label('Código / SKU')
+                            ->maxLength(50)
+                            ->regex('/^[A-Za-z0-9\-_]+$/')
+                            ->validationMessages([
+                                'regex' => 'El código o SKU solo permite letras, números, guiones y guiones bajos.',
+                                'max'   => 'El código no puede exceder 50 caracteres.',
+                            ])
                             ->unique('productos', 'codigo', ignoreRecord: true)
                             ->placeholder('Ej: MED-001'),
 
                         TextInput::make('nombre')
                             ->label('Nombre del Producto')
                             ->required()
-                            ->maxLength(255),
+                            ->maxLength(150)
+                            ->placeholder('Ej: Amoxicilina 500mg (Frasco 60ml)'),
 
                         Select::make('id_categoria')
                             ->label('Categoría')
@@ -44,11 +52,10 @@ class ProductoForm
                             ->createOptionForm([
                                 TextInput::make('icono')
                                     ->label('Ícono (emoji)')
+                                    ->maxLength(10)
                                     ->default('📦')
                                     ->required(),
-                                TextInput::make('nombre')
-                                    ->label('Nombre')
-                                    ->required(),
+                                FormValidation::soloLetras('nombre', 'Nombre', true, 100, false, 'Ej: Antibióticos'),
                                 Select::make('color')
                                     ->label('Color')
                                     ->options([
@@ -64,6 +71,7 @@ class ProductoForm
 
                         Textarea::make('descripcion')
                             ->label('Descripción')
+                            ->maxLength(1000)
                             ->rows(3),
                     ]),
 
@@ -73,27 +81,27 @@ class ProductoForm
                         Grid::make(2)->schema([
                             TextInput::make('stock_actual')
                                 ->label('Stock Actual')
-                                ->numeric()
+                                ->integer()
+                                ->minValue(0)
+                                ->maxValue(999999)
                                 ->default(0)
                                 ->required(),
 
                             TextInput::make('stock_minimo')
                                 ->label('Stock Mínimo Alerta')
-                                ->numeric()
+                                ->integer()
+                                ->minValue(0)
+                                ->maxValue(999999)
                                 ->default(5)
                                 ->required(),
                         ]),
 
-                        TextInput::make('precio_venta')
-                            ->label('Precio de Venta')
-                            ->numeric()
-                            ->prefix('$')
-                            ->step(0.01)
-                            ->required(),
+                        FormValidation::moneda('precio_venta', 'Precio de Venta', true, 0.00, 999999.99),
 
                         Grid::make(2)->schema([
                             TextInput::make('lote')
                                 ->label('Lote')
+                                ->maxLength(50)
                                 ->placeholder('LOTE-1234'),
 
                             DatePicker::make('fecha_vencimiento')

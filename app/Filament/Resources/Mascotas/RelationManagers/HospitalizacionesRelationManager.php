@@ -61,52 +61,48 @@ class HospitalizacionesRelationManager extends RelationManager
                 ->required()
                 ->label('Tipo de Internamiento'),
 
-            Forms\Components\TextInput::make('peso_ingreso')
-                ->numeric()
-                ->suffix('kg')
-                ->label('Peso al ingresar'),
+            \App\Support\FormValidation::peso('peso_ingreso', 'Peso al ingresar', false, 999.00),
 
-            Forms\Components\TextInput::make('temperatura_ingreso')
-                ->numeric()
-                ->suffix('°C')
-                ->label('Temp. al ingresar'),
+            \App\Support\FormValidation::temperatura('temperatura_ingreso', 'Temp. al ingresar', false),
 
             Forms\Components\TextInput::make('sala')
+                ->maxLength(50)
+                ->placeholder('Ej: Sala General, UCI')
                 ->label('Sala'),
 
             Forms\Components\TextInput::make('jaula')
+                ->maxLength(50)
+                ->placeholder('Ej: Jaula 04')
                 ->label('Jaula'),
 
             Forms\Components\Textarea::make('motivo_ingreso')
                 ->required()
+                ->maxLength(2000)
                 ->rows(3)
                 ->columnSpanFull()
                 ->label('Motivo de Ingreso'),
 
             Forms\Components\Textarea::make('diagnostico')
+                ->maxLength(2000)
                 ->rows(2)
                 ->columnSpanFull()
                 ->label('Diagnóstico'),
 
             Forms\Components\Textarea::make('tratamiento')
+                ->maxLength(2000)
                 ->rows(2)
                 ->columnSpanFull()
                 ->label('Tratamiento Indicado'),
 
-            Forms\Components\TextInput::make('costo_estimado')
-                ->numeric()
-                ->prefix('$')
-                ->label('Costo Estimado'),
+            \App\Support\FormValidation::moneda('costo_estimado', 'Costo Estimado', false, 0.00, 999999.99),
 
-            Forms\Components\TextInput::make('costo_final')
-                ->numeric()
-                ->prefix('$')
-                ->label('Costo Final'),
+            \App\Support\FormValidation::moneda('costo_final', 'Costo Final', false, 0.00, 999999.99),
 
             Forms\Components\Toggle::make('autorizacion_firmada')
                 ->label('Autorización Firmada'),
 
             Forms\Components\Textarea::make('observaciones')
+                ->maxLength(2000)
                 ->rows(3)
                 ->columnSpanFull()
                 ->label('Observaciones Generales'),

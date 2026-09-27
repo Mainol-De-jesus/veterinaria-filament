@@ -19,10 +19,7 @@ class MascotasRelationManager extends RelationManager
     public function form(Schema $schema): Schema
     {
         return $schema->components([
-            Forms\Components\TextInput::make('nombre')
-                ->required()
-                ->maxLength(255)
-                ->label('Nombre de la mascota'),
+            \App\Support\FormValidation::soloLetras('nombre', 'Nombre de la mascota', true, 60, false, 'Ej: Luna'),
 
             Forms\Components\Select::make('id_raza')
                 ->relationship('raza', 'nombre')
@@ -41,16 +38,18 @@ class MascotasRelationManager extends RelationManager
 
             Forms\Components\TextInput::make('color')
                 ->maxLength(100)
+                ->regex('/^[\p{L}\s\,\-]+$/u')
+                ->validationMessages([
+                    'regex' => 'Solo se permiten letras, espacios, comas o guiones.',
+                    'max'   => 'El color no puede exceder 100 caracteres.',
+                ])
+                ->placeholder('Ej: Marrón con manchas blancas')
                 ->label('Color/Señas particulares'),
 
             Forms\Components\DatePicker::make('fecha_nacimiento')
                 ->label('Fecha de nacimiento'),
 
-            Forms\Components\TextInput::make('peso')
-                ->numeric()
-                ->suffix('kg')
-                ->placeholder('0.00')
-                ->label('Peso actual'),
+            \App\Support\FormValidation::peso('peso', 'Peso actual', false, 500.00),
         ]);
     }
 
