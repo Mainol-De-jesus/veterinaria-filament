@@ -160,7 +160,7 @@
                         <td>{{ $cirugia->fecha_cirugia ? \Carbon\Carbon::parse($cirugia->fecha_cirugia)->format('d/m/Y') : '-' }}</td>
                         <td>{{ $cirugia->tipo_cirugia ?? '-' }}</td>
                         <td>{{ $cirugia->cirujano?->nombre ?? '-' }}</td>
-                        <td>{{ $cirugia->resultado ?? '-' }}</td>
+                        <td>{{ $cirugia->diagnostico_postoperatorio ?? $cirugia->complicaciones ?? $cirugia->resultado ?? '-' }}</td>
                         <td>{{ ucfirst($cirugia->estado ?? '-') }}</td>
                     </tr>
                 @endforeach
@@ -187,7 +187,7 @@
                     <tr>
                         <td>{{ $hosp->fecha_ingreso ? \Carbon\Carbon::parse($hosp->fecha_ingreso)->format('d/m/Y') : '-' }}</td>
                         <td>{{ $hosp->fecha_alta ? \Carbon\Carbon::parse($hosp->fecha_alta)->format('d/m/Y') : 'En curso' }}</td>
-                        <td>{{ $hosp->jaula_numero ?? 'N/A' }}</td>
+                        <td>{{ $hosp->jaula ?? $hosp->jaula_numero ?? 'N/A' }}</td>
                         <td>{{ $hosp->motivo_ingreso ?? '-' }}</td>
                         <td>{{ ucfirst($hosp->estado ?? '-') }}</td>
                     </tr>

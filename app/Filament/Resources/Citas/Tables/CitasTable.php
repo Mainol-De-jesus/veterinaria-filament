@@ -175,10 +175,10 @@ class CitasTable
                     ->label('Facturar')
                     ->icon('heroicon-o-credit-card')
                     ->color('success')
-                    ->url(fn ($record) => FacturaResource::getUrl('create', []) . '?' . http_build_query([
+                    ->url(fn ($record) => FacturaResource::getUrl('create') . '?' . http_build_query([
                         'id_cliente' => $record->mascota?->id_cliente ?? '',
                         'id_mascota' => $record->id_mascota,
-                        'concepto'   => 'Consulta: ' . ($record->motivo ?? 'Cita #' . $record->id),
+                        'concepto'   => 'Consulta: ' . ($record->motivo ?? 'Cita #' . $record->id_cita),
                         'precio'     => 0,
                         'cantidad'   => 1,
                     ]))

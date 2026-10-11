@@ -24,7 +24,7 @@ class ViewCita extends ViewRecord
                 ->url(fn () => FacturaResource::getUrl('create') . '?' . http_build_query([
                     'id_cliente' => $this->record->mascota?->id_cliente ?? '',
                     'id_mascota' => $this->record->id_mascota,
-                    'concepto'   => 'Consulta: ' . ($this->record->motivo ?? 'Cita #' . $this->record->id),
+                    'concepto'   => 'Consulta: ' . ($this->record->motivo ?? 'Cita #' . $this->record->id_cita),
                     'precio'     => 0,
                     'cantidad'   => 1,
                 ])),

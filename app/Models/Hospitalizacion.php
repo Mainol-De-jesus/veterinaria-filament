@@ -42,8 +42,13 @@ class Hospitalizacion extends Model
     }
 
     public function empleado()
-{
-    return $this->belongsTo(Empleado::class, 'id_empleado');
-}
+    {
+        return $this->belongsTo(Empleado::class, 'id_empleado');
+    }
+
+    public function veterinario()
+    {
+        return $this->belongsTo(Empleado::class, 'id_empleado');
+    }
 }
 

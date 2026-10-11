@@ -86,7 +86,6 @@ class RolesAndPermissionsSeeder extends Seeder
                 'editar_roles'      => 'Modificar permisos asignados a roles',
                 'eliminar_roles'    => 'Eliminar roles',
                 'ver_bitacora'      => 'Ver auditoría y bitácora de actividades',
-                'ver_calendario'    => 'Ver calendario general',
             ],
         ];
 
@@ -120,7 +119,6 @@ class RolesAndPermissionsSeeder extends Seeder
             'ver_recetas',
             'ver_productos', 'ver_categorias',
             'ver_facturas', 'crear_facturas', 'imprimir_facturas',
-            'ver_calendario',
         ];
         $veterinarioRole->syncPermissions($veterinarioPermisos);
 
@@ -135,7 +133,6 @@ class RolesAndPermissionsSeeder extends Seeder
             'ver_vacunaciones', 'editar_vacunaciones',
             'ver_facturas', 'crear_facturas', 'imprimir_facturas',
             'ver_productos',
-            'ver_calendario',
         ];
         $recepcionistaRole->syncPermissions($recepcionistaPermisos);
 
@@ -150,7 +147,6 @@ class RolesAndPermissionsSeeder extends Seeder
             'ver_categorias', 'crear_categorias', 'editar_categorias',
             'ver_facturas', 'crear_facturas', 'editar_facturas', 'anular_facturas', 'imprimir_facturas',
             'ver_recetas',
-            'ver_calendario',
         ];
         $cajeroRole->syncPermissions($cajeroPermisos);
 

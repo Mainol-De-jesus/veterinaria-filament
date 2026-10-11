@@ -58,6 +58,11 @@ class Cirugia extends Model
         return $this->belongsTo(Empleado::class, 'id_empleado');
     }
 
+    public function cirujano()
+    {
+        return $this->belongsTo(Empleado::class, 'id_empleado');
+    }
+
     /*
     |--------------------------------------------------------------------------
     | SCOPES PROFESIONALES

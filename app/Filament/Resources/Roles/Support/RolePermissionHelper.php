@@ -244,7 +244,7 @@ class RolePermissionHelper
             'seguridad' => [
                 'label'       => 'Seguridad & Sistema',
                 'tab_icon'    => 'heroicon-o-shield-check',
-                'description' => 'Cuentas de usuario, configuración de roles, calendario y auditoría.',
+                'description' => 'Cuentas de usuario, configuración de roles y auditoría.',
                 'field_name'  => 'permissions_seguridad',
                 'permissions' => [
                     'ver_usuarios' => [
@@ -282,10 +282,6 @@ class RolePermissionHelper
                     'ver_bitacora' => [
                         'label'       => 'Bitácora de Auditoría',
                         'description' => 'Revisar el registro de actividades y eventos del sistema.',
-                    ],
-                    'ver_calendario' => [
-                        'label'       => 'Calendario General',
-                        'description' => 'Acceso a la vista de calendario global de la clínica.',
                     ],
                 ],
             ],
