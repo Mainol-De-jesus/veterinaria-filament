@@ -41,6 +41,25 @@ class Producto extends Model
         return $this->belongsTo(Categoria::class, 'id_categoria', 'id_categoria');
     }
 
+    public function categoriaRelacion(): BelongsTo
+    {
+        return $this->belongsTo(Categoria::class, 'id_categoria', 'id_categoria');
+    }
+
+    public function getNombreCategoriaAttribute(): string
+    {
+        if (is_object($this->categoria) && isset($this->categoria->nombre)) {
+            return $this->categoria->nombre;
+        }
+        if (is_string($this->attributes['categoria'] ?? null) && !empty($this->attributes['categoria'])) {
+            return $this->attributes['categoria'];
+        }
+        if ($this->relationLoaded('categoriaRelacion') && $this->categoriaRelacion) {
+            return $this->categoriaRelacion->nombre;
+        }
+        return 'General';
+    }
+
     public function recetas(): HasMany
     {
         return $this->hasMany(Receta::class, 'id_producto', 'id_producto');

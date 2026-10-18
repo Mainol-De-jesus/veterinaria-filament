@@ -67,6 +67,22 @@ class CirugiasTable
                     ->requiresConfirmation()
                     ->action(fn ($record) => $record->update(['estado' => 'cancelada'])),
 
+                // 📄 PROTOCOLO QUIRÚRGICO PDF
+                Action::make('protocolo')
+                    ->label('Protocolo')
+                    ->icon('heroicon-o-document-text')
+                    ->color('info')
+                    ->url(fn ($record) => route('cirugias.protocolo-pdf', $record))
+                    ->openUrlInNewTab(),
+
+                // ✍️ CONSENTIMIENTO INFORMADO PDF
+                Action::make('consentimiento')
+                    ->label('Consentimiento')
+                    ->icon('heroicon-o-pencil-square')
+                    ->color('gray')
+                    ->url(fn ($record) => route('cirugias.consentimiento-pdf', $record))
+                    ->openUrlInNewTab(),
+
                 // 💳 FACTURAR CIRUGÍA
                 Action::make('facturarCirugia')
                     ->label('Facturar')

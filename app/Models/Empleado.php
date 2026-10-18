@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Empleado extends Model
 {
@@ -32,6 +33,31 @@ class Empleado extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function consultas(): HasMany
+    {
+        return $this->hasMany(Consulta::class, 'id_empleado', 'id_empleado');
+    }
+
+    public function citas(): HasMany
+    {
+        return $this->hasMany(Cita::class, 'id_empleado', 'id_empleado');
+    }
+
+    public function cirugias(): HasMany
+    {
+        return $this->hasMany(Cirugia::class, 'id_empleado', 'id_empleado');
+    }
+
+    public function hospitalizaciones(): HasMany
+    {
+        return $this->hasMany(Hospitalizacion::class, 'id_empleado', 'id_empleado');
+    }
+
+    public function vacunaciones(): HasMany
+    {
+        return $this->hasMany(Vacunacion::class, 'id_empleado', 'id_empleado');
     }
 
     /** Nombre completo útil para selects */

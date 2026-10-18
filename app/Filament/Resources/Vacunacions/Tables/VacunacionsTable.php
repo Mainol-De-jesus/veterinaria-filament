@@ -111,6 +111,22 @@ class VacunacionsTable
                     })
                     ->color('warning'),
 
+                // 📄 CERTIFICADO OFICIAL DE VACUNACIÓN (PDF)
+                Action::make('certificadoPdf')
+                    ->label('Certificado')
+                    ->icon('heroicon-o-document-check')
+                    ->color('info')
+                    ->url(fn ($record) => route('vacunaciones.certificado-pdf', $record))
+                    ->openUrlInNewTab(),
+
+                // 💉 CARNET INTEGRAL DE LA MASCOTA (PDF)
+                Action::make('carnetPdf')
+                    ->label('Carnet')
+                    ->icon('heroicon-o-identification')
+                    ->color('success')
+                    ->url(fn ($record) => route('mascotas.carnet-vacunas-pdf', $record->id_mascota))
+                    ->openUrlInNewTab(),
+
                 // 💳 FACTURAR VACUNACIÓN
                 Action::make('facturarVacunacion')
                     ->label('Facturar')

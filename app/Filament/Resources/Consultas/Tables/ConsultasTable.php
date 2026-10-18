@@ -134,6 +134,14 @@ class ConsultasTable
                     ->url(fn ($record) => route('consultas.pdf', $record))
                     ->openUrlInNewTab(),
 
+                // 💊 RECETA MÉDICA VETERINARIA OFICIAL RX (PDF)
+                Action::make('recetaPdf')
+                    ->label('Receta Rx')
+                    ->icon('heroicon-o-clipboard-document-list')
+                    ->color('warning')
+                    ->url(fn ($record) => route('consultas.receta-pdf', $record))
+                    ->openUrlInNewTab(),
+
                 // 💳 FACTURAR CONSULTA
                 Action::make('facturarConsulta')
                     ->label('Facturar')

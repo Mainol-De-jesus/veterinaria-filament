@@ -214,6 +214,23 @@ class HospitalizacionsTable
                             ->send();
                     }),
 
+                // 📄 HOJA DE INGRESO Y MONITOREO HOSPITALARIO PDF
+                Action::make('hojaIngreso')
+                    ->label('Hoja Hosp.')
+                    ->icon('heroicon-o-document-text')
+                    ->color('info')
+                    ->url(fn ($record) => route('hospitalizaciones.hoja-ingreso-pdf', $record))
+                    ->openUrlInNewTab(),
+
+                // 🏁 EPICRISIS Y RESUMEN DE ALTA PDF
+                Action::make('epicrisis')
+                    ->label('Epicrisis')
+                    ->icon('heroicon-o-arrow-up-tray')
+                    ->color('success')
+                    ->visible(fn ($record) => $record->estado === 'alta')
+                    ->url(fn ($record) => route('hospitalizaciones.epicrisis-pdf', $record))
+                    ->openUrlInNewTab(),
+
                 // 💳 FACTURAR HOSPITALIZACIÓN
                 Action::make('facturarHospitalizacion')
                     ->label('Facturar')
