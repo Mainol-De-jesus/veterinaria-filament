@@ -59,6 +59,16 @@ class RolesAndPermissionsSeeder extends Seeder
                 'crear_categorias'    => 'Crear nuevas categorías',
                 'editar_categorias'   => 'Editar categorías',
                 'eliminar_categorias' => 'Eliminar categorías',
+                'ver_proveedores'      => 'Ver listado de proveedores',
+                'crear_proveedores'    => 'Registrar nuevos proveedores',
+                'editar_proveedores'   => 'Editar información de proveedores',
+                'eliminar_proveedores' => 'Eliminar proveedores',
+                'ver_compras'          => 'Ver registro de compras y órdenes',
+                'crear_compras'        => 'Registrar nuevas compras de inventario',
+                'editar_compras'       => 'Editar órdenes de compra',
+                'anular_compras'       => 'Anular compras registradas',
+                'ver_kardex'           => 'Consultar Kardex y movimientos de inventario',
+                'crear_ajustes_inventario' => 'Registrar ajustes manuales de stock y mermas',
             ],
             'Facturación & Cobros' => [
                 'ver_facturas'          => 'Ver historial de facturación',
@@ -66,6 +76,9 @@ class RolesAndPermissionsSeeder extends Seeder
                 'editar_facturas'       => 'Editar detalles de facturas',
                 'anular_facturas'       => 'Anular o cancelar facturas',
                 'imprimir_facturas'     => 'Descargar e imprimir facturas PDF',
+                'ver_pagos'             => 'Ver registro y recibos de pagos',
+                'crear_pagos'           => 'Registrar cobros y pagos de facturas',
+                'anular_pagos'          => 'Anular recibos de pago',
             ],
             'Personal & Administración' => [
                 'ver_empleados'      => 'Ver lista del personal y veterinarios',
@@ -145,7 +158,11 @@ class RolesAndPermissionsSeeder extends Seeder
             'ver_mascotas',
             'ver_productos', 'crear_productos', 'editar_productos',
             'ver_categorias', 'crear_categorias', 'editar_categorias',
+            'ver_proveedores', 'crear_proveedores', 'editar_proveedores',
+            'ver_compras', 'crear_compras', 'editar_compras',
+            'ver_kardex', 'crear_ajustes_inventario',
             'ver_facturas', 'crear_facturas', 'editar_facturas', 'anular_facturas', 'imprimir_facturas',
+            'ver_pagos', 'crear_pagos',
             'ver_recetas',
         ];
         $cajeroRole->syncPermissions($cajeroPermisos);

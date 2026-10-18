@@ -46,8 +46,14 @@ class ProductosTable
                         $record->stock_actual <= $record->stock_minimo ? 'danger' : 'success'
                     ),
 
+                TextColumn::make('precio_compra')
+                    ->label('Costo')
+                    ->money('USD')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('precio_venta')
-                    ->label('Precio')
+                    ->label('Precio Venta')
                     ->money('USD')
                     ->sortable(),
 
@@ -77,6 +83,64 @@ class ProductosTable
                     ->query(fn (Builder $query) => $query->whereNull('id_categoria')),
             ])
             ->recordActions([
+                \Filament\Actions\Action::make('ajustar_stock')
+                    ->label('Ajustar Stock')
+                    ->icon('heroicon-o-arrows-up-down')
+                    ->color('warning')
+                    ->modalHeading(fn ($record) => "Ajuste de Stock: {$record->nombre}")
+                    ->modalDescription(fn ($record) => "Stock actual: {$record->stock_actual} unidades.")
+                    ->modalSubmitActionLabel('Aplicar Ajuste')
+                    ->form([
+                        \Filament\Forms\Components\Select::make('tipo_movimiento')
+                            ->label('Tipo de Ajuste')
+                            ->options([
+                                'entrada' => '➕ Entrada manual (Hallazgo de existencias)',
+                                'salida'  => '➖ Salida manual (Merma / Daño / Vencimiento)',
+                                'ajuste'  => '🎯 Fijar Conteo Físico (Nuevo stock exacto)',
+                            ])
+                            ->default('ajuste')
+                            ->required(),
+
+                        \Filament\Forms\Components\TextInput::make('cantidad')
+                            ->label('Cantidad / Nuevo Stock')
+                            ->numeric()
+                            ->minValue(0)
+                            ->required(),
+
+                        \Filament\Forms\Components\Select::make('motivo')
+                            ->label('Motivo')
+                            ->options([
+                                'ajuste_manual' => 'Ajuste Manual Administrativo',
+                                'conteo_fisico' => 'Conteo Físico',
+                                'merma'         => 'Merma o Deterioro',
+                                'vencimiento'   => 'Caducidad / Descarte',
+                            ])
+                            ->default('ajuste_manual')
+                            ->required(),
+
+                        \Filament\Forms\Components\Textarea::make('observaciones')
+                            ->label('Justificación')
+                            ->required()
+                            ->maxLength(255),
+                    ])
+                    ->action(function ($record, array $data) {
+                        $mov = $record->registrarMovimiento(
+                            tipo: $data['tipo_movimiento'],
+                            cantidad: (int) $data['cantidad'],
+                            motivo: $data['motivo'],
+                            costoUnitario: (float) ($record->precio_compra > 0 ? $record->precio_compra : $record->precio_venta),
+                            referencia: null,
+                            observaciones: $data['observaciones'],
+                            userId: auth()->id()
+                        );
+
+                        \Filament\Notifications\Notification::make()
+                            ->title('Stock Actualizado')
+                            ->success()
+                            ->body("Stock anterior: {$mov->stock_anterior} | Nuevo stock: {$mov->stock_nuevo}.")
+                            ->send();
+                    }),
+
                 ViewAction::make()->modal(),
                 EditAction::make()->modal(),
             ])

@@ -96,7 +96,10 @@ class ProductoForm
                                 ->required(),
                         ]),
 
-                        FormValidation::moneda('precio_venta', 'Precio de Venta', true, 0.00, 999999.99),
+                        Grid::make(2)->schema([
+                            FormValidation::moneda('precio_compra', 'Costo de Compra', false, 0.00, 999999.99),
+                            FormValidation::moneda('precio_venta', 'Precio de Venta', true, 0.00, 999999.99),
+                        ]),
 
                         Grid::make(2)->schema([
                             TextInput::make('lote')

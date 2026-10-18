@@ -175,6 +175,46 @@ class RolePermissionHelper
                         'label'       => 'Eliminar Categorías',
                         'description' => 'Remover categorías no utilizadas.',
                     ],
+                    'ver_proveedores' => [
+                        'label'       => 'Ver Proveedores',
+                        'description' => 'Consultar el directorio de proveedores y laboratorios.',
+                    ],
+                    'crear_proveedores' => [
+                        'label'       => 'Registrar Proveedores',
+                        'description' => 'Dar de alta nuevos suplidores o laboratorios.',
+                    ],
+                    'editar_proveedores' => [
+                        'label'       => 'Editar Proveedores',
+                        'description' => 'Modificar datos de contacto y comerciales de proveedores.',
+                    ],
+                    'eliminar_proveedores' => [
+                        'label'       => 'Eliminar Proveedores',
+                        'description' => 'Desactivar o eliminar proveedores del sistema.',
+                    ],
+                    'ver_compras' => [
+                        'label'       => 'Ver Compras',
+                        'description' => 'Consultar órdenes de compra e ingresos de mercancía.',
+                    ],
+                    'crear_compras' => [
+                        'label'       => 'Registrar Compras',
+                        'description' => 'Registrar recepciones de compras a proveedores.',
+                    ],
+                    'editar_compras' => [
+                        'label'       => 'Editar Compras',
+                        'description' => 'Modificar detalles y condiciones de órdenes de compra.',
+                    ],
+                    'anular_compras' => [
+                        'label'       => 'Anular Compras',
+                        'description' => 'Cancelar compras y revertir el stock ingresado.',
+                    ],
+                    'ver_kardex' => [
+                        'label'       => 'Ver Kardex / Movimientos',
+                        'description' => 'Auditar el historial de entradas, salidas y existencias.',
+                    ],
+                    'crear_ajustes_inventario' => [
+                        'label'       => 'Ajustes de Inventario',
+                        'description' => 'Registrar ajustes manuales por conteo físico o mermas.',
+                    ],
                 ],
             ],
             'facturacion' => [
@@ -202,6 +242,18 @@ class RolePermissionHelper
                     'imprimir_facturas' => [
                         'label'       => 'Descargar / Imprimir PDF',
                         'description' => 'Imprimir y generar el comprobante fiscal en PDF.',
+                    ],
+                    'ver_pagos' => [
+                        'label'       => 'Ver Pagos / Cobros',
+                        'description' => 'Consultar el registro de pagos y recibos emitidos.',
+                    ],
+                    'crear_pagos' => [
+                        'label'       => 'Registrar Pagos',
+                        'description' => 'Cobrar facturas y asentar abonos por método de pago.',
+                    ],
+                    'anular_pagos' => [
+                        'label'       => 'Anular Pagos',
+                        'description' => 'Cancelar recibos de pago y restablecer saldo adeudado.',
                     ],
                 ],
             ],

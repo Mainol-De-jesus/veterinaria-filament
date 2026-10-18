@@ -67,4 +67,64 @@ class Factura extends Model
     {
         return $this->hasMany(FacturaDetalle::class, 'id_factura', 'id_factura');
     }
+
+    public function pagos(): HasMany
+    {
+        return $this->hasMany(FacturaPago::class, 'id_factura', 'id_factura')->orderBy('id_pago', 'desc');
+    }
+
+    public function getMontoPagadoAttribute(): float
+    {
+        return (float) $this->pagos()->sum('monto');
+    }
+
+    public function getSaldoPendienteAttribute(): float
+    {
+        return max(0.0, round((float) $this->total - $this->monto_pagado, 2));
+    }
+
+    public function actualizarEstadoSegunPagos(): void
+    {
+        if ($this->estado === 'anulada') {
+            return;
+        }
+
+        $montoPagado = $this->monto_pagado;
+        $total = (float) $this->total;
+
+        if ($montoPagado >= $total && $total > 0) {
+            $this->estado = 'pagada';
+        } elseif ($montoPagado > 0 && $montoPagado < $total) {
+            $this->estado = 'parcial';
+        } elseif ($montoPagado == 0) {
+            $this->estado = 'pendiente';
+        }
+
+        $this->saveQuietly();
+    }
+
+    public function registrarPago(
+        float $monto,
+        string $metodoPago,
+        ?string $referencia = null,
+        ?string $bancoOrigen = null,
+        ?string $observaciones = null,
+        ?int $userId = null,
+        ?string $fechaPago = null
+    ): FacturaPago {
+        $pago = FacturaPago::create([
+            'id_factura'    => $this->id_factura,
+            'fecha_pago'    => $fechaPago ?? now()->toDateString(),
+            'monto'         => $monto,
+            'metodo_pago'   => $metodoPago,
+            'referencia'    => $referencia,
+            'banco_origen'  => $bancoOrigen,
+            'user_id'       => $userId ?? auth()->id(),
+            'observaciones' => $observaciones,
+        ]);
+
+        $this->actualizarEstadoSegunPagos();
+
+        return $pago;
+    }
 }
