@@ -48,13 +48,13 @@ class ProductosTable
 
                 TextColumn::make('precio_compra')
                     ->label('Costo')
-                    ->money('USD')
+                    ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('precio_venta')
                     ->label('Precio Venta')
-                    ->money('USD')
+                    ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))
                     ->sortable(),
 
                 TextColumn::make('fecha_vencimiento')
@@ -87,6 +87,8 @@ class ProductosTable
                     ->label('Ajustar Stock')
                     ->icon('heroicon-o-arrows-up-down')
                     ->color('warning')
+                    ->authorize('crear_ajustes_inventario')
+                    ->visible(fn () => auth()->user()?->can('crear_ajustes_inventario') ?? false)
                     ->modalHeading(fn ($record) => "Ajuste de Stock: {$record->nombre}")
                     ->modalDescription(fn ($record) => "Stock actual: {$record->stock_actual} unidades.")
                     ->modalSubmitActionLabel('Aplicar Ajuste')

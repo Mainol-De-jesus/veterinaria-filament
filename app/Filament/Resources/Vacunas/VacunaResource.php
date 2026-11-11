@@ -11,7 +11,7 @@ use App\Filament\Resources\Vacunas\Schemas\VacunaInfolist;
 use App\Filament\Resources\Vacunas\Tables\VacunasTable;
 use App\Models\Vacuna;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;

@@ -10,6 +10,14 @@ class EditCompra extends EditRecord
 {
     protected static string $resource = CompraResource::class;
 
+    protected function beforeSave(): void
+    {
+        abort_unless(
+            ($this->data['estado'] ?? $this->record->estado) === $this->record->estado,
+            403
+        );
+    }
+
     protected function getHeaderActions(): array
     {
         return [

@@ -11,7 +11,7 @@ use App\Filament\Resources\Consultas\RelationManagers\EvolucionesRelationManager
 use App\Filament\Resources\Consultas\RelationManagers\RecetasRelationManager;
 use App\Models\Consulta;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;

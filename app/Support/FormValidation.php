@@ -225,15 +225,15 @@ class FormValidation
         $input = TextInput::make($name)
             ->label($label)
             ->numeric()
-            ->prefix('$')
+            ->prefix('RD$')
             ->step(0.01)
             ->minValue($min)
             ->maxValue($max)
             ->placeholder('0.00')
             ->validationMessages([
                 'numeric'  => 'Debe ingresar un monto numérico válido.',
-                'min'      => "El monto mínimo permitido es \${$min}.",
-                'max'      => "El monto máximo permitido es \${$max}.",
+                'min'      => 'El monto mínimo permitido es RD$ '.number_format($min, 2, '.', ',').'.',
+                'max'      => 'El monto máximo permitido es RD$ '.number_format($max, 2, '.', ',').'.',
                 'required' => "El campo {$label} es obligatorio.",
             ]);
 

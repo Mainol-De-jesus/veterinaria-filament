@@ -4,6 +4,11 @@ namespace Tests\Feature;
 
 use App\Filament\Resources\Roles\Pages\ListRoles;
 use App\Filament\Resources\Roles\Support\RolePermissionHelper;
+use App\Filament\Resources\Clientes\ClienteResource;
+use App\Filament\Resources\Facturas\FacturaResource;
+use App\Filament\Pages\Dashboard;
+use App\Filament\Widgets\ConsultasChart;
+use App\Filament\Widgets\FacturacionChart;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -97,5 +102,57 @@ class RoleResourceTest extends TestCase
         $this->assertFalse($role->hasPermissionTo('ver_clientes'));
         $this->assertTrue($role->hasPermissionTo('ver_consultas'));
         $this->assertTrue($role->hasPermissionTo('ver_facturas'));
+    }
+
+    public function test_users_only_access_resources_widgets_and_reports_they_are_permitted_to_view(): void
+    {
+        $role = Role::create(['name' => 'Solo Facturación', 'guard_name' => 'web']);
+        $role->givePermissionTo('ver_facturas');
+
+        $user = User::factory()->create();
+        $user->assignRole($role);
+        $this->actingAs($user);
+
+        $this->assertTrue(FacturaResource::canViewAny());
+        $this->assertFalse(FacturaResource::canCreate());
+        $this->assertFalse(ClienteResource::canViewAny());
+        $this->assertTrue(FacturacionChart::canView());
+        $this->assertFalse(ConsultasChart::canView());
+
+        $this->get(route('filament.admin.resources.clientes.index'))->assertForbidden();
+        $this->get(route('reportes.citas.pdf'))->assertForbidden();
+    }
+
+    public function test_seeding_never_promotes_users_without_a_role_to_administrator(): void
+    {
+        $user = User::factory()->create();
+
+        $this->seed(RolesAndPermissionsSeeder::class);
+
+        $this->assertFalse($user->fresh()->hasRole('Administrador'));
+        $this->assertTrue($user->fresh()->getAllPermissions()->isEmpty());
+
+        $this->actingAs($user)
+            ->get('/admin')
+            ->assertForbidden();
+    }
+
+    public function test_guest_pdf_requests_redirect_to_the_filament_login(): void
+    {
+        $this->get(route('reportes.citas.pdf'))
+            ->assertRedirect(route('filament.admin.auth.login'));
+    }
+
+    public function test_dashboard_greets_the_authenticated_user_by_name(): void
+    {
+        $this->actingAs($this->admin);
+
+        $dashboard = app(Dashboard::class);
+
+        $this->assertSame('Panel de control', $dashboard->getTitle());
+        $this->assertSame(
+            "Hola, {$this->admin->name} 👋. Bienvenido al panel de control",
+            $dashboard->getHeading()
+        );
     }
 }

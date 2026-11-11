@@ -11,7 +11,7 @@ use App\Filament\Resources\Hospitalizacions\Schemas\HospitalizacionInfolist;
 use App\Filament\Resources\Hospitalizacions\Tables\HospitalizacionsTable;
 use App\Models\Hospitalizacion;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -59,4 +59,3 @@ class HospitalizacionResource extends Resource
         ];
     }
 }
-

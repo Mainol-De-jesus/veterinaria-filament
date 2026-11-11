@@ -8,7 +8,7 @@ use App\Filament\Resources\Citas\Schemas\CitaInfolist;
 use App\Filament\Resources\Citas\Tables\CitasTable;
 use App\Models\Cita;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;

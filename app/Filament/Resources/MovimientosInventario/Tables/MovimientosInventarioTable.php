@@ -88,7 +88,7 @@ class MovimientosInventarioTable
 
                 TextColumn::make('costo_unitario')
                     ->label('Costo / Valor')
-                    ->money('USD')
+                    ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))
                     ->toggleable(),
 
                 TextColumn::make('user.name')

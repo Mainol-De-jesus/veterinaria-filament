@@ -13,6 +13,18 @@ class EditConsulta extends EditRecord
 {
     protected static string $resource = ConsultaResource::class;
 
+    protected function beforeSave(): void
+    {
+        $newStatus = $this->data['estado'] ?? $this->record->estado;
+
+        abort_unless(
+            $newStatus !== 'cerrada'
+                || $this->record->estado === 'cerrada'
+                || auth()->user()?->can('cerrar_consultas'),
+            403
+        );
+    }
+
     protected function getHeaderActions(): array
     {
         return [

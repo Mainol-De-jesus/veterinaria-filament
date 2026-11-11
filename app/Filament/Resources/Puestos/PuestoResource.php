@@ -11,7 +11,7 @@ use App\Filament\Resources\Puestos\Schemas\PuestoInfolist;
 use App\Filament\Resources\Puestos\Tables\PuestosTable;
 use App\Models\Puesto;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -57,4 +57,3 @@ class PuestoResource extends Resource
         ];
     }
 }
-

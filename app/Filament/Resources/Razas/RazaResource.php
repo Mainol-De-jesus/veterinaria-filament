@@ -11,7 +11,7 @@ use App\Filament\Resources\Razas\Schemas\RazaInfolist;
 use App\Filament\Resources\Razas\Tables\RazasTable;
 use App\Models\Raza;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -57,4 +57,3 @@ class RazaResource extends Resource
         ];
     }
 }
-

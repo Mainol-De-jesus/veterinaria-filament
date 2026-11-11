@@ -11,7 +11,7 @@ use App\Filament\Resources\Empresas\Schemas\EmpresaInfolist;
 use App\Filament\Resources\Empresas\Tables\EmpresasTable;
 use App\Models\Empresa;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;

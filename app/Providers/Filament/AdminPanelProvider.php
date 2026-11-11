@@ -2,22 +2,24 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\Login;
+use App\Filament\Pages\Dashboard;
+use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use App\Filament\Pages\Auth\Login;
-use Filament\Pages\Dashboard;
+use Filament\Navigation\NavigationGroup;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use Filament\Navigation\NavigationGroup;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -31,6 +33,8 @@ class AdminPanelProvider extends PanelProvider
             ->brandName(fn () => \App\Models\Empresa::current()?->nombre_comercial ?? 'Veterinaria')
             ->brandLogo(fn () => view('filament.components.brand-logo'))
             ->brandLogoHeight('2.8rem')
+            ->maxContentWidth(Width::Full)
+            ->defaultThemeMode(ThemeMode::Dark)
             ->colors([
                 'primary' => Color::hex('#2563EB'),
                 'success' => Color::hex('#10B981'),
@@ -46,9 +50,8 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->profile(\App\Filament\Pages\Auth\EditProfile::class, isSimple: false)
-            ->darkMode(isForced: true)
+            ->darkMode()
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

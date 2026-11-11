@@ -11,7 +11,7 @@ use App\Filament\Resources\Empleados\Schemas\EmpleadoInfolist;
 use App\Filament\Resources\Empleados\Tables\EmpleadosTable;
 use App\Models\Empleado;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -57,4 +57,3 @@ class EmpleadoResource extends Resource
         ];
     }
 }
-

@@ -137,7 +137,7 @@ class HospitalizacionesRelationManager extends RelationManager
                     })
                     ->label('Estado'),
                 Tables\Columns\TextColumn::make('costo_estimado')
-                    ->money('USD')
+                    ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))
                     ->label('Costo Est.'),
             ])
             ->headerActions([

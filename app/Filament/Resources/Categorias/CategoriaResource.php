@@ -8,7 +8,7 @@ use App\Filament\Resources\Categorias\Schemas\CategoriaInfolist;
 use App\Filament\Resources\Categorias\Tables\CategoriasTable;
 use App\Models\Categoria;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;

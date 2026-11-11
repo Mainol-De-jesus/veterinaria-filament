@@ -7,7 +7,7 @@ use App\Filament\Resources\Facturas\Schemas\FacturaForm;
 use App\Filament\Resources\Facturas\Tables\FacturasTable;
 use App\Models\Factura;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -54,4 +54,3 @@ class FacturaResource extends Resource
         return ['numero_factura'];
     }
 }
-

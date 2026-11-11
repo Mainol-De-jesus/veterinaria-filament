@@ -242,7 +242,7 @@
         <tr>
             <td class="kpi-card" style="width: 33%;">
                 <div class="kpi-title">Recaudación Total Analizada</div>
-                <div class="kpi-value">${{ number_format($totalGeneralRecaudado, 2) }}</div>
+                <div class="kpi-value">RD$ {{ number_format($totalGeneralRecaudado, 2) }}</div>
                 <div class="kpi-sub">Suma de conceptos rankeados</div>
             </td>
             <td class="kpi-card" style="width: 33%;">
@@ -294,10 +294,10 @@
                         {{ $item->total_unidades }}
                     </td>
                     <td class="text-right">
-                        ${{ number_format($item->precio_promedio, 2) }}
+                        RD$ {{ number_format($item->precio_promedio, 2) }}
                     </td>
                     <td class="text-right font-bold" style="color: #0f766e;">
-                        ${{ number_format($item->total_recaudado, 2) }}
+                        RD$ {{ number_format($item->total_recaudado, 2) }}
                     </td>
                     <td class="text-center font-bold">
                         {{ $item->porcentaje_ingresos }}%
@@ -317,7 +317,7 @@
                     <td colspan="2" class="text-right" style="padding: 5px;">TOTALES MUESTRA:</td>
                     <td class="text-center" style="padding: 5px;">{{ $totalGeneralUnidades }}</td>
                     <td></td>
-                    <td class="text-right" style="padding: 5px;">${{ number_format($totalGeneralRecaudado, 2) }}</td>
+                    <td class="text-right" style="padding: 5px;">RD$ {{ number_format($totalGeneralRecaudado, 2) }}</td>
                     <td class="text-center" style="padding: 5px;">100%</td>
                 </tr>
             </tfoot>

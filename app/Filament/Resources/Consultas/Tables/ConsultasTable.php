@@ -96,7 +96,9 @@ class ConsultasTable
                     ->label('Cerrar')
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
-                    ->visible(fn ($record) => $record->estado === 'abierta')
+                    ->authorize(fn ($record) => auth()->user()?->can('cerrar_consultas')
+                        && $record->estado === 'abierta')
+                    ->visible(fn ($record) => auth()->user()?->can('cerrar_consultas') && $record->estado === 'abierta')
                     ->requiresConfirmation()
                     ->modalHeading('¿Cerrar consulta?')
                     ->modalDescription('Una vez cerrada, no se podrá modificar.')
@@ -131,6 +133,8 @@ class ConsultasTable
                     ->label('PDF')
                     ->icon('heroicon-o-document-arrow-down')
                     ->color('info')
+                    ->authorize('ver_consultas')
+                    ->visible(fn () => auth()->user()?->can('ver_consultas') ?? false)
                     ->url(fn ($record) => route('consultas.pdf', $record))
                     ->openUrlInNewTab(),
 
@@ -139,6 +143,8 @@ class ConsultasTable
                     ->label('Receta Rx')
                     ->icon('heroicon-o-clipboard-document-list')
                     ->color('warning')
+                    ->authorize('ver_recetas')
+                    ->visible(fn () => auth()->user()?->can('ver_recetas') ?? false)
                     ->url(fn ($record) => route('consultas.receta-pdf', $record))
                     ->openUrlInNewTab(),
 
@@ -147,6 +153,8 @@ class ConsultasTable
                     ->label('Facturar')
                     ->icon('heroicon-o-credit-card')
                     ->color('success')
+                    ->authorize('crear_facturas')
+                    ->visible(fn () => auth()->user()?->can('crear_facturas') ?? false)
                     ->url(fn ($record) => FacturaResource::getUrl('create') . '?' . http_build_query([
                         'id_cliente'  => $record->mascota?->id_cliente ?? '',
                         'id_mascota'  => $record->id_mascota,

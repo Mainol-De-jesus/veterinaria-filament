@@ -84,9 +84,10 @@ class CompraForm
                                 ->options([
                                     'recibida'  => '🟢 Recibida (Ingresa Stock)',
                                     'pendiente' => '🟡 Orden Pendiente',
-                                    'anulada'   => '🔴 Anulada',
                                 ])
                                 ->default('recibida')
+                                ->disabled(fn (string $operation) => $operation === 'edit')
+                                ->dehydrated()
                                 ->required(),
                         ]),
 
@@ -149,9 +150,9 @@ class CompraForm
                                     ->columnSpan(2),
 
                                 TextInput::make('precio_unitario')
-                                    ->label('Costo Unitario ($)')
+                                    ->label('Costo Unitario (RD$)')
                                     ->numeric()
-                                    ->prefix('$')
+                                    ->prefix('RD$')
                                     ->default(0.00)
                                     ->step(0.01)
                                     ->minValue(0)
@@ -165,9 +166,9 @@ class CompraForm
                                     ->columnSpan(2),
 
                                 TextInput::make('subtotal')
-                                    ->label('Subtotal ($)')
+                                    ->label('Subtotal (RD$)')
                                     ->numeric()
-                                    ->prefix('$')
+                                    ->prefix('RD$')
                                     ->default(0.00)
                                     ->disabled()
                                     ->dehydrated()
@@ -223,7 +224,7 @@ class CompraForm
                         TextInput::make('subtotal')
                             ->label('Subtotal Compra')
                             ->numeric()
-                            ->prefix('$')
+                            ->prefix('RD$')
                             ->default(0.00)
                             ->disabled()
                             ->dehydrated(),
@@ -249,7 +250,7 @@ class CompraForm
                             TextInput::make('total')
                                 ->label('TOTAL DE LA COMPRA')
                                 ->numeric()
-                                ->prefix('$')
+                                ->prefix('RD$')
                                 ->default(0.00)
                                 ->disabled()
                                 ->dehydrated(),

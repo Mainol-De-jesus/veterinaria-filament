@@ -113,6 +113,8 @@ class ConsultasRelationManager extends RelationManager
                 Tables\Actions\Action::make('pdf')
                     ->label('PDF')
                     ->icon('heroicon-o-document-arrow-down')
+                    ->authorize('ver_consultas')
+                    ->visible(fn () => auth()->user()?->can('ver_consultas') ?? false)
                     ->url(fn ($record) => route('consultas.pdf', $record))
                     ->openUrlInNewTab(),
                 Actions\DeleteAction::make(),

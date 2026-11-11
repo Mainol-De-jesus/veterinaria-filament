@@ -6,7 +6,7 @@ use App\Filament\Resources\MovimientosInventario\Pages;
 use App\Filament\Resources\MovimientosInventario\Tables\MovimientosInventarioTable;
 use App\Models\MovimientoInventario;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 

@@ -130,7 +130,7 @@ class CirugiasRelationManager extends RelationManager
                     ->boolean()
                     ->label('Consent.'),
                 Tables\Columns\TextColumn::make('costo')
-                    ->money('USD')
+                    ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))
                     ->label('Costo'),
             ])
             ->headerActions([

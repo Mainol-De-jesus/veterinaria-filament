@@ -8,7 +8,7 @@ use App\Filament\Resources\Productos\Schemas\ProductoInfolist;
 use App\Filament\Resources\Productos\Tables\ProductosTable;
 use App\Models\Producto;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -52,4 +52,3 @@ class ProductoResource extends Resource
         return ['codigo', 'nombre', 'lote'];
     }
 }
-

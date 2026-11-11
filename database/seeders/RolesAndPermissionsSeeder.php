@@ -6,7 +6,6 @@ use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\PermissionRegistrar;
-use App\Models\User;
 
 class RolesAndPermissionsSeeder extends Seeder
 {
@@ -99,6 +98,8 @@ class RolesAndPermissionsSeeder extends Seeder
                 'editar_roles'      => 'Modificar permisos asignados a roles',
                 'eliminar_roles'    => 'Eliminar roles',
                 'ver_bitacora'      => 'Ver auditoría y bitácora de actividades',
+                'ver_configuracion_empresa' => 'Ver la configuración de la empresa',
+                'gestionar_configuracion_empresa' => 'Crear y editar la configuración de la empresa',
             ],
         ];
 
@@ -144,7 +145,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'ver_mascotas', 'crear_mascotas', 'editar_mascotas', 'imprimir_carnet',
             'ver_citas', 'crear_citas', 'editar_citas',
             'ver_vacunaciones', 'editar_vacunaciones',
-            'ver_facturas', 'crear_facturas', 'imprimir_facturas',
+            'ver_facturas', 'crear_facturas', 'crear_pagos', 'imprimir_facturas',
             'ver_productos',
         ];
         $recepcionistaRole->syncPermissions($recepcionistaPermisos);
@@ -166,16 +167,6 @@ class RolesAndPermissionsSeeder extends Seeder
             'ver_recetas',
         ];
         $cajeroRole->syncPermissions($cajeroPermisos);
-
-        // =====================================================================
-        // ASIGNAR ROL ADMINISTRADOR A USUARIOS EXISTENTES
-        // =====================================================================
-        $users = User::all();
-        foreach ($users as $user) {
-            if ($user->roles()->count() === 0) {
-                $user->assignRole('Administrador');
-            }
-        }
 
         $this->command->info('✅ Permisos, Roles y asignaciones creados correctamente.');
     }

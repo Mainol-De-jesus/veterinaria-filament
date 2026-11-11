@@ -2,15 +2,27 @@
 
 namespace App\Filament\Widgets;
 
-use Filament\Widgets\ChartWidget;
+use App\Filament\Resources\Mascotas\MascotaResource;
 use App\Models\Mascota;
+use Filament\Support\RawJs;
+use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Js;
 
 class MascotasEspeciesChart extends ChartWidget
 {
-    protected  ?string $heading = 'Distribución de Pacientes por Especie';
-    protected  ?string $maxHeight = '280px';
-    protected static ?int $sort = 3;
+    protected ?string $heading = 'Distribución de Pacientes por Especie';
+
+    protected ?string $maxHeight = '360px';
+
+    protected int|string|array $columnSpan = ['default' => 1, 'xl' => 4];
+
+    protected static ?int $sort = 4;
+
+    public static function canView(): bool
+    {
+        return auth()->user()?->can('ver_mascotas') ?? false;
+    }
 
     protected function getData(): array
     {
@@ -43,5 +55,12 @@ class MascotasEspeciesChart extends ChartWidget
     protected function getType(): string
     {
         return 'doughnut';
+    }
+
+    protected function getOptions(): array|RawJs|null
+    {
+        $url = Js::from(MascotaResource::getUrl('index'));
+
+        return RawJs::make("{ interaction: { mode: 'nearest', intersect: false }, pointHitRadius: 12, onClick: (event, elements, chart) => { if (elements.length) window.location.assign({$url}); }, onHover: (event, elements, chart) => { chart.canvas.style.cursor = elements.length ? 'pointer' : 'default'; } }");
     }
 }

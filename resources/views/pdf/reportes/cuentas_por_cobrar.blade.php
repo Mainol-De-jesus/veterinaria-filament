@@ -261,22 +261,22 @@
         <tr>
             <td class="kpi-card" style="width: 25%;">
                 <div class="kpi-title">Deuda Total Pendiente</div>
-                <div class="kpi-value" style="color: #b45309;">${{ number_format($totalDeuda, 2) }}</div>
+                <div class="kpi-value" style="color: #b45309;">RD$ {{ number_format($totalDeuda, 2) }}</div>
                 <div class="kpi-sub">{{ $facturasPendientes->count() }} facturas activas</div>
             </td>
             <td class="kpi-card" style="width: 25%;">
                 <div class="kpi-title">Cartera Corriente (0-30d)</div>
-                <div class="kpi-value" style="color: #166534;">${{ number_format($monto0a30, 2) }}</div>
+                <div class="kpi-value" style="color: #166534;">RD$ {{ number_format($monto0a30, 2) }}</div>
                 <div class="kpi-sub">Dentro de plazo habitual</div>
             </td>
             <td class="kpi-card" style="width: 25%;">
                 <div class="kpi-title">Cartera Vencida (>30d)</div>
-                <div class="kpi-value" style="color: #991b1b;">${{ number_format($totalVencido, 2) }}</div>
+                <div class="kpi-value" style="color: #991b1b;">RD$ {{ number_format($totalVencido, 2) }}</div>
                 <div class="kpi-sub">{{ $porcentajeVencido }}% de la cartera</div>
             </td>
             <td class="kpi-card" style="width: 25%;">
                 <div class="kpi-title">Difícil Cobro (>90d)</div>
-                <div class="kpi-value" style="color: #7f1d1d;">${{ number_format($montoMas90, 2) }}</div>
+                <div class="kpi-value" style="color: #7f1d1d;">RD$ {{ number_format($montoMas90, 2) }}</div>
                 <div class="kpi-sub">Requiere acción legal</div>
             </td>
         </tr>
@@ -294,10 +294,10 @@
         </thead>
         <tbody>
             <tr>
-                <td style="font-weight: bold; color: #166534;">${{ number_format($monto0a30, 2) }}</td>
-                <td style="font-weight: bold; color: #b45309;">${{ number_format($monto31a60, 2) }}</td>
-                <td style="font-weight: bold; color: #dc2626;">${{ number_format($monto61a90, 2) }}</td>
-                <td style="font-weight: bold; color: #7f1d1d;">${{ number_format($montoMas90, 2) }}</td>
+                <td style="font-weight: bold; color: #166534;">RD$ {{ number_format($monto0a30, 2) }}</td>
+                <td style="font-weight: bold; color: #b45309;">RD$ {{ number_format($monto31a60, 2) }}</td>
+                <td style="font-weight: bold; color: #dc2626;">RD$ {{ number_format($monto61a90, 2) }}</td>
+                <td style="font-weight: bold; color: #7f1d1d;">RD$ {{ number_format($montoMas90, 2) }}</td>
             </tr>
         </tbody>
     </table>
@@ -343,7 +343,7 @@
                         {{ $factura->mascota?->nombre ?? 'Venta Directa' }}
                     </td>
                     <td class="text-right font-bold" style="color: #b45309;">
-                        ${{ number_format($factura->total, 2) }}
+                        RD$ {{ number_format($factura->total, 2) }}
                     </td>
                     <td class="text-center">
                         <span class="badge-tramo {{ $tramoStyle }}">{{ $factura->tramo }}</span>
@@ -361,7 +361,7 @@
             <tfoot>
                 <tr style="background-color: #fef3c7; font-weight: bold; color: #92400e;">
                     <td colspan="6" class="text-right" style="padding: 5px;">TOTAL SALDO PENDIENTE:</td>
-                    <td class="text-right" style="padding: 5px;">${{ number_format($totalDeuda, 2) }}</td>
+                    <td class="text-right" style="padding: 5px;">RD$ {{ number_format($totalDeuda, 2) }}</td>
                     <td></td>
                 </tr>
             </tfoot>

@@ -162,7 +162,9 @@ class HospitalizacionsTable
                     ->label('Dar Alta')
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
-                    ->visible(fn ($record) => $record->estado === 'activa')
+                    ->authorize(fn ($record) => auth()->user()?->can('editar_hospitalizaciones')
+                        && $record->estado === 'activa')
+                    ->visible(fn ($record) => auth()->user()?->can('editar_hospitalizaciones') && $record->estado === 'activa')
                     ->requiresConfirmation()
                     ->action(function ($record) {
 
@@ -181,7 +183,9 @@ class HospitalizacionsTable
                     ->label('Cancelar')
                     ->icon('heroicon-o-x-circle')
                     ->color('danger')
-                    ->visible(fn ($record) => $record->estado === 'activa')
+                    ->authorize(fn ($record) => auth()->user()?->can('editar_hospitalizaciones')
+                        && $record->estado === 'activa')
+                    ->visible(fn ($record) => auth()->user()?->can('editar_hospitalizaciones') && $record->estado === 'activa')
                     ->requiresConfirmation()
                     ->action(function ($record) {
 
@@ -199,7 +203,9 @@ class HospitalizacionsTable
                     ->label('Reabrir')
                     ->icon('heroicon-o-arrow-path')
                     ->color('info')
-                    ->visible(fn ($record) => in_array($record->estado, ['alta', 'cancelada']))
+                    ->authorize(fn ($record) => auth()->user()?->can('editar_hospitalizaciones')
+                        && in_array($record->estado, ['alta', 'cancelada']))
+                    ->visible(fn ($record) => auth()->user()?->can('editar_hospitalizaciones') && in_array($record->estado, ['alta', 'cancelada']))
                     ->requiresConfirmation()
                     ->action(function ($record) {
 
@@ -219,6 +225,8 @@ class HospitalizacionsTable
                     ->label('Hoja Hosp.')
                     ->icon('heroicon-o-document-text')
                     ->color('info')
+                    ->authorize(fn ($record) => auth()->user()?->can('ver_hospitalizaciones'))
+                    ->visible(fn () => auth()->user()?->can('ver_hospitalizaciones') ?? false)
                     ->url(fn ($record) => route('hospitalizaciones.hoja-ingreso-pdf', $record))
                     ->openUrlInNewTab(),
 
@@ -227,7 +235,9 @@ class HospitalizacionsTable
                     ->label('Epicrisis')
                     ->icon('heroicon-o-arrow-up-tray')
                     ->color('success')
-                    ->visible(fn ($record) => $record->estado === 'alta')
+                    ->authorize(fn ($record) => auth()->user()?->can('ver_hospitalizaciones')
+                        && $record->estado === 'alta')
+                    ->visible(fn ($record) => auth()->user()?->can('ver_hospitalizaciones') && $record->estado === 'alta')
                     ->url(fn ($record) => route('hospitalizaciones.epicrisis-pdf', $record))
                     ->openUrlInNewTab(),
 
@@ -236,7 +246,9 @@ class HospitalizacionsTable
                     ->label('Facturar')
                     ->icon('heroicon-o-credit-card')
                     ->color('success')
-                    ->visible(fn ($record) => $record->estado === 'alta')
+                    ->authorize(fn ($record) => auth()->user()?->can('crear_facturas')
+                        && $record->estado === 'alta')
+                    ->visible(fn ($record) => auth()->user()?->can('crear_facturas') && $record->estado === 'alta')
                     ->url(function ($record) {
                         $inicio = Carbon::parse($record->fecha_ingreso);
                         $fin = $record->fecha_alta ? Carbon::parse($record->fecha_alta) : now();

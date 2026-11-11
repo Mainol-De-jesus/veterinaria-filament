@@ -250,7 +250,7 @@
             </td>
             <td class="kpi-card" style="width: 25%;">
                 <div class="kpi-title">Inversión Estimada</div>
-                <div class="kpi-value" style="color: #0f766e;">${{ number_format($inversionTotalEstimada, 2) }}</div>
+                <div class="kpi-value" style="color: #0f766e;">RD$ {{ number_format($inversionTotalEstimada, 2) }}</div>
                 <div class="kpi-sub">Presupuesto sugerido</div>
             </td>
         </tr>
@@ -300,7 +300,7 @@
                         +{{ $prod->unidades_faltantes }}
                     </td>
                     <td class="text-right">
-                        ${{ number_format($prod->precio_venta, 2) }}
+                        RD$ {{ number_format($prod->precio_venta, 2) }}
                     </td>
                     <td class="text-center">
                         <span class="badge-urgencia {{ $badgeStyle }}">{{ $badgeLabel }}</span>
@@ -319,7 +319,7 @@
                 <tr style="background-color: #fee2e2; font-weight: bold; color: #991b1b;">
                     <td colspan="6" class="text-right" style="padding: 5px;">TOTAL FALTANTES E INVERSIÓN:</td>
                     <td class="text-center" style="padding: 5px;">+{{ number_format($totalUnidadesFaltantes) }}</td>
-                    <td class="text-right" style="padding: 5px;" colspan="2">${{ number_format($inversionTotalEstimada, 2) }}</td>
+                    <td class="text-right" style="padding: 5px;" colspan="2">RD$ {{ number_format($inversionTotalEstimada, 2) }}</td>
                 </tr>
             </tfoot>
         @endif

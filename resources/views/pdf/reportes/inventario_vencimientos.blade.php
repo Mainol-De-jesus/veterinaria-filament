@@ -251,7 +251,7 @@
             </td>
             <td class="kpi-card" style="width: 25%;">
                 <div class="kpi-title">Capital en Riesgo</div>
-                <div class="kpi-value" style="color: #0f766e;">${{ number_format($valorTotalEnRiesgo, 2) }}</div>
+                <div class="kpi-value" style="color: #0f766e;">RD$ {{ number_format($valorTotalEnRiesgo, 2) }}</div>
                 <div class="kpi-sub">Valor de existencias</div>
             </td>
         </tr>
@@ -312,7 +312,7 @@
                         {{ $prod->stock_actual }}
                     </td>
                     <td class="text-right font-bold" style="color: {{ $isVencido ? '#991b1b' : '#0f766e' }};">
-                        ${{ number_format($prod->valor_en_riesgo, 2) }}
+                        RD$ {{ number_format($prod->valor_en_riesgo, 2) }}
                     </td>
                 </tr>
             @empty
@@ -327,7 +327,7 @@
             <tfoot>
                 <tr style="background-color: #fee2e2; font-weight: bold; color: #991b1b;">
                     <td colspan="8" class="text-right" style="padding: 5px;">CAPITAL TOTAL EN RIESGO:</td>
-                    <td class="text-right" style="padding: 5px;">${{ number_format($valorTotalEnRiesgo, 2) }}</td>
+                    <td class="text-right" style="padding: 5px;">RD$ {{ number_format($valorTotalEnRiesgo, 2) }}</td>
                 </tr>
             </tfoot>
         @endif

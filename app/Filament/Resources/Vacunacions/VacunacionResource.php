@@ -11,7 +11,7 @@ use App\Filament\Resources\Vacunacions\Schemas\VacunacionInfolist;
 use App\Filament\Resources\Vacunacions\Tables\VacunacionsTable;
 use App\Models\Vacunacion;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -58,4 +58,3 @@ class VacunacionResource extends Resource
         ];
     }
 }
-

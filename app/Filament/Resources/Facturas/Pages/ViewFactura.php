@@ -19,6 +19,8 @@ class ViewFactura extends ViewRecord
                 ->label('Imprimir / PDF')
                 ->icon('heroicon-o-document-arrow-down')
                 ->color('info')
+                ->authorize('imprimir_facturas')
+                ->visible(fn () => auth()->user()?->can('imprimir_facturas') ?? false)
                 ->url(fn ($record) => route('facturas.pdf', $record))
                 ->openUrlInNewTab(),
         ];

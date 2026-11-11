@@ -426,8 +426,8 @@
                             <br><span style="font-size: 7.5px; color: #64748b;">Cat: {{ $det->producto->categoria->nombre ?? 'General' }}</span>
                         @endif
                     </td>
-                    <td class="text-right">${{ number_format($det->precio_unitario, 2) }}</td>
-                    <td class="text-right font-bold" style="color: #1e3a8a;">${{ number_format($det->subtotal, 2) }}</td>
+                    <td class="text-right">RD$ {{ number_format($det->precio_unitario, 2) }}</td>
+                    <td class="text-right font-bold" style="color: #1e3a8a;">RD$ {{ number_format($det->subtotal, 2) }}</td>
                 </tr>
             @empty
                 <tr>
@@ -457,7 +457,7 @@
                 @endif
                 <div style="font-size: 7.5px; color: #64748b; line-height: 1.35;">
                     Régimen de Facturación: Conforme a las normativas de la Dirección General de Impuestos Internos (DGII).
-                    <br>Moneda: Dólares Estadounidenses (USD) / Pesos Dominicanos (DOP).
+                    <br>Moneda: Pesos Dominicanos (RD$).
                 </div>
             </td>
 
@@ -466,15 +466,15 @@
                 <table class="totals-table">
                     <tr>
                         <td class="font-bold" style="color: #475569;">Subtotal Neto:</td>
-                        <td class="text-right font-bold">${{ number_format($subtotal, 2) }}</td>
+                        <td class="text-right font-bold">RD$ {{ number_format($subtotal, 2) }}</td>
                     </tr>
                     <tr>
                         <td class="font-bold" style="color: #475569;">ITBIS / Impuesto ({{ $tasaImpuesto }}%):</td>
-                        <td class="text-right">${{ number_format($montoImpuesto, 2) }}</td>
+                        <td class="text-right">RD$ {{ number_format($montoImpuesto, 2) }}</td>
                     </tr>
                     <tr class="grand-total-row">
                         <td>TOTAL FACTURADO:</td>
-                        <td class="text-right">${{ number_format($total, 2) }}</td>
+                        <td class="text-right">RD$ {{ number_format($total, 2) }}</td>
                     </tr>
                 </table>
             </td>

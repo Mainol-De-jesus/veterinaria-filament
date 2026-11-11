@@ -11,7 +11,7 @@ use App\Filament\Resources\Mascotas\Schemas\MascotaInfolist;
 use App\Filament\Resources\Mascotas\Tables\MascotasTable;
 use App\Models\Mascota;
 use BackedEnum;
-use Filament\Resources\Resource;
+use App\Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -78,4 +78,3 @@ class MascotaResource extends Resource
         ];
     }
 }
-

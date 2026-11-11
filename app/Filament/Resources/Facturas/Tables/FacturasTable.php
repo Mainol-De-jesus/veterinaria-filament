@@ -8,8 +8,6 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Actions\ViewAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\Action;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Schemas\Components\Grid;
 
 class FacturasTable
@@ -40,19 +38,19 @@ class FacturasTable
 
                 TextColumn::make('total')
                     ->label('Total Factura')
-                    ->money('USD')
+                    ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))
                     ->weight('bold')
                     ->sortable(),
 
                 TextColumn::make('monto_pagado')
                     ->label('Pagado')
-                    ->money('USD')
+                    ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))
                     ->color('success')
                     ->sortable(),
 
                 TextColumn::make('saldo_pendiente')
                     ->label('Saldo Pendiente')
-                    ->money('USD')
+                    ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))
                     ->weight('bold')
                     ->color(fn ($state) => $state > 0 ? 'danger' : 'success')
                     ->sortable(),
@@ -90,16 +88,19 @@ class FacturasTable
                     ->label('Cobrar')
                     ->icon('heroicon-o-banknotes')
                     ->color('success')
-                    ->visible(fn ($record) => $record->estado !== 'pagada' && $record->estado !== 'anulada')
+                    ->authorize(fn ($record) => auth()->user()?->can('crear_pagos')
+                        && $record->estado !== 'pagada'
+                        && $record->estado !== 'anulada')
+                    ->visible(fn ($record) => auth()->user()?->can('crear_pagos') && $record->estado !== 'pagada' && $record->estado !== 'anulada')
                     ->modalHeading(fn ($record) => "Registrar Cobro: {$record->numero_factura}")
-                    ->modalDescription(fn ($record) => "Cliente: {$record->cliente?->nombre_completo} | Total: \${$record->total} | Saldo Pendiente: \${$record->saldo_pendiente}")
+                    ->modalDescription(fn ($record) => 'Cliente: '.$record->cliente?->nombre_completo.' | Total: RD$ '.number_format((float) $record->total, 2, '.', ',').' | Saldo Pendiente: RD$ '.number_format((float) $record->saldo_pendiente, 2, '.', ','))
                     ->modalSubmitActionLabel('Confirmar Cobro')
                     ->form([
                         Grid::make(2)->schema([
                             \Filament\Forms\Components\TextInput::make('monto')
-                                ->label('Monto a Pagar ($)')
+                                ->label('Monto a Pagar (RD$)')
                                 ->numeric()
-                                ->prefix('$')
+                                ->prefix('RD$')
                                 ->default(fn ($record) => $record->saldo_pendiente)
                                 ->minValue(0.01)
                                 ->maxValue(fn ($record) => $record->saldo_pendiente)
@@ -153,7 +154,24 @@ class FacturasTable
                         \Filament\Notifications\Notification::make()
                             ->title('Pago Registrado')
                             ->success()
-                            ->body("Recibo {$pago->numero_pago} generado por \${$pago->monto}. Saldo restante: \${$record->fresh()->saldo_pendiente}.")
+                            ->body('Recibo '.$pago->numero_pago.' generado por RD$ '.number_format((float) $pago->monto, 2, '.', ',').'. Saldo restante: RD$ '.number_format((float) $record->fresh()->saldo_pendiente, 2, '.', ',').'.')
+                            ->send();
+                    }),
+
+                Action::make('anular')
+                    ->label('Anular')
+                    ->icon('heroicon-o-x-circle')
+                    ->color('danger')
+                    ->authorize(fn ($record) => auth()->user()?->can('anular_facturas')
+                        && $record->estado !== 'anulada')
+                    ->visible(fn ($record) => auth()->user()?->can('anular_facturas') && $record->estado !== 'anulada')
+                    ->requiresConfirmation()
+                    ->action(function ($record) {
+                        $record->update(['estado' => 'anulada']);
+
+                        \Filament\Notifications\Notification::make()
+                            ->title('Factura anulada')
+                            ->success()
                             ->send();
                     }),
 
@@ -163,13 +181,10 @@ class FacturasTable
                     ->label('PDF')
                     ->icon('heroicon-o-document-arrow-down')
                     ->color('info')
+                    ->authorize(fn ($record) => auth()->user()?->can('imprimir_facturas') ?? false)
+                    ->visible(fn () => auth()->user()?->can('imprimir_facturas') ?? false)
                     ->url(fn ($record) => route('facturas.pdf', $record))
                     ->openUrlInNewTab(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
             ]);
     }
 }

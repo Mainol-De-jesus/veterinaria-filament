@@ -335,6 +335,14 @@ class RolePermissionHelper
                         'label'       => 'Bitácora de Auditoría',
                         'description' => 'Revisar el registro de actividades y eventos del sistema.',
                     ],
+                    'ver_configuracion_empresa' => [
+                        'label'       => 'Ver Configuración de Empresa',
+                        'description' => 'Consultar los datos y la identidad de la clínica.',
+                    ],
+                    'gestionar_configuracion_empresa' => [
+                        'label'       => 'Gestionar Configuración de Empresa',
+                        'description' => 'Crear y actualizar los datos generales de la clínica.',
+                    ],
                 ],
             ],
         ];

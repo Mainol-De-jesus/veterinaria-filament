@@ -43,7 +43,7 @@ class ReportesModulo6Test extends TestCase
         ]);
 
         $puesto = Puesto::create(['nombre' => 'Médico Farmacólogo']);
-        $user = User::factory()->create();
+        $user = $this->actingAsAdministrator();
         $empleado = Empleado::create([
             'user_id' => $user->id,
             'id_puesto' => $puesto->id_puesto,

@@ -111,10 +111,10 @@ class HospitalizacionInfolist
                     ->columnSpanFull()
                     ->schema([
                         TextEntry::make('costo_estimado')
-                            ->money('USD'),
+                            ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ',')),
 
                         TextEntry::make('costo_final')
-                            ->money('USD'),
+                            ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ',')),
 
                         TextEntry::make('autorizacion_firmada')
                             ->label('Autorización Firmada')
@@ -126,4 +126,3 @@ class HospitalizacionInfolist
             ]);
     }
 }
-

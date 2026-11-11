@@ -76,7 +76,9 @@ class VacunacionsTable
                 Action::make('confirmar')
                     ->label('Confirmar')
                     ->icon('heroicon-o-check')
-                    ->visible(fn ($record) => ! $record->confirmado)
+                    ->authorize(fn ($record) => auth()->user()?->can('editar_vacunaciones')
+                        && ! $record->confirmado)
+                    ->visible(fn ($record) => auth()->user()?->can('editar_vacunaciones') && ! $record->confirmado)
                     ->action(fn ($record) =>
                         $record->update([
                             'confirmado' => true,
@@ -89,6 +91,8 @@ class VacunacionsTable
 
                 Action::make('reagendar')
                     ->icon('heroicon-o-calendar')
+                    ->authorize(fn ($record) => auth()->user()?->can('editar_vacunaciones'))
+                    ->visible(fn () => auth()->user()?->can('editar_vacunaciones') ?? false)
                     ->schema([
                         DatePicker::make('nueva_fecha')->required(),
                         Textarea::make('motivo')->required()->maxLength(500),
@@ -116,6 +120,8 @@ class VacunacionsTable
                     ->label('Certificado')
                     ->icon('heroicon-o-document-check')
                     ->color('info')
+                    ->authorize(fn ($record) => auth()->user()?->can('ver_vacunaciones'))
+                    ->visible(fn () => auth()->user()?->can('ver_vacunaciones') ?? false)
                     ->url(fn ($record) => route('vacunaciones.certificado-pdf', $record))
                     ->openUrlInNewTab(),
 
@@ -124,6 +130,8 @@ class VacunacionsTable
                     ->label('Carnet')
                     ->icon('heroicon-o-identification')
                     ->color('success')
+                    ->authorize(fn ($record) => auth()->user()?->can('imprimir_carnet'))
+                    ->visible(fn () => auth()->user()?->can('imprimir_carnet') ?? false)
                     ->url(fn ($record) => route('mascotas.carnet-vacunas-pdf', $record->id_mascota))
                     ->openUrlInNewTab(),
 
@@ -132,7 +140,9 @@ class VacunacionsTable
                     ->label('Facturar')
                     ->icon('heroicon-o-credit-card')
                     ->color('success')
-                    ->visible(fn ($record) => $record->confirmado)
+                    ->authorize(fn ($record) => auth()->user()?->can('crear_facturas')
+                        && $record->confirmado)
+                    ->visible(fn ($record) => auth()->user()?->can('crear_facturas') && $record->confirmado)
                     ->url(fn ($record) => FacturaResource::getUrl('create') . '?' . http_build_query([
                         'id_cliente' => $record->mascota?->id_cliente ?? '',
                         'id_mascota' => $record->id_mascota,

@@ -21,6 +21,8 @@ class ViewConsulta extends ViewRecord
                 ->label('Exportar PDF')
                 ->icon('heroicon-o-document-arrow-down')
                 ->color('info')
+                ->authorize('ver_consultas')
+                ->visible(fn () => auth()->user()?->can('ver_consultas') ?? false)
                 ->url(fn () => route('consultas.pdf', $this->record))
                 ->openUrlInNewTab(),
 
@@ -28,6 +30,8 @@ class ViewConsulta extends ViewRecord
                 ->label('Facturar Consulta')
                 ->icon('heroicon-o-credit-card')
                 ->color('success')
+                ->authorize('crear_facturas')
+                ->visible(fn () => auth()->user()?->can('crear_facturas') ?? false)
                 ->url(fn () => FacturaResource::getUrl('create') . '?' . http_build_query([
                     'id_cliente'  => $this->record->mascota?->id_cliente ?? '',
                     'id_mascota'  => $this->record->id_mascota,

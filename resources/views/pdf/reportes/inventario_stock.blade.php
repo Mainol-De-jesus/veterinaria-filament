@@ -296,7 +296,7 @@
             </td>
             <td class="kpi-card" style="width: 20%;">
                 <div class="kpi-title">Valor Total del Stock</div>
-                <div class="kpi-value" style="color: #166534;">${{ number_format($valorTotalInventario, 2) }}</div>
+                <div class="kpi-value" style="color: #166534;">RD$ {{ number_format($valorTotalInventario, 2) }}</div>
                 <div class="kpi-sub">Capital inventariado</div>
             </td>
             <td class="kpi-card" style="width: 20%;">
@@ -319,7 +319,7 @@
             <div>
                 @foreach($resumenCategorias as $cat)
                     <span class="summary-chip">
-                        <strong>{{ $cat['nombre'] }}:</strong> {{ $cat['unidades'] }} unids. | ${{ number_format($cat['valor'], 2) }} ({{ $cat['porcentaje'] }}%)
+                        <strong>{{ $cat['nombre'] }}:</strong> {{ $cat['unidades'] }} unids. | RD$ {{ number_format($cat['valor'], 2) }} ({{ $cat['porcentaje'] }}%)
                     </span>
                 @endforeach
             </div>
@@ -374,10 +374,10 @@
                         {{ $prod->stock_actual }}
                     </td>
                     <td class="text-right">
-                        ${{ number_format($prod->precio_venta, 2) }}
+                        RD$ {{ number_format($prod->precio_venta, 2) }}
                     </td>
                     <td class="text-right font-bold" style="color: #0f766e;">
-                        ${{ number_format($prod->valor_stock, 2) }}
+                        RD$ {{ number_format($prod->valor_stock, 2) }}
                     </td>
                 </tr>
             @empty
@@ -394,7 +394,7 @@
                     <td colspan="7" class="text-right font-bold" style="font-size: 9px;">TOTALES FÍSICOS Y MONETARIOS:</td>
                     <td class="text-center font-bold" style="font-size: 9px;">{{ number_format($totalUnidades) }}</td>
                     <td></td>
-                    <td class="text-right font-bold" style="font-size: 9.5px;">${{ number_format($valorTotalInventario, 2) }}</td>
+                    <td class="text-right font-bold" style="font-size: 9.5px;">RD$ {{ number_format($valorTotalInventario, 2) }}</td>
                 </tr>
             </tfoot>
         @endif

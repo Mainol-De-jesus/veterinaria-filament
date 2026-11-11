@@ -56,7 +56,7 @@ class FacturaInfolist
                         Grid::make(2)->schema([
                             TextEntry::make('subtotal')
                                 ->label('Subtotal')
-                                ->money('USD'),
+                                ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ',')),
 
                             TextEntry::make('impuesto')
                                 ->label('Impuesto')
@@ -65,7 +65,7 @@ class FacturaInfolist
 
                         TextEntry::make('total')
                             ->label('TOTAL FACTURADO')
-                            ->money('USD')
+                            ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))
                             ->weight('bold')
                             ->size('lg'),
                     ]),
@@ -80,8 +80,8 @@ class FacturaInfolist
                             ->schema([
                                 TextEntry::make('concepto')->label('Concepto / Medicamento')->columnSpan(2),
                                 TextEntry::make('cantidad')->label('Cantidad'),
-                                TextEntry::make('precio_unitario')->label('Precio Unit.')->money('USD'),
-                                TextEntry::make('subtotal')->label('Subtotal')->money('USD')->weight('bold'),
+                                TextEntry::make('precio_unitario')->label('Precio Unit.')->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ',')),
+                                TextEntry::make('subtotal')->label('Subtotal')->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))->weight('bold'),
                             ]),
                     ]),
 

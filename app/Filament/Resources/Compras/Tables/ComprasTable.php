@@ -45,7 +45,7 @@ class ComprasTable
 
                 TextColumn::make('total')
                     ->label('Total')
-                    ->money('USD')
+                    ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))
                     ->weight('bold')
                     ->sortable(),
 
@@ -118,7 +118,9 @@ class ComprasTable
                     ->label('Recibir Stock')
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
-                    ->visible(fn ($record) => $record->estado === 'pendiente')
+                    ->authorize(fn ($record) => auth()->user()?->can('editar_compras')
+                        && $record->estado === 'pendiente')
+                    ->visible(fn ($record) => auth()->user()?->can('editar_compras') && $record->estado === 'pendiente')
                     ->requiresConfirmation()
                     ->modalHeading('¿Recibir Orden de Compra?')
                     ->modalDescription('Al confirmar, se incrementarán automáticamente las existencias de todos los artículos en inventario y se registrarán en el Kardex.')
@@ -140,7 +142,9 @@ class ComprasTable
                     ->label('Anular')
                     ->icon('heroicon-o-x-circle')
                     ->color('danger')
-                    ->visible(fn ($record) => $record->estado !== 'anulada')
+                    ->authorize(fn ($record) => auth()->user()?->can('anular_compras')
+                        && $record->estado !== 'anulada')
+                    ->visible(fn ($record) => auth()->user()?->can('anular_compras') && $record->estado !== 'anulada')
                     ->requiresConfirmation()
                     ->modalHeading('¿Anular Compra?')
                     ->modalDescription('Si la compra ya había sido recibida, se descontarán las unidades del inventario y se asentará el ajuste de salida en el Kardex.')

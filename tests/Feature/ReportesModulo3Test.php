@@ -37,7 +37,7 @@ class ReportesModulo3Test extends TestCase
         ]);
 
         $puesto = Puesto::create(['nombre' => 'Veterinario Intensivista']);
-        $user = User::factory()->create();
+        $user = $this->actingAsAdministrator();
         $empleado = Empleado::create([
             'user_id' => $user->id,
             'id_puesto' => $puesto->id_puesto,

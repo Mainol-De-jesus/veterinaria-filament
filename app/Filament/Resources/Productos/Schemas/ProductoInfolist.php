@@ -29,7 +29,9 @@ class ProductoInfolist
                     Grid::make(4)->schema([
                         TextEntry::make('stock_actual')->label('Stock Actual'),
                         TextEntry::make('stock_minimo')->label('Stock Mínimo'),
-                        TextEntry::make('precio_venta')->money('USD')->label('Precio'),
+                        TextEntry::make('precio_venta')
+                            ->formatStateUsing(fn ($state) => 'RD$ '.number_format((float) $state, 2, '.', ','))
+                            ->label('Precio'),
                         IconEntry::make('activo')->boolean()->label('Activo'),
                     ]),
                     Grid::make(2)->schema([

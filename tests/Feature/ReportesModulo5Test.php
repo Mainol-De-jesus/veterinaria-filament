@@ -23,6 +23,8 @@ class ReportesModulo5Test extends TestCase
     {
         parent::setUp();
 
+        $this->actingAsAdministrator();
+
         Empresa::create([
             'nombre_comercial' => 'Veterinaria San Francisco',
             'razon_social' => 'Servicios Veterinarios San Francisco SRL',

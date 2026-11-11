@@ -103,12 +103,17 @@ class FacturaForm
 
                             Select::make('estado')
                                 ->label('Estado de Pago')
-                                ->options([
+                                ->options(fn ($record) => [
                                     'pendiente' => '🟡 Pendiente',
                                     'pagada'    => '🟢 Pagada',
-                                    'anulada'   => '🔴 Anulada',
+                                    ...((auth()->user()?->can('anular_facturas') ?? false)
+                                        || $record?->estado === 'anulada'
+                                        ? ['anulada' => '🔴 Anulada']
+                                        : []),
                                 ])
                                 ->default('pendiente')
+                                ->disabled()
+                                ->dehydrated()
                                 ->required(),
                         ]),
                     ]),
@@ -170,9 +175,9 @@ class FacturaForm
                                     ->columnSpan(4),
 
                                 TextInput::make('precio_unitario')
-                                    ->label('Precio Unitario ($)')
+                                    ->label('Precio Unitario (RD$)')
                                     ->numeric()
-                                    ->prefix('$')
+                                    ->prefix('RD$')
                                     ->default(0.00)
                                     ->step(0.01)
                                     ->minValue(0)
@@ -187,9 +192,9 @@ class FacturaForm
                                     ->columnSpan(4),
 
                                 TextInput::make('subtotal')
-                                    ->label('Subtotal Ítem ($)')
+                                    ->label('Subtotal Ítem (RD$)')
                                     ->numeric()
-                                    ->prefix('$')
+                                    ->prefix('RD$')
                                     ->default(0.00)
                                     ->disabled()
                                     ->dehydrated()
@@ -237,7 +242,7 @@ class FacturaForm
                         TextInput::make('subtotal')
                             ->label('Subtotal')
                             ->numeric()
-                            ->prefix('$')
+                            ->prefix('RD$')
                             ->default(0.00)
                             ->disabled()
                             ->dehydrated(),
@@ -261,9 +266,9 @@ class FacturaForm
                                 }),
 
                             TextInput::make('total')
-                                ->label('TOTAL A COBRAR')
+                                ->label('TOTAL A COBRAR (RD$)')
                                 ->numeric()
-                                ->prefix('$')
+                                ->prefix('RD$')
                                 ->default(0.00)
                                 ->disabled()
                                 ->dehydrated(),

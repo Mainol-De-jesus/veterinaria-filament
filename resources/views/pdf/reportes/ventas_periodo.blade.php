@@ -257,27 +257,27 @@
         <tr>
             <td class="kpi-card" style="width: 20%;">
                 <div class="kpi-title">Facturación Total (Bruto)</div>
-                <div class="kpi-value" style="color: #1e3a8a;">${{ number_format($totalFacturado, 2) }}</div>
+                <div class="kpi-value" style="color: #1e3a8a;">RD$ {{ number_format($totalFacturado, 2) }}</div>
                 <div class="kpi-sub">Total emitido período</div>
             </td>
             <td class="kpi-card" style="width: 20%;">
                 <div class="kpi-title">Ingresos Cobrados</div>
-                <div class="kpi-value" style="color: #166534;">${{ number_format($totalCobrado, 2) }}</div>
+                <div class="kpi-value" style="color: #166534;">RD$ {{ number_format($totalCobrado, 2) }}</div>
                 <div class="kpi-sub">Recaudado efectivamente</div>
             </td>
             <td class="kpi-card" style="width: 20%;">
                 <div class="kpi-title">Cuentas por Cobrar</div>
-                <div class="kpi-value" style="color: #d97706;">${{ number_format($totalPendiente, 2) }}</div>
+                <div class="kpi-value" style="color: #d97706;">RD$ {{ number_format($totalPendiente, 2) }}</div>
                 <div class="kpi-sub">Saldo por cobrar</div>
             </td>
             <td class="kpi-card" style="width: 20%;">
                 <div class="kpi-title">Monto Anulado</div>
-                <div class="kpi-value" style="color: #991b1b;">${{ number_format($totalAnulado, 2) }}</div>
+                <div class="kpi-value" style="color: #991b1b;">RD$ {{ number_format($totalAnulado, 2) }}</div>
                 <div class="kpi-sub">Comprobantes cancelados</div>
             </td>
             <td class="kpi-card" style="width: 20%;">
                 <div class="kpi-title">Ticket Promedio</div>
-                <div class="kpi-value" style="color: #0f766e;">${{ number_format($ticketPromedio, 2) }}</div>
+                <div class="kpi-value" style="color: #0f766e;">RD$ {{ number_format($ticketPromedio, 2) }}</div>
                 <div class="kpi-sub">Por factura activa</div>
             </td>
         </tr>
@@ -345,10 +345,10 @@
                     <td>
                         <span style="font-size: 7.5px; color: #334155;">{{ $resumenItems ?: 'Sin detalle' }}</span>
                     </td>
-                    <td class="text-right">${{ number_format($factura->subtotal, 2) }}</td>
-                    <td class="text-right">${{ number_format($factura->subtotal * ($factura->impuesto / 100), 2) }}</td>
+                    <td class="text-right">RD$ {{ number_format($factura->subtotal, 2) }}</td>
+                    <td class="text-right">RD$ {{ number_format($factura->subtotal * ($factura->impuesto / 100), 2) }}</td>
                     <td class="text-right font-bold" style="color: {{ $isAnulada ? '#94a3b8; text-decoration: line-through;' : '#1e3a8a;' }}">
-                        ${{ number_format($factura->total, 2) }}
+                        RD$ {{ number_format($factura->total, 2) }}
                     </td>
                     <td class="text-center">
                         <span class="badge {{ $badgeStyle }}">{{ ucfirst($factura->estado) }}</span>
@@ -365,9 +365,9 @@
         <tfoot>
             <tr>
                 <td colspan="6" class="text-right font-bold" style="font-size: 9px;">TOTALES GENERALES ACTIVOS:</td>
-                <td class="text-right font-bold">${{ number_format($sumaSubtotal, 2) }}</td>
-                <td class="text-right font-bold">${{ number_format($sumaImpuesto, 2) }}</td>
-                <td class="text-right font-bold" style="font-size: 9.5px;">${{ number_format($sumaTotal, 2) }}</td>
+                <td class="text-right font-bold">RD$ {{ number_format($sumaSubtotal, 2) }}</td>
+                <td class="text-right font-bold">RD$ {{ number_format($sumaImpuesto, 2) }}</td>
+                <td class="text-right font-bold" style="font-size: 9.5px;">RD$ {{ number_format($sumaTotal, 2) }}</td>
                 <td></td>
             </tr>
         </tfoot>

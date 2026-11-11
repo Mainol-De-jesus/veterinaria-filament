@@ -9,6 +9,11 @@ class CreateFactura extends CreateRecord
 {
     protected static string $resource = FacturaResource::class;
 
+    protected function beforeCreate(): void
+    {
+        abort_unless(($this->data['estado'] ?? 'pendiente') === 'pendiente', 403);
+    }
+
     public function mount(): void
     {
         parent::mount();
