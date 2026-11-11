@@ -52,6 +52,8 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->profile(\App\Filament\Pages\Auth\EditProfile::class, isSimple: false)
             ->darkMode()
+            ->databaseNotifications()
+            ->databaseNotificationsPolling('60s')
             ->globalSearch(false)
             ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_BEFORE,

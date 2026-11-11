@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Filament\Resources\Roles\Pages\ListRoles;
 use App\Filament\Resources\Roles\Support\RolePermissionHelper;
+use App\Filament\Resources\Citas\CitaResource;
 use App\Filament\Resources\Clientes\ClienteResource;
 use App\Filament\Resources\Facturas\FacturaResource;
 use App\Filament\Pages\Dashboard;
@@ -167,13 +168,30 @@ class RoleResourceTest extends TestCase
         $this->actingAs($user);
 
         $this->assertNull(Filament::getPanel('admin')->getGlobalSearchProvider());
+        $this->assertTrue(Filament::getPanel('admin')->hasDatabaseNotifications());
 
         $this->get('/admin')
             ->assertOk()
             ->assertSee('Atajos')
             ->assertSee('Agenda de citas')
+            ->assertSee('href="' . e(CitaResource::getUrl('index')) . '"', false)
             ->assertDontSee('Nueva factura')
             ->assertDontSee('Registrar vacunación')
             ->assertDontSee('Buscar');
+    }
+
+    public function test_topbar_shortcuts_remain_hidden_without_matching_permissions(): void
+    {
+        $role = Role::create(['name' => 'Sin accesos rapidos', 'guard_name' => 'web']);
+        $role->givePermissionTo('ver_roles');
+        $user = User::factory()->create();
+        $user->assignRole($role);
+        $this->actingAs($user);
+
+        $this->get('/admin')
+            ->assertOk()
+            ->assertDontSee('Atajos')
+            ->assertDontSee('Agenda de citas')
+            ->assertDontSee('Nueva factura');
     }
 }
