@@ -9,6 +9,7 @@ use App\Filament\Resources\Facturas\FacturaResource;
 use App\Filament\Pages\Dashboard;
 use App\Filament\Widgets\ConsultasChart;
 use App\Filament\Widgets\FacturacionChart;
+use Filament\Facades\Filament;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -154,5 +155,25 @@ class RoleResourceTest extends TestCase
             "Hola, {$this->admin->name} 👋. Bienvenido al panel de control",
             $dashboard->getHeading()
         );
+    }
+
+    public function test_topbar_replaces_global_search_with_permission_aware_quick_links(): void
+    {
+        $role = Role::create(['name' => 'Acceso de agenda', 'guard_name' => 'web']);
+        $role->givePermissionTo('ver_citas');
+
+        $user = User::factory()->create();
+        $user->assignRole($role);
+        $this->actingAs($user);
+
+        $this->assertNull(Filament::getPanel('admin')->getGlobalSearchProvider());
+
+        $this->get('/admin')
+            ->assertOk()
+            ->assertSee('Atajos')
+            ->assertSee('Agenda de citas')
+            ->assertDontSee('Nueva factura')
+            ->assertDontSee('Registrar vacunación')
+            ->assertDontSee('Buscar');
     }
 }
