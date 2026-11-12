@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Traits\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 
 class Hospitalizacion extends Model
 {
+    use LogsActivity;
+
     protected $table = 'hospitalizaciones';
 
     protected $primaryKey = 'id_hospitalizacion';

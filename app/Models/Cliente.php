@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Traits\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
 
 class Cliente extends Model
 {
-    use Notifiable;
+    use Notifiable, LogsActivity;
      protected $table = 'clientes';
 
     protected $primaryKey = 'id_cliente';

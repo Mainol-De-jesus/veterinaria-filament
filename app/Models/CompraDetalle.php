@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Traits\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CompraDetalle extends Model
 {
+    use LogsActivity;
+
     protected $table = 'compra_detalles';
     protected $primaryKey = 'id_compra_detalle';
 

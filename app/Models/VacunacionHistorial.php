@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Traits\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class VacunacionHistorial extends Model
 {
+    use LogsActivity;
+
         use HasFactory;
 
     protected $table = 'vacunacion_historial';

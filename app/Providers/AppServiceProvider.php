@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Filament\Resources\Resource;
 use App\Models\User;
+use App\Observers\RoleActivityObserver;
 use App\Policies\RolePolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
@@ -26,6 +27,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(Role::class, RolePolicy::class);
+        Role::observe(RoleActivityObserver::class);
 
         Gate::before(function (User $user, string $ability, array $arguments): ?bool {
             if ($user->hasRole('Administrador')) {

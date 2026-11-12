@@ -27,12 +27,17 @@ trait LogsActivity
 
     protected function logActivity(string $action, ?array $changes = null): void
     {
+        if ($changes !== null) {
+            $changes = array_filter(
+                $changes,
+                fn ($value, $field): bool => ! preg_match('/password|token|secret/i', (string) $field),
+                ARRAY_FILTER_USE_BOTH,
+            );
+        }
+
         ActivityLog::create([
             'model_type' => get_class($this),
-
-            // ✔ Compatible con cualquier PK personalizada
             'model_id'   => $this->getKey(),
-
             'action'     => $action,
             'changes'    => $changes,
             'user_id'    => Auth::id(),

@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Traits\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 
 class EventoCalendario extends Model
 {
+    use LogsActivity;
+
     protected $fillable = [
         'mascota_id',
         'cliente_id',

@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Traits\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class MovimientoInventario extends Model
 {
+    use LogsActivity;
+
     protected $table = 'movimientos_inventario';
     protected $primaryKey = 'id_movimiento';
 

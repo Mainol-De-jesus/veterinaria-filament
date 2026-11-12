@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Traits\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Str;
@@ -10,6 +11,8 @@ use Carbon\Carbon;
 
 class Vacunacion extends Model
 {
+    use LogsActivity;
+
       use HasFactory;
     protected $table = 'vacunaciones';
     protected $primaryKey = 'id_vacunacion';
