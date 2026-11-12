@@ -6,7 +6,9 @@ use App\Filament\Resources\Roles\Pages\ListRoles;
 use App\Filament\Resources\Roles\Support\RolePermissionHelper;
 use App\Filament\Resources\Citas\CitaResource;
 use App\Filament\Resources\Clientes\ClienteResource;
+use App\Filament\Resources\Consultas\ConsultaResource;
 use App\Filament\Resources\Facturas\FacturaResource;
+use App\Filament\Resources\Mascotas\MascotaResource;
 use App\Filament\Pages\Dashboard;
 use App\Filament\Widgets\ConsultasChart;
 use App\Filament\Widgets\FacturacionChart;
@@ -161,7 +163,7 @@ class RoleResourceTest extends TestCase
     public function test_topbar_replaces_global_search_with_permission_aware_quick_links(): void
     {
         $role = Role::create(['name' => 'Acceso de agenda', 'guard_name' => 'web']);
-        $role->givePermissionTo('ver_citas');
+        $role->givePermissionTo(['ver_citas', 'ver_consultas', 'ver_mascotas', 'crear_facturas']);
 
         $user = User::factory()->create();
         $user->assignRole($role);
@@ -169,14 +171,20 @@ class RoleResourceTest extends TestCase
 
         $this->assertNull(Filament::getPanel('admin')->getGlobalSearchProvider());
         $this->assertTrue(Filament::getPanel('admin')->hasDatabaseNotifications());
+        $this->assertSame(asset('favicon.svg'), Filament::getPanel('admin')->getFavicon());
 
         $this->get('/admin')
             ->assertOk()
             ->assertSee('Atajos')
             ->assertSee('Agenda de citas')
             ->assertSee('href="' . e(CitaResource::getUrl('index')) . '"', false)
-            ->assertDontSee('Nueva factura')
+            ->assertSee('href="' . e(ConsultaResource::getUrl('index')) . '"', false)
+            ->assertSee('href="' . e(MascotaResource::getUrl('index')) . '"', false)
+            ->assertSee('href="' . e(FacturaResource::getUrl('create')) . '"', false)
+            ->assertDontSee('Registrar cliente')
+            ->assertDontSee('Inventario')
             ->assertDontSee('Registrar vacunación')
+            ->assertDontSee('Registrar compra')
             ->assertDontSee('Buscar');
     }
 
